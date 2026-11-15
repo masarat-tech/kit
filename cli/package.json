@@ -1,0 +1,41 @@
+{
+  "name": "@masarat-tech/kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Installs shared Vue components, composables and logic from the Masarat starter into your project, then you own them.",
+  "bin": {
+    "kit": "./bin/kit.mjs"
+  },
+  "scripts": {
+    "build": "node bin/kit.mjs build",
+    "check": "node bin/kit.mjs build --check",
+    "trial": "node scripts/trial.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "bundle": "node bin/kit.mjs bundle",
+    "prepack": "node bin/kit.mjs build --check && node bin/kit.mjs bundle",
+    "pack:trial": "node scripts/pack-trial.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "registry.json",
+    "kit.config.mjs",
+    "files",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "vue",
+    "starter",
+    "components",
+    "cli",
+    "masarat"
+  ]
+}

@@ -1,0 +1,71 @@
+// Where the kit comes from and which files of that source are the app, not the kit.
+// Edit this file when the starter's layout changes. Paths are relative to `src/` of the source.
+
+export default {
+  // The starter that is the single source of truth.
+  source: '../../vue-starter-project/src',
+
+  // Framework-free items that can ship as one npm package instead of copies. A project that depends
+  // on `package` gets them from it; the rest of the kit still arrives as copies. Rename it here.
+  core: {
+    package: '@masarat-tech/kit-core',
+    items: [
+      'lib/table',
+      'lib/upload',
+      'lib/labels',
+      'lib/errors',
+      'lib/navigation',
+      'lib/defineEnv',
+      'lib/yup',
+      'composables/mediaValue',
+      'utils/apiError',
+      'utils/clipboard',
+      'utils/countries',
+      'utils/extractUrlDetails',
+      'utils/format',
+      'utils/openExternalLink',
+      'utils/toast',
+    ],
+  },
+
+  // Typings other code relies on without importing them (global types, library augmentations).
+  // The installer adds them whenever it installs a component.
+  ambient: ['types/global.d.ts'],
+
+  // Packages the styles need at build time. Nothing imports them, so the import graph misses them.
+  tooling: ['@tailwindcss/vite', '@iconify/tailwind4', '@iconify-json/hugeicons', 'tw-animate-css'],
+
+  // Files that list components in one object (`Field.Text`, ...). The installer writes each one with
+  // only the entries whose files are installed, and merges into an existing copy.
+  registries: ['components/form/index.ts'],
+
+  // Files that are app code: never shipped, and a shared item importing them is flagged.
+  app: [
+    '^(stores|router|modules|pages|layouts|plugins|middleware|locales|assets|tests)/',
+    '^(App\\.vue|main\\.ts|vite-env\\.d\\.ts)$',
+    '^config/',
+    '^components/LanguageSwitcher\\.vue$',
+    // Docs and error-page pieces of the starter.
+    '^components/(card|codeblock)/',
+    '^components/ExceptionState\\.vue$',
+    // Reads the app's own src/assets folder.
+    '^utils/getDynamicAssets\\.ts$',
+    '^components/ui/sidebar/',
+    '^lib/api/interceptors\\.ts$',
+    '^lib/api/endpoints',
+    // The starter's storage backend (presigned urls over its Axios client).
+    '^lib/api/upload\\.ts$',
+    // The starter's own query keys (users, corporates...): a registry each project writes.
+    '^lib/query-keys\\.ts$',
+    '^composables/(useAuthRedirect|useCan|useTableLabels)\\.ts$',
+  ],
+
+  // Shared items that import app code on purpose. A project edits these for its own backend.
+  // Any other app import fails `kit build --check`.
+  appBound: {
+    'lib/api': {
+      allow: ['config/env.ts'],
+      why: 'the Axios client reads its base url from the app env',
+    },
+  },
+};

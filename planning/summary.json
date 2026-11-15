@@ -1,0 +1,244 @@
+{
+ "total": 539,
+ "byLayer": {
+  "app-wiring": 14,
+  "E-component": 287,
+  "D-composable": 15,
+  "app-config": 1,
+  "C-types-constants": 6,
+  "B-tokens": 5,
+  "C-or-binding": 22,
+  "app-locales": 26,
+  "app-feature": 17,
+  "docs-showcase": 144,
+  "app-state": 2
+ },
+ "layerXtier": {
+  "app-wiring": {
+   "agnostic": 5,
+   "app-coupled": 9
+  },
+  "E-component": {
+   "vue-only": 85,
+   "agnostic": 74,
+   "app-coupled": 12,
+   "lib-bound": 116
+  },
+  "D-composable": {
+   "agnostic": 1,
+   "lib-bound": 3,
+   "app-coupled": 7,
+   "vue-only": 4
+  },
+  "app-config": {
+   "lib-bound": 1
+  },
+  "C-types-constants": {
+   "agnostic": 5,
+   "lib-bound": 1
+  },
+  "B-tokens": {
+   "agnostic": 5
+  },
+  "C-or-binding": {
+   "app-coupled": 1,
+   "lib-bound": 6,
+   "agnostic": 14,
+   "vue-only": 1
+  },
+  "app-locales": {
+   "agnostic": 24,
+   "lib-bound": 1,
+   "vue-only": 1
+  },
+  "app-feature": {
+   "agnostic": 3,
+   "app-coupled": 10,
+   "lib-bound": 3,
+   "vue-only": 1
+  },
+  "docs-showcase": {
+   "app-coupled": 36,
+   "agnostic": 47,
+   "lib-bound": 24,
+   "vue-only": 37
+  },
+  "app-state": {
+   "app-coupled": 2
+  }
+ },
+ "layerXnuxt": {
+  "app-wiring": {
+   "diverged": 3,
+   "missing": 9,
+   "imports-only": 2
+  },
+  "E-component": {
+   "identical": 245,
+   "diverged": 18,
+   "imports-only": 24
+  },
+  "D-composable": {
+   "diverged": 6,
+   "identical": 8,
+   "missing": 1
+  },
+  "app-config": {
+   "diverged": 1
+  },
+  "C-types-constants": {
+   "diverged": 4,
+   "identical": 2
+  },
+  "B-tokens": {
+   "identical": 4,
+   "imports-only": 1
+  },
+  "C-or-binding": {
+   "diverged": 4,
+   "identical": 16,
+   "missing": 1,
+   "imports-only": 1
+  },
+  "app-locales": {
+   "identical": 16,
+   "diverged": 6,
+   "missing": 4
+  },
+  "app-feature": {
+   "identical": 10,
+   "missing": 1,
+   "diverged": 5,
+   "imports-only": 1
+  },
+  "docs-showcase": {
+   "identical": 122,
+   "missing": 4,
+   "diverged": 18
+  },
+  "app-state": {
+   "diverged": 2
+  }
+ },
+ "layerXddd": {
+  "app-wiring": {
+   "imports-only": 3,
+   "diverged": 8,
+   "identical": 3
+  },
+  "E-component": {
+   "imports-only": 187,
+   "identical": 75,
+   "diverged": 25
+  },
+  "D-composable": {
+   "imports-only": 8,
+   "identical": 4,
+   "diverged": 3
+  },
+  "app-config": {
+   "identical": 1
+  },
+  "C-types-constants": {
+   "identical": 6
+  },
+  "B-tokens": {
+   "identical": 4,
+   "diverged": 1
+  },
+  "C-or-binding": {
+   "diverged": 1,
+   "identical": 16,
+   "imports-only": 5
+  },
+  "app-locales": {
+   "imports-only": 4,
+   "missing": 8,
+   "identical": 13,
+   "diverged": 1
+  },
+  "app-feature": {
+   "identical": 4,
+   "diverged": 2,
+   "imports-only": 2,
+   "missing": 9
+  },
+  "docs-showcase": {
+   "missing": 94,
+   "diverged": 50
+  },
+  "app-state": {
+   "diverged": 2
+  }
+ },
+ "layerXmono": {
+  "app-wiring": {
+   "imports-only": 5,
+   "identical": 2,
+   "diverged": 7
+  },
+  "E-component": {
+   "diverged": 40,
+   "imports-only": 176,
+   "identical": 70,
+   "missing": 1
+  },
+  "D-composable": {
+   "imports-only": 2,
+   "identical": 5,
+   "diverged": 6,
+   "missing": 2
+  },
+  "app-config": {
+   "missing": 1
+  },
+  "C-types-constants": {
+   "diverged": 4,
+   "identical": 2
+  },
+  "B-tokens": {
+   "identical": 4,
+   "diverged": 1
+  },
+  "C-or-binding": {
+   "diverged": 10,
+   "identical": 10,
+   "imports-only": 2
+  },
+  "app-locales": {
+   "identical": 12,
+   "missing": 8,
+   "diverged": 5,
+   "imports-only": 1
+  },
+  "app-feature": {
+   "identical": 7,
+   "imports-only": 7,
+   "diverged": 3
+  },
+  "docs-showcase": {
+   "diverged": 52,
+   "imports-only": 59,
+   "identical": 33
+  },
+  "app-state": {
+   "diverged": 2
+  }
+ },
+ "uniqueCounts": {
+  "nuxt": 28,
+  "ddd": 8,
+  "mono": 14
+ },
+ "over300": [
+  "components/form/file-upload/BaseFileUpload.vue:312",
+  "components/form/image-upload/BaseImageUpload.vue:429",
+  "components/form/input-color/BaseInputColor.vue:609",
+  "components/ui/combobox/Combobox.vue:359",
+  "composables/useMultiStepForm.spec.ts:345",
+  "composables/useMultiStepForm.ts:404",
+  "modules/dashboard/pages/Index.vue:545",
+  "modules/dashboard/pages/LocalizationExample.vue:389",
+  "utils/formatter.ts:312"
+ ]
+}

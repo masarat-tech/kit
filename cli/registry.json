@@ -1,0 +1,2216 @@
+{
+  "version": 1,
+  "packages": {
+    "@iconify-json/hugeicons": "1.2.28",
+    "@iconify/tailwind4": "1.2.3",
+    "@internationalized/date": "3.12.2",
+    "@tailwindcss/vite": "4.3.0",
+    "@tanstack/vue-query": "5.100.14",
+    "@tanstack/vue-table": "8.21.3",
+    "@tiptap/extension-link": "3.30.1",
+    "@tiptap/extension-placeholder": "3.30.1",
+    "@tiptap/extension-underline": "3.30.1",
+    "@tiptap/starter-kit": "3.30.1",
+    "@tiptap/vue-3": "3.30.1",
+    "@unovis/ts": "1.7.1",
+    "@unovis/vue": "1.7.1",
+    "@vee-validate/yup": "4.15.1",
+    "@vueuse/core": "14.3.0",
+    "axios": "1.16.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "dayjs": "1.11.21",
+    "libphonenumber-js": "1.13.7",
+    "reka-ui": "2.9.8",
+    "tailwind-merge": "3.6.0",
+    "tailwindcss": "4.3.0",
+    "tw-animate-css": "1.4.0",
+    "vee-validate": "4.15.1",
+    "vue": "3.5.35",
+    "vue-advanced-cropper": "2.8.9",
+    "vue-input-otp": "0.3.2",
+    "vue-router": "5.1.0",
+    "vue-sonner": "2.0.9",
+    "yup": "1.7.1"
+  },
+  "tooling": [
+    "@tailwindcss/vite",
+    "@iconify/tailwind4",
+    "@iconify-json/hugeicons",
+    "tw-animate-css"
+  ],
+  "registries": [
+    "components/form/index.ts"
+  ],
+  "core": {
+    "package": "@masarat-tech/kit-core",
+    "items": [
+      "composables/mediaValue",
+      "lib/defineEnv",
+      "lib/errors",
+      "lib/labels",
+      "lib/navigation",
+      "lib/table",
+      "lib/upload",
+      "lib/yup",
+      "utils/apiError",
+      "utils/clipboard",
+      "utils/countries",
+      "utils/extractUrlDetails",
+      "utils/format",
+      "utils/openExternalLink",
+      "utils/toast"
+    ]
+  },
+  "items": [
+    {
+      "name": "composables/mediaValue",
+      "type": "composable",
+      "files": [
+        "composables/mediaValue.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/multiStepFormPersistence",
+      "type": "composable",
+      "files": [
+        "composables/multiStepFormPersistence.ts"
+      ],
+      "dependencies": [
+        "vee-validate",
+        "vue"
+      ],
+      "registryDependencies": [
+        "composables/mediaValue",
+        "form/multi-step-form"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/types",
+      "type": "composable",
+      "files": [
+        "composables/types.ts"
+      ],
+      "dependencies": [
+        "@tanstack/vue-query",
+        "vue"
+      ],
+      "registryDependencies": [
+        "lib/table",
+        "types/api"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useDarkTheme",
+      "type": "composable",
+      "files": [
+        "composables/useDarkTheme.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "constants/theme"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useDataInfiniteScroll",
+      "type": "composable",
+      "files": [
+        "composables/useDataInfiniteScroll.ts"
+      ],
+      "dependencies": [
+        "@tanstack/vue-query",
+        "vue"
+      ],
+      "registryDependencies": [
+        "composables/types",
+        "composables/useTableController",
+        "composables/useTableState",
+        "lib/table",
+        "types/api"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useDataTable",
+      "type": "composable",
+      "files": [
+        "composables/useDataTable.ts"
+      ],
+      "dependencies": [
+        "@tanstack/vue-query",
+        "vue"
+      ],
+      "registryDependencies": [
+        "composables/types",
+        "composables/useTableController",
+        "composables/useTableState",
+        "lib/table",
+        "types/api"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useDialog",
+      "type": "composable",
+      "files": [
+        "composables/useDialog.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useFormMedia",
+      "type": "composable",
+      "files": [
+        "composables/useFormMedia.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "composables/mediaValue",
+        "composables/useUploadImage",
+        "types/media"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useMultiStepForm",
+      "type": "composable",
+      "files": [
+        "composables/useMultiStepForm.ts"
+      ],
+      "dependencies": [
+        "@vee-validate/yup",
+        "vee-validate",
+        "vue",
+        "yup"
+      ],
+      "registryDependencies": [
+        "composables/multiStepFormPersistence",
+        "form/multi-step-form",
+        "utils/apiError"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useNetwork",
+      "type": "composable",
+      "files": [
+        "composables/useNetwork.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useTableController",
+      "type": "composable",
+      "files": [
+        "composables/useTableController.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "composables/types",
+        "lib/table"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useTableState",
+      "type": "composable",
+      "files": [
+        "composables/useTableState.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "composables/types",
+        "lib/table"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useUploadImage",
+      "type": "composable",
+      "files": [
+        "composables/useUploadImage.ts"
+      ],
+      "dependencies": [
+        "@tanstack/vue-query"
+      ],
+      "registryDependencies": [
+        "lib/upload",
+        "utils/apiError",
+        "utils/toast"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useVirtualScroll",
+      "type": "composable",
+      "files": [
+        "composables/useVirtualScroll.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "component",
+      "files": [
+        "components/confirm-dialog/ConfirmDialog.vue"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "ui/button",
+        "ui/dialog",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "constants/theme",
+      "type": "constants",
+      "files": [
+        "constants/theme.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "CopyText",
+      "type": "component",
+      "files": [
+        "components/CopyText.vue"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "utils/clipboard"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "css/colors",
+      "type": "tokens",
+      "files": [
+        "css/colors.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "css/index",
+      "type": "tokens",
+      "files": [
+        "css/index.css"
+      ],
+      "dependencies": [
+        "tailwindcss",
+        "tw-animate-css"
+      ],
+      "registryDependencies": [
+        "css/colors",
+        "css/token",
+        "css/typography",
+        "css/utilities"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "css/token",
+      "type": "tokens",
+      "files": [
+        "css/token.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "css/typography",
+      "type": "tokens",
+      "files": [
+        "css/typography.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "css/utilities",
+      "type": "tokens",
+      "files": [
+        "css/utilities.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "data-table",
+      "type": "component",
+      "files": [
+        "components/data-table/InfiniteScrollTable.vue",
+        "components/data-table/Table.vue",
+        "components/data-table/TableHead.vue",
+        "components/data-table/TablePagination.vue",
+        "components/data-table/TableRow.vue",
+        "components/data-table/labels.ts",
+        "components/data-table/useDataTableState.ts",
+        "components/data-table/useTableRowClick.ts"
+      ],
+      "dependencies": [
+        "@tanstack/vue-table",
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "lib/labels",
+        "lib/table",
+        "lib/test-ids",
+        "placeholders",
+        "types/api",
+        "ui/button",
+        "ui/dropdown-menu",
+        "ui/pagination",
+        "ui/skeleton",
+        "ui/table",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "EntityAvatar",
+      "type": "component",
+      "files": [
+        "components/EntityAvatar.vue"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "ui/avatar"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ErrorBoundary",
+      "type": "component",
+      "files": [
+        "components/ErrorBoundary.vue"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "placeholders"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form-dialog",
+      "type": "component",
+      "files": [
+        "components/form-dialog/FormDialog.vue"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "ui/button",
+        "ui/dialog",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/checkbox",
+      "type": "component",
+      "files": [
+        "components/form/checkbox/BaseCheckbox.vue",
+        "components/form/checkbox/Checkbox.vue",
+        "components/form/checkbox/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "class-variance-authority",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "ui/checkbox",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "form/checkbox-group",
+      "type": "component",
+      "files": [
+        "components/form/checkbox-group/BaseCheckboxGroup.vue",
+        "components/form/checkbox-group/CheckboxGroup.vue",
+        "components/form/checkbox-group/index.ts",
+        "components/form/checkbox-group/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "class-variance-authority",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/checkbox",
+        "form/shared",
+        "form/types"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "form/date-picker",
+      "type": "component",
+      "files": [
+        "components/form/date-picker/BaseDatePicker.vue",
+        "components/form/date-picker/DatePicker.vue",
+        "components/form/date-picker/types.ts"
+      ],
+      "dependencies": [
+        "@internationalized/date",
+        "@vueuse/core",
+        "dayjs",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "icon",
+        "ui/button",
+        "ui/calendar",
+        "ui/input",
+        "ui/popover",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/editor",
+      "type": "component",
+      "files": [
+        "components/form/editor/BaseEditor.vue",
+        "components/form/editor/Editor.vue",
+        "components/form/editor/EditorSkeleton.vue",
+        "components/form/editor/EditorToolbar.vue",
+        "components/form/editor/editor.css",
+        "components/form/editor/index.ts",
+        "components/form/editor/labels.ts",
+        "components/form/editor/toolbar-items.ts",
+        "components/form/editor/types.ts"
+      ],
+      "dependencies": [
+        "@tiptap/extension-link",
+        "@tiptap/extension-placeholder",
+        "@tiptap/extension-underline",
+        "@tiptap/starter-kit",
+        "@tiptap/vue-3",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "icon",
+        "lib/labels",
+        "tooltip",
+        "ui/button",
+        "ui/input",
+        "ui/popover",
+        "ui/skeleton",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/file-upload",
+      "type": "component",
+      "files": [
+        "components/form/file-upload/BaseFileUpload.vue",
+        "components/form/file-upload/FileUpload.vue",
+        "components/form/file-upload/FileUploadItem.vue",
+        "components/form/file-upload/FileUploadSkeleton.vue",
+        "components/form/file-upload/labels.ts",
+        "components/form/file-upload/types.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "composables/mediaValue",
+        "form/shared",
+        "form/types",
+        "icon",
+        "lib/labels",
+        "types/media",
+        "ui/button",
+        "ui/skeleton",
+        "utils/format",
+        "utils/index",
+        "utils/toast"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/image-upload",
+      "type": "component",
+      "files": [
+        "components/form/image-upload/BaseImageUpload.vue",
+        "components/form/image-upload/ImageCropperDialog.vue",
+        "components/form/image-upload/ImageUpload.vue",
+        "components/form/image-upload/ImageUploadBlock.vue",
+        "components/form/image-upload/ImageUploadHorizontal.vue",
+        "components/form/image-upload/ImageUploadSkeleton.vue",
+        "components/form/image-upload/labels.ts",
+        "components/form/image-upload/types.ts"
+      ],
+      "dependencies": [
+        "vue",
+        "vue-advanced-cropper"
+      ],
+      "registryDependencies": [
+        "composables/mediaValue",
+        "form/shared",
+        "form/types",
+        "icon",
+        "lib/labels",
+        "lib/test-ids",
+        "types/media",
+        "ui/button",
+        "ui/dialog",
+        "ui/skeleton",
+        "utils/index",
+        "utils/toast"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/infinite-scroll-select",
+      "type": "component",
+      "files": [
+        "components/form/infinite-scroll-select/BaseInfiniteScrollSelect.vue",
+        "components/form/infinite-scroll-select/InfiniteScrollSelect.vue",
+        "components/form/infinite-scroll-select/InfiniteScrollSelectSkeleton.vue",
+        "components/form/infinite-scroll-select/types.ts"
+      ],
+      "dependencies": [
+        "@tanstack/vue-query",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "composables/useDataInfiniteScroll",
+        "form/shared",
+        "form/types",
+        "icon",
+        "infinite-scroll",
+        "ui/combobox",
+        "ui/skeleton"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/input-color",
+      "type": "component",
+      "files": [
+        "components/form/input-color/BaseInputColor.vue",
+        "components/form/input-color/ColorDefaultVariant.vue",
+        "components/form/input-color/ColorPalettePopover.vue",
+        "components/form/input-color/ColorPopoverContent.vue",
+        "components/form/input-color/ColorSwatchVariant.vue",
+        "components/form/input-color/ColorWheelVariant.vue",
+        "components/form/input-color/CustomColorPicker.vue",
+        "components/form/input-color/InputColor.vue",
+        "components/form/input-color/colorFieldContext.ts",
+        "components/form/input-color/colorUtils.ts",
+        "components/form/input-color/constants.ts",
+        "components/form/input-color/index.ts",
+        "components/form/input-color/labels.ts",
+        "components/form/input-color/types.ts",
+        "components/form/input-color/useColorField.ts",
+        "components/form/input-color/useInPageEyeDropper.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "icon",
+        "lib/labels",
+        "ui/input",
+        "ui/popover",
+        "utils/clipboard",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/input-number",
+      "type": "component",
+      "files": [
+        "components/form/input-number/BaseInputNumber.vue",
+        "components/form/input-number/InputNumber.vue",
+        "components/form/input-number/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "icon",
+        "ui/number-field",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/input-otp",
+      "type": "component",
+      "files": [
+        "components/form/input-otp/BaseInputOtp.vue",
+        "components/form/input-otp/InputOtp.vue",
+        "components/form/input-otp/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue",
+        "vue-input-otp"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "ui/input-otp"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "form/input-password",
+      "type": "component",
+      "files": [
+        "components/form/input-password/BaseInputPassword.vue",
+        "components/form/input-password/InputPassword.vue",
+        "components/form/input-password/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/input-text",
+        "form/shared",
+        "form/types",
+        "icon"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/input-text",
+      "type": "component",
+      "files": [
+        "components/form/input-text/BaseInputText.vue",
+        "components/form/input-text/InputText.vue",
+        "components/form/input-text/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "icon",
+        "ui/input",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/multi-step-form",
+      "type": "component",
+      "files": [
+        "components/form/multi-step-form/MultiStepForm.vue",
+        "components/form/multi-step-form/StepIndicator.vue",
+        "components/form/multi-step-form/index.ts",
+        "components/form/multi-step-form/types.ts"
+      ],
+      "dependencies": [
+        "vee-validate",
+        "vue",
+        "yup"
+      ],
+      "registryDependencies": [
+        "composables/useMultiStepForm",
+        "icon",
+        "lib/labels",
+        "ui/button",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/phone",
+      "type": "component",
+      "files": [
+        "components/form/phone/BasePhoneInput.vue",
+        "components/form/phone/PhoneInput.vue",
+        "components/form/phone/labels.ts",
+        "components/form/phone/types.ts"
+      ],
+      "dependencies": [
+        "libphonenumber-js",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "icon",
+        "lib/labels",
+        "ui/input",
+        "ui/popover",
+        "utils/countries",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/radio",
+      "type": "component",
+      "files": [
+        "components/form/radio/BaseRadio.vue",
+        "components/form/radio/Radio.vue",
+        "components/form/radio/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "ui/radio-group",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "form/radio-group",
+      "type": "component",
+      "files": [
+        "components/form/radio-group/BaseRadioGroup.vue",
+        "components/form/radio-group/RadioGroup.vue",
+        "components/form/radio-group/index.ts",
+        "components/form/radio-group/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "class-variance-authority",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "ui/radio-group",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "form/select",
+      "type": "component",
+      "files": [
+        "components/form/select/Select.vue",
+        "components/form/select/types.ts"
+      ],
+      "dependencies": [
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "ui/combobox"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "form/shared",
+      "type": "component",
+      "files": [
+        "components/form/shared/FieldShell.vue",
+        "components/form/shared/allowedTypesLabel.ts",
+        "components/form/shared/fileTypes.ts",
+        "components/form/shared/fileValidation.ts",
+        "components/form/shared/index.ts",
+        "components/form/shared/mediaDisplay.ts",
+        "components/form/shared/types.ts",
+        "components/form/shared/useBaseSlots.ts",
+        "components/form/shared/useFieldId.ts",
+        "components/form/shared/useFieldModel.ts",
+        "components/form/shared/useObjectUrls.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/types",
+        "lib/labels",
+        "types/media",
+        "ui/form",
+        "ui/label",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "form/switch",
+      "type": "component",
+      "files": [
+        "components/form/switch/BaseSwitch.vue",
+        "components/form/switch/Switch.vue",
+        "components/form/switch/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "class-variance-authority",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "ui/switch",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "form/tags-input",
+      "type": "component",
+      "files": [
+        "components/form/tags-input/BaseTagsInput.vue",
+        "components/form/tags-input/TagsInput.vue",
+        "components/form/tags-input/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "ui/tags-input"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "form/textarea",
+      "type": "component",
+      "files": [
+        "components/form/textarea/TextAreaWithMedia.vue",
+        "components/form/textarea/Textarea.vue",
+        "components/form/textarea/types.ts"
+      ],
+      "dependencies": [
+        "vee-validate",
+        "vue"
+      ],
+      "registryDependencies": [
+        "composables/mediaValue",
+        "form/file-upload",
+        "form/shared",
+        "form/types",
+        "icon",
+        "lib/labels",
+        "tooltip",
+        "types/media",
+        "ui/button",
+        "ui/textarea",
+        "utils/format",
+        "utils/index",
+        "utils/toast"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/types",
+      "type": "component",
+      "files": [
+        "components/form/types.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "icon",
+      "type": "component",
+      "files": [
+        "components/icon/Icon.vue",
+        "components/icon/index.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "image",
+      "type": "component",
+      "files": [
+        "components/image/Image.vue",
+        "components/image/placeholder.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "composables/useDarkTheme"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "infinite-scroll",
+      "type": "component",
+      "files": [
+        "components/infinite-scroll/InfiniteScroll.vue"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "composables/useVirtualScroll",
+        "icon",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "lib/api",
+      "type": "lib",
+      "files": [
+        "lib/api/client.ts",
+        "lib/api/table.ts"
+      ],
+      "dependencies": [
+        "axios"
+      ],
+      "registryDependencies": [
+        "lib/table"
+      ],
+      "barrels": [],
+      "appBound": true,
+      "appBoundReason": "the Axios client reads its base url from the app env",
+      "appDependencies": [
+        "config/env.ts"
+      ]
+    },
+    {
+      "name": "lib/defineEnv",
+      "type": "lib",
+      "files": [
+        "lib/defineEnv.ts"
+      ],
+      "dependencies": [
+        "yup"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "lib/errors",
+      "type": "lib",
+      "files": [
+        "lib/errors/flattenErrors.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "lib/labels",
+      "type": "lib",
+      "files": [
+        "lib/labels.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "lib/navigation",
+      "type": "lib",
+      "files": [
+        "lib/navigation.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "lib/query-client",
+      "type": "lib",
+      "files": [
+        "lib/query-client.ts"
+      ],
+      "dependencies": [
+        "@tanstack/vue-query"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "lib/table",
+      "type": "lib",
+      "files": [
+        "lib/table/config.ts",
+        "lib/table/derive.ts",
+        "lib/table/envelopeContract.ts",
+        "lib/table/index.ts",
+        "lib/table/mappingContract.ts",
+        "lib/table/types.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "lib/test-ids",
+      "type": "lib",
+      "files": [
+        "lib/test-ids.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "lib/upload",
+      "type": "lib",
+      "files": [
+        "lib/upload/config.ts",
+        "lib/upload/index.ts",
+        "lib/upload/types.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "lib/yup",
+      "type": "lib",
+      "files": [
+        "lib/yup/index.ts",
+        "lib/yup/locale.ts",
+        "lib/yup/messages.ts",
+        "lib/yup/methods.ts",
+        "lib/yup/translate.ts"
+      ],
+      "dependencies": [
+        "libphonenumber-js",
+        "yup"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "PageWrapper",
+      "type": "component",
+      "files": [
+        "components/PageWrapper.vue"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "placeholders",
+      "type": "component",
+      "files": [
+        "components/placeholders/ComingSoonPlaceholder.vue",
+        "components/placeholders/EmptyPlaceholder.vue",
+        "components/placeholders/ErrorPlaceholder.vue"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "image",
+        "lib/test-ids",
+        "ui/button",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "StatusBadge",
+      "type": "component",
+      "files": [
+        "components/StatusBadge.vue"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "Tabs",
+      "type": "component",
+      "files": [
+        "components/Tabs.vue"
+      ],
+      "dependencies": [
+        "vue",
+        "vue-router"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "tooltip",
+      "type": "component",
+      "files": [
+        "components/tooltip/Tooltip.vue"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "ui/tooltip"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "types/api",
+      "type": "types",
+      "files": [
+        "types/api.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "types/global",
+      "type": "ambient",
+      "files": [
+        "types/global.d.ts"
+      ],
+      "dependencies": [
+        "@tanstack/vue-table"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "ambient": true,
+      "appDependencies": []
+    },
+    {
+      "name": "types/media",
+      "type": "types",
+      "files": [
+        "types/media.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "composables/mediaValue"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/accordion",
+      "type": "component",
+      "files": [
+        "components/ui/accordion/Accordion.vue",
+        "components/ui/accordion/AccordionContent.vue",
+        "components/ui/accordion/AccordionItem.vue",
+        "components/ui/accordion/AccordionTrigger.vue",
+        "components/ui/accordion/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/avatar",
+      "type": "component",
+      "files": [
+        "components/ui/avatar/Avatar.vue",
+        "components/ui/avatar/AvatarFallback.vue",
+        "components/ui/avatar/AvatarImage.vue",
+        "components/ui/avatar/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/button",
+      "type": "component",
+      "files": [
+        "components/ui/button/Button.vue",
+        "components/ui/button/index.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/calendar",
+      "type": "component",
+      "files": [
+        "components/ui/calendar/Calendar.vue",
+        "components/ui/calendar/CalendarCell.vue",
+        "components/ui/calendar/CalendarCellTrigger.vue",
+        "components/ui/calendar/CalendarGrid.vue",
+        "components/ui/calendar/CalendarGridBody.vue",
+        "components/ui/calendar/CalendarGridHead.vue",
+        "components/ui/calendar/CalendarGridRow.vue",
+        "components/ui/calendar/CalendarHeadCell.vue",
+        "components/ui/calendar/CalendarHeader.vue",
+        "components/ui/calendar/CalendarHeading.vue",
+        "components/ui/calendar/CalendarNextButton.vue",
+        "components/ui/calendar/CalendarPrevButton.vue",
+        "components/ui/calendar/index.ts"
+      ],
+      "dependencies": [
+        "@internationalized/date",
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "ui/button",
+        "ui/native-select",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/card",
+      "type": "component",
+      "files": [
+        "components/ui/card/Card.vue",
+        "components/ui/card/CardAction.vue",
+        "components/ui/card/CardContent.vue",
+        "components/ui/card/CardDescription.vue",
+        "components/ui/card/CardFooter.vue",
+        "components/ui/card/CardHeader.vue",
+        "components/ui/card/CardTitle.vue",
+        "components/ui/card/index.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/chart",
+      "type": "component",
+      "files": [
+        "components/ui/chart/ChartContainer.vue",
+        "components/ui/chart/ChartCrosshair.vue",
+        "components/ui/chart/ChartLegend.vue",
+        "components/ui/chart/ChartLegendContent.vue",
+        "components/ui/chart/ChartSingleTooltip.vue",
+        "components/ui/chart/ChartStyle.vue",
+        "components/ui/chart/ChartTooltip.vue",
+        "components/ui/chart/ChartTooltipContent.vue",
+        "components/ui/chart/index.ts",
+        "components/ui/chart/interface.ts",
+        "components/ui/chart/utils.ts"
+      ],
+      "dependencies": [
+        "@unovis/ts",
+        "@unovis/vue",
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "ui/button",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/chart-area",
+      "type": "component",
+      "files": [
+        "components/ui/chart-area/AreaChart.vue",
+        "components/ui/chart-area/index.ts"
+      ],
+      "dependencies": [
+        "@unovis/ts",
+        "@unovis/vue",
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "ui/chart",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/chart-bar",
+      "type": "component",
+      "files": [
+        "components/ui/chart-bar/BarChart.vue",
+        "components/ui/chart-bar/index.ts"
+      ],
+      "dependencies": [
+        "@unovis/ts",
+        "@unovis/vue",
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "ui/chart",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/chart-donut",
+      "type": "component",
+      "files": [
+        "components/ui/chart-donut/DonutChart.vue",
+        "components/ui/chart-donut/index.ts"
+      ],
+      "dependencies": [
+        "@unovis/ts",
+        "@unovis/vue",
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "ui/chart",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/chart-line",
+      "type": "component",
+      "files": [
+        "components/ui/chart-line/LineChart.vue",
+        "components/ui/chart-line/index.ts"
+      ],
+      "dependencies": [
+        "@unovis/ts",
+        "@unovis/vue",
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "ui/chart",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/checkbox",
+      "type": "component",
+      "files": [
+        "components/ui/checkbox/Checkbox.vue",
+        "components/ui/checkbox/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "class-variance-authority",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/combobox",
+      "type": "component",
+      "files": [
+        "components/ui/combobox/Combobox.vue",
+        "components/ui/combobox/ComboboxAnchor.vue",
+        "components/ui/combobox/ComboboxCancel.vue",
+        "components/ui/combobox/ComboboxContent.vue",
+        "components/ui/combobox/ComboboxEmpty.vue",
+        "components/ui/combobox/ComboboxInput.vue",
+        "components/ui/combobox/ComboboxItem.vue",
+        "components/ui/combobox/ComboboxItemIndicator.vue",
+        "components/ui/combobox/ComboboxPortal.vue",
+        "components/ui/combobox/ComboboxRoot.vue",
+        "components/ui/combobox/ComboboxTrigger.vue",
+        "components/ui/combobox/ComboboxViewport.vue",
+        "components/ui/combobox/comboboxStyles.ts",
+        "components/ui/combobox/index.ts",
+        "components/ui/combobox/useComboboxSelection.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "lib/labels",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/dialog",
+      "type": "component",
+      "files": [
+        "components/ui/dialog/Dialog.vue",
+        "components/ui/dialog/DialogClose.vue",
+        "components/ui/dialog/DialogContent.vue",
+        "components/ui/dialog/DialogDescription.vue",
+        "components/ui/dialog/DialogFooter.vue",
+        "components/ui/dialog/DialogHeader.vue",
+        "components/ui/dialog/DialogOverlay.vue",
+        "components/ui/dialog/DialogRoot.vue",
+        "components/ui/dialog/DialogScrollContent.vue",
+        "components/ui/dialog/DialogTitle.vue",
+        "components/ui/dialog/DialogTrigger.vue",
+        "components/ui/dialog/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "ui/button",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/dropdown-menu",
+      "type": "component",
+      "files": [
+        "components/ui/dropdown-menu/DropdownMenu.vue",
+        "components/ui/dropdown-menu/DropdownMenuCheckboxItem.vue",
+        "components/ui/dropdown-menu/DropdownMenuContent.vue",
+        "components/ui/dropdown-menu/DropdownMenuGroup.vue",
+        "components/ui/dropdown-menu/DropdownMenuItem.vue",
+        "components/ui/dropdown-menu/DropdownMenuLabel.vue",
+        "components/ui/dropdown-menu/DropdownMenuRadioGroup.vue",
+        "components/ui/dropdown-menu/DropdownMenuRadioItem.vue",
+        "components/ui/dropdown-menu/DropdownMenuSeparator.vue",
+        "components/ui/dropdown-menu/DropdownMenuShortcut.vue",
+        "components/ui/dropdown-menu/DropdownMenuSub.vue",
+        "components/ui/dropdown-menu/DropdownMenuSubContent.vue",
+        "components/ui/dropdown-menu/DropdownMenuSubTrigger.vue",
+        "components/ui/dropdown-menu/DropdownMenuTrigger.vue",
+        "components/ui/dropdown-menu/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/form",
+      "type": "component",
+      "files": [
+        "components/ui/form/FormControl.vue",
+        "components/ui/form/FormDescription.vue",
+        "components/ui/form/FormItem.vue",
+        "components/ui/form/FormLabel.vue",
+        "components/ui/form/FormMessage.vue",
+        "components/ui/form/index.ts",
+        "components/ui/form/injectionKeys.ts",
+        "components/ui/form/useFormField.ts"
+      ],
+      "dependencies": [
+        "reka-ui",
+        "vee-validate",
+        "vue"
+      ],
+      "registryDependencies": [
+        "ui/label",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/input",
+      "type": "component",
+      "files": [
+        "components/ui/input/Input.vue",
+        "components/ui/input/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "class-variance-authority",
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/input-otp",
+      "type": "component",
+      "files": [
+        "components/ui/input-otp/InputOTP.vue",
+        "components/ui/input-otp/InputOTPGroup.vue",
+        "components/ui/input-otp/InputOTPSeparator.vue",
+        "components/ui/input-otp/InputOTPSlot.vue",
+        "components/ui/input-otp/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue",
+        "vue-input-otp"
+      ],
+      "registryDependencies": [
+        "icon",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/label",
+      "type": "component",
+      "files": [
+        "components/ui/label/Label.vue",
+        "components/ui/label/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/native-select",
+      "type": "component",
+      "files": [
+        "components/ui/native-select/NativeSelect.vue",
+        "components/ui/native-select/NativeSelectOptGroup.vue",
+        "components/ui/native-select/NativeSelectOption.vue",
+        "components/ui/native-select/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/number-field",
+      "type": "component",
+      "files": [
+        "components/ui/number-field/NumberField.vue",
+        "components/ui/number-field/NumberFieldContent.vue",
+        "components/ui/number-field/NumberFieldDecrement.vue",
+        "components/ui/number-field/NumberFieldIncrement.vue",
+        "components/ui/number-field/NumberFieldInput.vue",
+        "components/ui/number-field/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "ui/input",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/pagination",
+      "type": "component",
+      "files": [
+        "components/ui/pagination/Pagination.vue",
+        "components/ui/pagination/PaginationContent.vue",
+        "components/ui/pagination/PaginationEllipsis.vue",
+        "components/ui/pagination/PaginationFirst.vue",
+        "components/ui/pagination/PaginationItem.vue",
+        "components/ui/pagination/PaginationLast.vue",
+        "components/ui/pagination/PaginationNext.vue",
+        "components/ui/pagination/PaginationPrevious.vue",
+        "components/ui/pagination/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "ui/button",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/popover",
+      "type": "component",
+      "files": [
+        "components/ui/popover/Popover.vue",
+        "components/ui/popover/PopoverAnchor.vue",
+        "components/ui/popover/PopoverContent.vue",
+        "components/ui/popover/PopoverRoot.vue",
+        "components/ui/popover/PopoverTrigger.vue",
+        "components/ui/popover/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/radio-group",
+      "type": "component",
+      "files": [
+        "components/ui/radio-group/RadioGroup.vue",
+        "components/ui/radio-group/RadioGroupItem.vue",
+        "components/ui/radio-group/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/skeleton",
+      "type": "component",
+      "files": [
+        "components/ui/skeleton/Skeleton.vue",
+        "components/ui/skeleton/index.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/sonner",
+      "type": "component",
+      "files": [
+        "components/ui/sonner/CustomToast.vue",
+        "components/ui/sonner/Sonner.vue",
+        "components/ui/sonner/index.ts"
+      ],
+      "dependencies": [
+        "vue",
+        "vue-sonner"
+      ],
+      "registryDependencies": [
+        "icon",
+        "lib/test-ids"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/switch",
+      "type": "component",
+      "files": [
+        "components/ui/switch/Switch.vue",
+        "components/ui/switch/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "class-variance-authority",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/table",
+      "type": "component",
+      "files": [
+        "components/ui/table/Table.vue",
+        "components/ui/table/TableBody.vue",
+        "components/ui/table/TableCaption.vue",
+        "components/ui/table/TableCell.vue",
+        "components/ui/table/TableEmpty.vue",
+        "components/ui/table/TableFooter.vue",
+        "components/ui/table/TableHead.vue",
+        "components/ui/table/TableHeader.vue",
+        "components/ui/table/TableRow.vue",
+        "components/ui/table/index.ts",
+        "components/ui/table/utils.ts"
+      ],
+      "dependencies": [
+        "@tanstack/vue-table",
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/tags-input",
+      "type": "component",
+      "files": [
+        "components/ui/tags-input/TagsInput.vue",
+        "components/ui/tags-input/TagsInputInput.vue",
+        "components/ui/tags-input/TagsInputItem.vue",
+        "components/ui/tags-input/TagsInputItemDelete.vue",
+        "components/ui/tags-input/TagsInputItemText.vue",
+        "components/ui/tags-input/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "ui/input",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/textarea",
+      "type": "component",
+      "files": [
+        "components/ui/textarea/Textarea.vue",
+        "components/ui/textarea/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "vue"
+      ],
+      "registryDependencies": [
+        "ui/input",
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "ui/tooltip",
+      "type": "component",
+      "files": [
+        "components/ui/tooltip/Tooltip.vue",
+        "components/ui/tooltip/TooltipContent.vue",
+        "components/ui/tooltip/TooltipProvider.vue",
+        "components/ui/tooltip/TooltipTrigger.vue",
+        "components/ui/tooltip/index.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/apiError",
+      "type": "util",
+      "files": [
+        "utils/apiError.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "lib/errors"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/clipboard",
+      "type": "util",
+      "files": [
+        "utils/clipboard.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils/toast"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/countries",
+      "type": "util",
+      "files": [
+        "utils/countries.ts"
+      ],
+      "dependencies": [
+        "libphonenumber-js"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/device",
+      "type": "util",
+      "files": [
+        "utils/device.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/extractUrlDetails",
+      "type": "util",
+      "files": [
+        "utils/extractUrlDetails.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils/format"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/format",
+      "type": "util",
+      "files": [
+        "utils/format/currency.ts",
+        "utils/format/date.ts",
+        "utils/format/decimal.ts",
+        "utils/format/duration.ts",
+        "utils/format/fileSize.ts",
+        "utils/format/index.ts",
+        "utils/format/list.ts",
+        "utils/format/number.ts",
+        "utils/format/pattern.ts",
+        "utils/format/shared.ts",
+        "utils/format/text.ts"
+      ],
+      "dependencies": [
+        "dayjs"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/index",
+      "type": "util",
+      "files": [
+        "utils/index.ts"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/openExternalLink",
+      "type": "util",
+      "files": [
+        "utils/openExternalLink.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/sonnerNotifier",
+      "type": "util",
+      "files": [
+        "utils/sonnerNotifier.ts"
+      ],
+      "dependencies": [
+        "vue",
+        "vue-sonner"
+      ],
+      "registryDependencies": [
+        "icon",
+        "ui/sonner",
+        "utils/toast"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/toast",
+      "type": "util",
+      "files": [
+        "utils/toast.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    }
+  ]
+}

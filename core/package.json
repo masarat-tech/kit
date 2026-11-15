@@ -1,0 +1,111 @@
+{
+  "name": "@masarat-tech/kit-core",
+  "version": "0.1.0",
+  "description": "Framework-free logic of the starter kit: table, upload, formatting, yup helpers, error reading.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./composables/mediaValue": {
+      "types": "./dist/composables/mediaValue.d.ts",
+      "import": "./dist/composables/mediaValue.js"
+    },
+    "./lib/defineEnv": {
+      "types": "./dist/lib/defineEnv.d.ts",
+      "import": "./dist/lib/defineEnv.js"
+    },
+    "./lib/errors": {
+      "types": "./dist/lib/errors/flattenErrors.d.ts",
+      "import": "./dist/lib/errors/flattenErrors.js"
+    },
+    "./lib/labels": {
+      "types": "./dist/lib/labels.d.ts",
+      "import": "./dist/lib/labels.js"
+    },
+    "./lib/navigation": {
+      "types": "./dist/lib/navigation.d.ts",
+      "import": "./dist/lib/navigation.js"
+    },
+    "./lib/table": {
+      "types": "./dist/lib/table/index.d.ts",
+      "import": "./dist/lib/table/index.js"
+    },
+    "./lib/table/*": {
+      "types": "./dist/lib/table/*.d.ts",
+      "import": "./dist/lib/table/*.js"
+    },
+    "./lib/upload": {
+      "types": "./dist/lib/upload/index.d.ts",
+      "import": "./dist/lib/upload/index.js"
+    },
+    "./lib/upload/*": {
+      "types": "./dist/lib/upload/*.d.ts",
+      "import": "./dist/lib/upload/*.js"
+    },
+    "./lib/yup": {
+      "types": "./dist/lib/yup/index.d.ts",
+      "import": "./dist/lib/yup/index.js"
+    },
+    "./lib/yup/*": {
+      "types": "./dist/lib/yup/*.d.ts",
+      "import": "./dist/lib/yup/*.js"
+    },
+    "./utils/apiError": {
+      "types": "./dist/utils/apiError.d.ts",
+      "import": "./dist/utils/apiError.js"
+    },
+    "./utils/clipboard": {
+      "types": "./dist/utils/clipboard.d.ts",
+      "import": "./dist/utils/clipboard.js"
+    },
+    "./utils/countries": {
+      "types": "./dist/utils/countries.d.ts",
+      "import": "./dist/utils/countries.js"
+    },
+    "./utils/extractUrlDetails": {
+      "types": "./dist/utils/extractUrlDetails.d.ts",
+      "import": "./dist/utils/extractUrlDetails.js"
+    },
+    "./utils/format": {
+      "types": "./dist/utils/format/index.d.ts",
+      "import": "./dist/utils/format/index.js"
+    },
+    "./utils/format/*": {
+      "types": "./dist/utils/format/*.d.ts",
+      "import": "./dist/utils/format/*.js"
+    },
+    "./utils/openExternalLink": {
+      "types": "./dist/utils/openExternalLink.d.ts",
+      "import": "./dist/utils/openExternalLink.js"
+    },
+    "./utils/toast": {
+      "types": "./dist/utils/toast.d.ts",
+      "import": "./dist/utils/toast.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "dayjs": "^1.11.21",
+    "libphonenumber-js": "^1.13.7",
+    "yup": "^1.7.1"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "dayjs": "1.11.21",
+    "libphonenumber-js": "1.13.7",
+    "yup": "1.7.1"
+  }
+}

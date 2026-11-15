@@ -1,0 +1,174 @@
+// Plans and applies the installation of registry items into another project.
+import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { dirname, join, posix } from 'node:path';
+import { syncRegistry } from './fieldRegistry.mjs';
+import { recordInstalled } from './lock.mjs';
+import { rewriteToPackage, targetUses } from './core.mjs';
+
+export class KitError extends Error {}
+
+const byName = (registry) => new Map(registry.items.map((item) => [item.name, item]));
+
+/** The requested items plus everything they need, each once, dependencies first. */
+export function resolveClosure(registry, names) {
+  const items = byName(registry);
+  const ordered = [];
+  const seen = new Set();
+
+  const visit = (name, requestedBy) => {
+    if (seen.has(name)) return;
+    const item = items.get(name);
+    if (!item) {
+      const close = [...items.keys()].filter((n) => n.includes(name.split('/').pop() ?? '')).slice(0, 5);
+      const hint = close.length ? ` Did you mean: ${close.join(', ')}?` : '';
+      throw new KitError(`Unknown item "${name}"${requestedBy ? ` (needed by ${requestedBy})` : ''}.${hint}`);
+    }
+    seen.add(name);
+    item.registryDependencies.forEach((dep) => visit(dep, name));
+    ordered.push(item);
+  };
+
+  names.forEach((name) => visit(name));
+  return ordered;
+}
+
+const sameContent = (text, target) => text.replace(/\r\n/g, '\n') === readFileSync(target, 'utf8').replace(/\r\n/g, '\n');
+
+/** `^8.21.3`, `~8.0.0` and `8.21.3` give 8; `^0.7.1` gives 0.7 (a 0.x minor is breaking). Null when it is no plain range. */
+function majorOf(range) {
+  const match = /^[\^~>=\s]*(\d+)(?:\.(\d+))?/.exec(range ?? '');
+  if (!match) return null;
+  return match[1] === '0' ? `0.${match[2] ?? 0}` : match[1];
+}
+
+/** What installing would do. Reads the source and the target; writes nothing. */
+export function planInstall({ registry, names, sourceRoot, targetRoot, srcDir = 'src' }) {
+  const items = resolveClosure(registry, names);
+  // Ambient typings are not imported by anything, so a component install brings them along.
+  if (items.some((i) => i.type === 'component')) {
+    for (const item of registry.items.filter((i) => i.ambient && !items.includes(i))) items.unshift(item);
+  }
+  const targetSrc = join(targetRoot, srcDir);
+
+  // A project that depends on the core package gets those items from it, not as copies, and its
+  // copies import them from the package.
+  const core = registry.core && targetUses(targetRoot, registry.core) ? registry.core : null;
+  const viaPackage = core ? items.filter((i) => core.items.includes(i.name)).map((i) => i.name) : [];
+
+  const files = items
+    .filter((item) => !viaPackage.includes(item.name))
+    .flatMap((item) =>
+      item.files.map((file) => {
+        const from = join(sourceRoot, file);
+        if (!existsSync(from)) throw new KitError(`Registry lists ${file} but it is missing from the source. Run "kit build".`);
+        const to = join(targetSrc, file);
+        const raw = readFileSync(from, 'utf8');
+        const text = core && /\.(ts|vue)$/.test(file) ? rewriteToPackage(raw, core, file) : raw;
+        const status = !existsSync(to) ? 'new' : sameContent(text, to) ? 'identical' : 'differs';
+        return { item: item.name, file, from, to, status, text };
+      })
+    );
+
+  const packageFile = join(targetRoot, 'package.json');
+  const declaredRanges = existsSync(packageFile)
+    ? (() => {
+        const pkg = JSON.parse(readFileSync(packageFile, 'utf8'));
+        return { ...pkg.dependencies, ...pkg.devDependencies };
+      })()
+    : {};
+  const declared = new Set(Object.keys(declaredRanges));
+  const npm = [...new Set(items.flatMap((i) => i.dependencies))].sort();
+
+  return {
+    items,
+    files,
+    core,
+    viaPackage,
+    barrels: [...new Set(items.flatMap((i) => i.barrels))].sort(),
+    registries: registry.registries ?? [],
+    npm: {
+      all: npm,
+      missing: npm.filter((name) => !declared.has(name)),
+      versions: registry.packages ?? {},
+      // Packages the project already has, at another major than the tested version (a breaking release).
+      mismatched: npm
+        .filter((name) => declared.has(name) && registry.packages?.[name])
+        .filter((name) => majorOf(declaredRanges[name]) !== majorOf(registry.packages[name]))
+        .map((name) => ({ name, yours: declaredRanges[name], starter: registry.packages[name] })),
+      packageJson: existsSync(packageFile),
+    },
+    // Build-time packages nothing imports (Tailwind plugin, icon set), needed once styled components are in.
+    tooling: items.some((i) => i.type === 'component' || i.type === 'tokens')
+      ? (registry.tooling ?? []).filter((name) => !declared.has(name) && !npm.includes(name))
+      : [],
+    appBound: items.filter((i) => i.appBound).map((i) => ({ name: i.name, why: i.appBoundReason })),
+    requested: names,
+  };
+}
+
+const EXPORT_LINE = /^\s*export\s+(?:type\s+)?(?:\*|\{[^}]*\})(?:\s+as\s+\w+)?\s+from\s+['"](\.[^'"]*)['"]\s*;?\s*$/;
+
+/** Export lines of the source barrel that point at installed files. */
+export function barrelLines({ sourceRoot, barrel, installed }) {
+  const text = readFileSync(join(sourceRoot, barrel), 'utf8').replace(/\r\n/g, '\n');
+  const dir = posix.dirname(barrel);
+  const resolves = (spec) => {
+    const base = posix.normalize(posix.join(dir, spec));
+    return [base, `${base}.ts`, `${base}.vue`, `${base}/index.ts`].some((candidate) => installed.has(candidate));
+  };
+  return text.split('\n').filter((line) => {
+    const match = EXPORT_LINE.exec(line);
+    return match && resolves(match[1]);
+  });
+}
+
+/** Writes the files and adds the barrel lines. Skips files that differ unless `overwrite`. */
+export function applyInstall(plan, { sourceRoot, targetRoot, srcDir = 'src', overwrite = false, dryRun = false }) {
+  const written = [];
+  const skipped = [];
+  for (const entry of plan.files) {
+    if (entry.status === 'identical') continue;
+    if (entry.status === 'differs' && !overwrite) {
+      skipped.push(entry);
+      continue;
+    }
+    written.push(entry);
+    if (dryRun) continue;
+    mkdirSync(dirname(entry.to), { recursive: true });
+    writeFileSync(entry.to, entry.text);
+  }
+
+  if (!dryRun) recordInstalled(targetRoot, plan.files, { overwrite });
+
+  const installed = new Set(plan.files.map((f) => f.file));
+  const targetSrc = join(targetRoot, srcDir);
+
+  // Registry files (the `Field` object) list components one by one: write only the installed ones.
+  const present = { has: (path) => installed.has(path) || existsSync(join(targetSrc, path)) };
+  const registriesSynced = [];
+  for (const file of plan.registries) {
+    const result = syncRegistry({ sourceRoot, targetSrc, file, present, dryRun });
+    if (result.added.length || result.unmergeable) registriesSynced.push({ file, ...result });
+    if (result.added.length || existsSync(join(targetSrc, file))) installed.add(file);
+  }
+
+  const barrelsAdded = [];
+  for (const barrel of plan.barrels) {
+    const lines = barrelLines({ sourceRoot, barrel, installed });
+    const target = join(targetRoot, srcDir, barrel);
+    const existing = existsSync(target) ? readFileSync(target, 'utf8') : '';
+    const known = new Set(existing.replace(/\r\n/g, '\n').split('\n').map((l) => l.trim()));
+    const missing = lines.filter((line) => !known.has(line.trim()));
+    if (!missing.length) continue;
+    barrelsAdded.push({ barrel, lines: missing });
+    if (dryRun) continue;
+    mkdirSync(dirname(target), { recursive: true });
+    const eol = existing.includes('\r\n') ? '\r\n' : '\n';
+    const body = existing && !existing.endsWith('\n') ? existing + eol : existing;
+    writeFileSync(target, body + missing.join(eol) + eol);
+  }
+
+  return { written, skipped, barrelsAdded, registriesSynced, dryRun };
+}
+
+export const isDirectory = (path) => existsSync(path) && statSync(path).isDirectory();

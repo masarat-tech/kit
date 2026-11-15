@@ -1,0 +1,77 @@
+// `kit.lock.json` in the project: the files `add` installed, with a hash of each as installed. It lets
+// a later run tell which of them the kit has stopped shipping (a renamed or removed file), and
+// whether you changed them since, so `kit prune` removes only unmodified copies.
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+
+export const LOCK_FILE = 'kit.lock.json';
+
+/** Line endings do not count: a CRLF checkout of an unchanged file has the same hash. */
+export const hashText = (text) => createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex');
+const hashFile = (path) => hashText(readFileSync(path, 'utf8'));
+
+export function readLock(targetRoot) {
+  const file = join(targetRoot, LOCK_FILE);
+  if (!existsSync(file)) return { version: 1, files: {} };
+  const lock = JSON.parse(readFileSync(file, 'utf8'));
+  return { version: 1, files: lock.files ?? {} };
+}
+
+export function writeLock(targetRoot, lock) {
+  const files = Object.fromEntries(Object.entries(lock.files).sort(([a], [b]) => a.localeCompare(b)));
+  writeFileSync(join(targetRoot, LOCK_FILE), JSON.stringify({ version: 1, files }, null, 2) + '\n');
+}
+
+/** Records the files `add` wrote or found identical. A file you changed and kept is not recorded. */
+export function recordInstalled(targetRoot, entries, { overwrite }) {
+  const lock = readLock(targetRoot);
+  for (const entry of entries) {
+    if (entry.status === 'differs' && !overwrite) continue;
+    lock.files[entry.file] = hashText(entry.text);
+  }
+  writeLock(targetRoot, lock);
+}
+
+/**
+ * Files the lock lists that the registry no longer ships:
+ * `removable` are unchanged since install, `modified` you edited, `gone` are already deleted.
+ */
+export function findObsolete({ targetRoot, srcDir = 'src', registry }) {
+  const lock = readLock(targetRoot);
+  const shipped = new Set(registry.items.flatMap((item) => item.files));
+  const found = { removable: [], modified: [], gone: [], tracked: Object.keys(lock.files).length };
+
+  for (const [file, hash] of Object.entries(lock.files)) {
+    if (shipped.has(file)) continue;
+    const path = join(targetRoot, srcDir, file);
+    if (!existsSync(path)) found.gone.push(file);
+    else if (hashFile(path) === hash) found.removable.push(file);
+    else found.modified.push(file);
+  }
+  return found;
+}
+
+function removeEmptyFolders(from, stopAt) {
+  for (let dir = dirname(from); dir.startsWith(stopAt) && dir !== stopAt; dir = dirname(dir)) {
+    if (!existsSync(dir) || readdirSync(dir).length) return;
+    rmdirSync(dir);
+  }
+}
+
+/** Deletes the unmodified obsolete files, forgets the ones already gone, and keeps edited ones. */
+export function pruneObsolete({ targetRoot, srcDir = 'src', registry, dryRun = false }) {
+  const found = findObsolete({ targetRoot, srcDir, registry });
+  if (dryRun) return found;
+
+  const lock = readLock(targetRoot);
+  const srcRoot = join(targetRoot, srcDir);
+  for (const file of found.removable) {
+    rmSync(join(srcRoot, file));
+    removeEmptyFolders(join(srcRoot, file), srcRoot);
+    delete lock.files[file];
+  }
+  for (const file of found.gone) delete lock.files[file];
+  writeLock(targetRoot, lock);
+  return found;
+}
