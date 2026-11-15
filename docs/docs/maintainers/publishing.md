@@ -7,6 +7,7 @@ Publisher: **Beshoy Morad**, Head of Frontend, Masarat.
 ## Decisions
 
 - **Names (decided):** CLI `@masarat-tech/kit`, core `@masarat-tech/kit-core`. The npm organization is `masarat-tech`, created by the publisher; the publisher is logged in as its owner. (The scope `@masarat` was dropped because the organization has this name.)
+- **License: MIT.** Anyone may use, copy and modify the published packages. Changing it later does not affect versions already published.
 - **Visibility (decided): public.** Anyone can read the packages. The CLI package will contain the component source (the design) of the starter, so only publish what you are happy to have public.
 
 Other names that were considered: `mason-kit`, `frontkit`, `keystone-kit`, `foundry-kit` (the unscoped ones were unpublished when checked) and the personal scope `@beshoymorad/*`. A company scope was preferred because it survives people changing roles.
@@ -27,8 +28,8 @@ Three artifacts, not one:
 | Package names | Done |
 | CLI bundling and pack trial | Done |
 | Core metadata (`publishConfig`, `prepack`, `engines`) | Done |
-| Git repository for `kit/`, `repository` and `homepage` fields | **To do** |
-| License decision (both packages say `UNLICENSED` for now) | **To do** |
+| Git repository `masarat-tech/kit` (private), `repository`, `homepage`, `bugs`, `author` fields | Done |
+| License: MIT, copyright Masarat (`LICENSE` in the repo root and in both packages) | Done |
 | Remove `"private": true` from `kit/cli/package.json` | At the first publish |
 | First publish under the `next` tag, then install from the registry and run the demo script | To do |
 

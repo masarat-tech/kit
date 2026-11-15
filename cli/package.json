@@ -25,17 +25,28 @@
     "registry.json",
     "kit.config.mjs",
     "files",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "keywords": [
     "vue",
     "starter",
     "components",
     "cli",
     "masarat"
-  ]
+  ],
+  "author": "Beshoy Morad",
+  "homepage": "https://github.com/masarat-tech/kit#readme",
+  "bugs": {
+    "url": "https://github.com/masarat-tech/kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masarat-tech/kit.git",
+    "directory": "cli"
+  }
 }

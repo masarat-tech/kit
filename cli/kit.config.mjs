@@ -9,6 +9,14 @@ export default {
   // on `package` gets them from it; the rest of the kit still arrives as copies. Rename it here.
   core: {
     package: '@masarat-tech/kit-core',
+    // Written into the generated package.json (the CLI's own package.json is edited by hand).
+    meta: {
+      author: 'Beshoy Morad',
+      license: 'MIT',
+      homepage: 'https://github.com/masarat-tech/kit#readme',
+      bugs: 'https://github.com/masarat-tech/kit/issues',
+      repository: 'https://github.com/masarat-tech/kit.git',
+    },
     items: [
       'lib/table',
       'lib/upload',

@@ -249,7 +249,7 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
   );
 
   return {
-    registry: { version: 1, packages, tooling: [...tooling], registries: [...registries], ...(core ? { core: { package: core.package, items: [...core.items].sort() } } : {}), items: out },
+    registry: { version: 1, packages, tooling: [...tooling], registries: [...registries], ...(core ? { core: { package: core.package, items: [...core.items].sort(), ...(core.meta ? { meta: core.meta } : {}) } } : {}), items: out },
     coupled,
     kitFileCount: kitFiles.length,
   };
