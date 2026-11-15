@@ -1,7 +1,6 @@
 {
   "name": "@masarat-tech/kit",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Installs shared Vue components, composables and logic from the Masarat starter into your project, then you own them.",
   "bin": {

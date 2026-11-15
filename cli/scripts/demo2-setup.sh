@@ -10,6 +10,10 @@ SRC="${DEMO2_SRC:-$KIT/../demos/second}"   # the hand-written files of the demo
 # CORE=1: the framework-free items come from @masarat-tech/kit-core (linked from ../core), not copies.
 CORE_DIR="$KIT/../core"
 
+# REGISTRY=1: use the published packages (tag next) instead of this checkout: `npx @masarat-tech/kit@next`
+# runs the CLI and @masarat-tech/kit-core comes from the registry. It implies CORE=1.
+if [ "${REGISTRY:-0}" = "1" ]; then CORE=1; KITCMD=(npx --yes @masarat-tech/kit@next); else KITCMD=(node "$KIT/bin/kit.mjs"); fi
+
 run() { echo "\$ $*"; "$@"; }
 
 run pnpm create vite@latest "$TARGET" --template vue-ts --no-interactive
@@ -18,12 +22,13 @@ echo "\$ printf 'allowBuilds:\\n  vue-demi: false\\n  msw: false\\n' > pnpm-work
 printf 'allowBuilds:\n  vue-demi: false\n  msw: false\n' > pnpm-workspace.yaml
 run pnpm install
 
-if [ "${CORE:-0}" = "1" ]; then run pnpm add "file:$CORE_DIR"; fi
+if [ "${REGISTRY:-0}" = "1" ]; then run pnpm add @masarat-tech/kit-core@next
+elif [ "${CORE:-0}" = "1" ]; then run pnpm add "file:$CORE_DIR"; fi
 
 # Install the kit items; the command prints the pinned packages it needs
 ITEMS="css/index ui/button ui/dialog ui/sonner form/input-text form/select form/phone data-table placeholders ErrorBoundary image utils/format utils/toast utils/sonnerNotifier utils/apiError lib/yup lib/labels lib/query-client composables/useDarkTheme composables/useDataTable composables/useDataInfiniteScroll infinite-scroll composables/useFormMedia"
-echo "\$ node $KIT/bin/kit.mjs add $ITEMS --to ."
-OUT=$(node "$KIT/bin/kit.mjs" add $ITEMS --to .)
+echo "\$ ${KITCMD[*]} add $ITEMS --to ."
+OUT=$("${KITCMD[@]}" add $ITEMS --to .)
 echo "$OUT" | grep -v "^  [+~] " | tail -12
 PKGS=$(echo "$OUT" | sed -n 's/^  pnpm add \([^-].*\)$/\1/p')
 TOOLS=$(echo "$OUT" | sed -n 's/^  pnpm add -D \(.*\)$/\1/p')
@@ -35,7 +40,7 @@ run pnpm add vue-router@^5.1.0 pinia@^3.0.4 vue-i18n@^11.4.8 ofetch @vee-validat
 run pnpm add -D vitest@^4.1.10 jsdom@^29.1.1 @vue/test-utils@^2.4.11 msw@^2.15.0
 
 # Project setup: the @ alias, Tailwind plugin, tsconfig paths and css import
-run node "$KIT/bin/kit.mjs" init --to .
+run "${KITCMD[@]}" init --to .
 
 # The hand-written files: the app, the backend wiring and the tests
 mkdir -p src/pages src/api src/i18n src/stores tests
