@@ -74,6 +74,7 @@ export const projectCommands = {
       printSteps([...steps, ...(lint?.steps ?? []), ...syncAgents({ targetRoot, registry, templateRoot })]);
       console.log('\n+ added, ~ changed, = already set up, ! yours is kept or do it by hand.');
       if (lint?.missing.length) console.log(`\nInstall the lint and format tools:\n  pnpm add -D ${lint.missing.join(' ')}`);
+      if (lint?.missing.length || flags.hooks) console.log('pnpm 11 asks to approve build scripts once: run "pnpm approve-builds" and allow vue-demi.');
       if (flags.hooks) console.log('\nThe pre-commit hook is installed by "pnpm install" (husky\'s prepare script) in a git repository.');
       if (agents.length) console.log(`\nAgent rules for ${agents.join(', ')}: kit add and kit update keep them in step with your items.`);
       console.log('\nNext: kit add <item...>   (see kit list)');

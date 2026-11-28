@@ -17,7 +17,11 @@ pnpm add ...                                    # the lines add and init printed
 pnpm add @vee-validate/yup                      # used by the form below, not by the kit pieces
 ```
 
-Add first: `init` then finds the stylesheet to import and writes the agent rules for what you added. Then use them:
+Add first: `init` then finds the stylesheet to import and writes the agent rules for what you added. Remove the template's `import './style.css'` from `src/main.ts` (init reminds you).
+
+pnpm 11 runs no dependency build script until you approve it, and stops later commands until you do. When it asks, run `pnpm approve-builds` and allow `vue-demi` (the starter does too).
+
+Then use them:
 
 ```vue
 <script setup lang="ts">
@@ -27,8 +31,11 @@ Add first: `init` then finds the stylesheet to import and writes the agent rules
   import { Field } from '@/components/form';
   import { rules } from '@/lib/yup';
 
-  const { handleSubmit } = useForm({ validationSchema: toTypedSchema(yup.object({ email: rules.email() })) });
-  const submit = handleSubmit((values) => console.log(values));
+  const schema = yup.object({ email: rules.email() });
+  const { handleSubmit } = useForm({ validationSchema: toTypedSchema(schema) });
+  const submit = handleSubmit(async (values) => {
+    await fetch('/api/subscribe', { method: 'POST', body: JSON.stringify(values) });
+  });
 </script>
 
 <template>
