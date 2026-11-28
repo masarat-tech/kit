@@ -22,17 +22,16 @@ export default {
       'lib/upload',
       'lib/labels',
       'lib/errors',
-      'lib/navigation',
       'lib/defineEnv',
       'lib/yup',
-      'composables/mediaValue',
       'utils/apiError',
       'utils/clipboard',
       'utils/countries',
       'utils/extractUrlDetails',
       'utils/format',
+      'utils/media',
       'utils/openExternalLink',
-      'utils/toast',
+      'utils/permissions',
     ],
   },
 
@@ -55,7 +54,6 @@ export default {
     '^components/LanguageSwitcher\\.vue$',
     // Docs and error-page pieces of the starter.
     '^components/(card|codeblock)/',
-    '^components/ExceptionState\\.vue$',
     // Reads the app's own src/assets folder.
     '^utils/getDynamicAssets\\.ts$',
     '^components/ui/sidebar/',
@@ -64,8 +62,8 @@ export default {
     // The starter's storage backend (presigned urls over its Axios client).
     '^lib/api/upload\\.ts$',
     // The starter's own query keys (users, corporates...): a registry each project writes.
-    '^lib/query-keys\\.ts$',
-    '^composables/(useAuthRedirect|useCan|useTableLabels)\\.ts$',
+    '^lib/queryKeys\\.ts$',
+    '^composables/(useAuthRedirect|useTableLabels)\\.ts$',
   ],
 
   // Shared items that import app code on purpose. A project edits these for its own backend.

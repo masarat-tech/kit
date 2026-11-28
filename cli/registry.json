@@ -45,11 +45,9 @@
   "core": {
     "package": "@masarat-tech/kit-core",
     "items": [
-      "composables/mediaValue",
       "lib/defineEnv",
       "lib/errors",
       "lib/labels",
-      "lib/navigation",
       "lib/table",
       "lib/upload",
       "lib/yup",
@@ -58,8 +56,9 @@
       "utils/countries",
       "utils/extractUrlDetails",
       "utils/format",
+      "utils/media",
       "utils/openExternalLink",
-      "utils/toast"
+      "utils/permissions"
     ],
     "meta": {
       "author": "Beshoy Morad",
@@ -71,29 +70,17 @@
   },
   "items": [
     {
-      "name": "composables/mediaValue",
+      "name": "composables/tableHelpers",
       "type": "composable",
       "files": [
-        "composables/mediaValue.ts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/multiStepFormPersistence",
-      "type": "composable",
-      "files": [
-        "composables/multiStepFormPersistence.ts"
+        "composables/tableHelpers.ts"
       ],
       "dependencies": [
-        "vee-validate",
         "vue"
       ],
       "registryDependencies": [
-        "composables/mediaValue",
-        "form/multi-step-form"
+        "composables/types",
+        "lib/table"
       ],
       "barrels": [],
       "appDependencies": []
@@ -109,8 +96,7 @@
         "vue"
       ],
       "registryDependencies": [
-        "lib/table",
-        "types/api"
+        "lib/table"
       ],
       "barrels": [],
       "appDependencies": []
@@ -125,9 +111,7 @@
         "@vueuse/core",
         "vue"
       ],
-      "registryDependencies": [
-        "constants/theme"
-      ],
+      "registryDependencies": [],
       "barrels": [],
       "appDependencies": []
     },
@@ -142,11 +126,10 @@
         "vue"
       ],
       "registryDependencies": [
+        "composables/tableHelpers",
         "composables/types",
-        "composables/useTableController",
         "composables/useTableState",
-        "lib/table",
-        "types/api"
+        "lib/table"
       ],
       "barrels": [],
       "appDependencies": []
@@ -162,11 +145,10 @@
         "vue"
       ],
       "registryDependencies": [
+        "composables/tableHelpers",
         "composables/types",
-        "composables/useTableController",
         "composables/useTableState",
-        "lib/table",
-        "types/api"
+        "lib/table"
       ],
       "barrels": [],
       "appDependencies": []
@@ -194,29 +176,9 @@
         "vue"
       ],
       "registryDependencies": [
-        "composables/mediaValue",
         "composables/useUploadImage",
-        "types/media"
-      ],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/useMultiStepForm",
-      "type": "composable",
-      "files": [
-        "composables/useMultiStepForm.ts"
-      ],
-      "dependencies": [
-        "@vee-validate/yup",
-        "vee-validate",
-        "vue",
-        "yup"
-      ],
-      "registryDependencies": [
-        "composables/multiStepFormPersistence",
-        "form/multi-step-form",
-        "utils/apiError"
+        "types/media",
+        "utils/media"
       ],
       "barrels": [],
       "appDependencies": []
@@ -231,22 +193,6 @@
         "vue"
       ],
       "registryDependencies": [],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/useTableController",
-      "type": "composable",
-      "files": [
-        "composables/useTableController.ts"
-      ],
-      "dependencies": [
-        "vue"
-      ],
-      "registryDependencies": [
-        "composables/types",
-        "lib/table"
-      ],
       "barrels": [],
       "appDependencies": []
     },
@@ -315,17 +261,6 @@
       "barrels": [
         "components/index.ts"
       ],
-      "appDependencies": []
-    },
-    {
-      "name": "constants/theme",
-      "type": "constants",
-      "files": [
-        "constants/theme.ts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [],
-      "barrels": [],
       "appDependencies": []
     },
     {
@@ -429,9 +364,8 @@
         "icon",
         "lib/labels",
         "lib/table",
-        "lib/test-ids",
+        "lib/testIds",
         "placeholders",
-        "types/api",
         "ui/button",
         "ui/dropdown-menu",
         "ui/pagination",
@@ -577,7 +511,7 @@
         "components/form/editor/editor.css",
         "components/form/editor/index.ts",
         "components/form/editor/labels.ts",
-        "components/form/editor/toolbar-items.ts",
+        "components/form/editor/toolbarItems.ts",
         "components/form/editor/types.ts"
       ],
       "dependencies": [
@@ -620,7 +554,6 @@
         "vue"
       ],
       "registryDependencies": [
-        "composables/mediaValue",
         "form/shared",
         "form/types",
         "icon",
@@ -630,6 +563,7 @@
         "ui/skeleton",
         "utils/format",
         "utils/index",
+        "utils/media",
         "utils/toast"
       ],
       "barrels": [
@@ -655,17 +589,17 @@
         "vue-advanced-cropper"
       ],
       "registryDependencies": [
-        "composables/mediaValue",
         "form/shared",
         "form/types",
         "icon",
         "lib/labels",
-        "lib/test-ids",
+        "lib/testIds",
         "types/media",
         "ui/button",
         "ui/dialog",
         "ui/skeleton",
         "utils/index",
+        "utils/media",
         "utils/toast"
       ],
       "barrels": [
@@ -840,19 +774,23 @@
         "components/form/multi-step-form/MultiStepForm.vue",
         "components/form/multi-step-form/StepIndicator.vue",
         "components/form/multi-step-form/index.ts",
-        "components/form/multi-step-form/types.ts"
+        "components/form/multi-step-form/persistence.ts",
+        "components/form/multi-step-form/types.ts",
+        "components/form/multi-step-form/useMultiStepForm.ts"
       ],
       "dependencies": [
+        "@vee-validate/yup",
         "vee-validate",
         "vue",
         "yup"
       ],
       "registryDependencies": [
-        "composables/useMultiStepForm",
         "icon",
         "lib/labels",
         "ui/button",
-        "utils/index"
+        "utils/apiError",
+        "utils/index",
+        "utils/media"
       ],
       "barrels": [
         "components/index.ts"
@@ -968,6 +906,7 @@
       ],
       "dependencies": [
         "@vueuse/core",
+        "vee-validate",
         "vue"
       ],
       "registryDependencies": [
@@ -1036,7 +975,6 @@
         "vue"
       ],
       "registryDependencies": [
-        "composables/mediaValue",
         "form/file-upload",
         "form/shared",
         "form/types",
@@ -1048,6 +986,7 @@
         "ui/textarea",
         "utils/format",
         "utils/index",
+        "utils/media",
         "utils/toast"
       ],
       "barrels": [
@@ -1126,6 +1065,7 @@
       "type": "lib",
       "files": [
         "lib/api/client.ts",
+        "lib/api/routeBuilder.ts",
         "lib/api/table.ts"
       ],
       "dependencies": [
@@ -1177,21 +1117,10 @@
       "appDependencies": []
     },
     {
-      "name": "lib/navigation",
+      "name": "lib/queryClient",
       "type": "lib",
       "files": [
-        "lib/navigation.ts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
-      "name": "lib/query-client",
-      "type": "lib",
-      "files": [
-        "lib/query-client.ts"
+        "lib/queryClient.ts"
       ],
       "dependencies": [
         "@tanstack/vue-query"
@@ -1205,10 +1134,9 @@
       "type": "lib",
       "files": [
         "lib/table/config.ts",
+        "lib/table/contract.ts",
         "lib/table/derive.ts",
-        "lib/table/envelopeContract.ts",
         "lib/table/index.ts",
-        "lib/table/mappingContract.ts",
         "lib/table/types.ts"
       ],
       "dependencies": [],
@@ -1217,10 +1145,10 @@
       "appDependencies": []
     },
     {
-      "name": "lib/test-ids",
+      "name": "lib/testIds",
       "type": "lib",
       "files": [
-        "lib/test-ids.ts"
+        "lib/testIds.ts"
       ],
       "dependencies": [],
       "registryDependencies": [],
@@ -1247,7 +1175,7 @@
         "lib/yup/index.ts",
         "lib/yup/locale.ts",
         "lib/yup/messages.ts",
-        "lib/yup/methods.ts",
+        "lib/yup/rules.ts",
         "lib/yup/translate.ts"
       ],
       "dependencies": [
@@ -1283,7 +1211,7 @@
       "registryDependencies": [
         "icon",
         "image",
-        "lib/test-ids",
+        "lib/testIds",
         "ui/button",
         "utils/index"
       ],
@@ -1363,7 +1291,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "composables/mediaValue"
+        "utils/media"
       ],
       "barrels": [],
       "appDependencies": []
@@ -1959,7 +1887,7 @@
       ],
       "registryDependencies": [
         "icon",
-        "lib/test-ids"
+        "lib/testIds"
       ],
       "barrels": [
         "components/index.ts"
@@ -2097,9 +2025,7 @@
         "utils/clipboard.ts"
       ],
       "dependencies": [],
-      "registryDependencies": [
-        "utils/toast"
-      ],
+      "registryDependencies": [],
       "barrels": [],
       "appDependencies": []
     },
@@ -2155,11 +2081,13 @@
         "utils/format/list.ts",
         "utils/format/number.ts",
         "utils/format/pattern.ts",
+        "utils/format/phone.ts",
         "utils/format/shared.ts",
         "utils/format/text.ts"
       ],
       "dependencies": [
-        "dayjs"
+        "dayjs",
+        "libphonenumber-js"
       ],
       "registryDependencies": [],
       "barrels": [],
@@ -2180,6 +2108,17 @@
       "appDependencies": []
     },
     {
+      "name": "utils/media",
+      "type": "util",
+      "files": [
+        "utils/media.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
       "name": "utils/openExternalLink",
       "type": "util",
       "files": [
@@ -2191,20 +2130,13 @@
       "appDependencies": []
     },
     {
-      "name": "utils/sonnerNotifier",
+      "name": "utils/permissions",
       "type": "util",
       "files": [
-        "utils/sonnerNotifier.ts"
+        "utils/permissions.ts"
       ],
-      "dependencies": [
-        "vue",
-        "vue-sonner"
-      ],
-      "registryDependencies": [
-        "icon",
-        "ui/sonner",
-        "utils/toast"
-      ],
+      "dependencies": [],
+      "registryDependencies": [],
       "barrels": [],
       "appDependencies": []
     },
@@ -2214,8 +2146,14 @@
       "files": [
         "utils/toast.ts"
       ],
-      "dependencies": [],
-      "registryDependencies": [],
+      "dependencies": [
+        "vue",
+        "vue-sonner"
+      ],
+      "registryDependencies": [
+        "icon",
+        "ui/sonner"
+      ],
       "barrels": [],
       "appDependencies": []
     }
