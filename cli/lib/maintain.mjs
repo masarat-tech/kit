@@ -1,11 +1,13 @@
 // What `kit build` and `kit check` share: the registry built from the starter with the kit's config,
 // and the list of problems that must stop a release.
+import { join } from 'node:path';
 import { buildRegistry } from './buildRegistry.mjs';
 import { checkCore } from './core.mjs';
+import { describeLint } from './lint.mjs';
 
 /** The registry as the current starter and config give it. Writes nothing. */
 export function buildFromConfig({ config, descriptions = {}, sourceRoot }) {
-  return buildRegistry({
+  const built = buildRegistry({
     sourceRoot,
     app: config.app,
     appBound: config.appBound,
@@ -15,6 +17,10 @@ export function buildFromConfig({ config, descriptions = {}, sourceRoot }) {
     core: config.core,
     descriptions,
   });
+  // The lint files sit at the starter root, next to src/.
+  const lint = describeLint(config.lint, join(sourceRoot, '..'));
+  if (lint) built.registry.lint = lint;
+  return built;
 }
 
 /**

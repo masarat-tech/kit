@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BUNDLE_DIR } from '../lib/bundle.mjs';
+import { TEMPLATE_DIR } from '../lib/lint.mjs';
 import { maintainCommands } from '../lib/commands/maintain.mjs';
 import { projectCommands } from '../lib/commands/project.mjs';
 import { KitError } from '../lib/install.mjs';
@@ -71,7 +72,9 @@ async function contextFor(name, flags) {
   if (!sourceRoot) {
     throw new KitError(maintaining ? `"kit ${name}" needs the starter (${starter}). Pass --source <dir>.` : `No kit files found (${paths.bundle}). Reinstall the kit, or pass --source <dir>.`);
   }
-  return { config, descriptions, sourceRoot, paths, registry: name === 'build' ? null : loadRegistry() };
+  // The root files init writes: next to src/ in a starter, in their own folder in the bundle.
+  const templateRoot = sourceRoot === paths.bundle ? join(paths.bundle, TEMPLATE_DIR) : join(sourceRoot, '..');
+  return { config, descriptions, sourceRoot, templateRoot, paths, registry: name === 'build' ? null : loadRegistry() };
 }
 
 const [name, ...rest] = process.argv.slice(2);

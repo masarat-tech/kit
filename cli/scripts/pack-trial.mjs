@@ -1,5 +1,6 @@
 // Proves the published package works without the repository: packs the CLI, installs the tarball in
-// an empty folder, hides nothing (the starter is not reachable from there) and runs `kit add`.
+// an empty folder, hides nothing (the starter is not reachable from there) and runs `kit add` and
+// `kit init`.
 // Usage: node scripts/pack-trial.mjs
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -47,6 +48,16 @@ if (differs.length) {
   console.error(`FAILED: differs from the starter: ${differs.join(', ')}`);
   process.exit(1);
 }
+// init writes the lint files from the bundle; dotfiles must survive npm pack.
+run('node', [kit, 'init', '--hooks', '--to', project], consumer);
+const lintFiles = ['eslint.config.ts', '.prettierrc', '.prettierignore', '.husky/pre-commit'];
+const lintMissing = lintFiles.filter((file) => !existsSync(join(project, file)) || (existsSync(join(starter, '..', file)) && readFileSync(join(project, file), 'utf8') !== readFileSync(join(starter, '..', file), 'utf8')));
+if (lintMissing.length) {
+  console.error(`FAILED: init did not write the kit's ${lintMissing.join(', ')}`);
+  process.exit(1);
+}
+console.log(`init wrote ${lintFiles.join(', ')} from the tarball`);
+
 const leaked = walk(installed).filter((file) => /spec\.ts$|node_modules\/.*node_modules/.test(file));
 console.log(`installed ${written} file(s) from the tarball; no starter needed; ${leaked.length} spec file(s) in the package`);
 console.log('PACK TRIAL OK');

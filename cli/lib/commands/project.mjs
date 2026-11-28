@@ -3,6 +3,7 @@
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { initProject } from '../init.mjs';
+import { initLint } from '../lint.mjs';
 import { KitError, applyInstall, isDirectory, planInstall, resolveClosure } from '../install.mjs';
 import { findObsolete } from '../lock.mjs';
 import { applyUpdate, planUpdate } from '../update.mjs';
@@ -38,17 +39,22 @@ function printSynced(result, srcDir) {
 
 export const projectCommands = {
   init: {
-    usage: 'kit init [--to <project>] [--src-dir src]',
-    summary: 'Prepare a Vite + Vue project: @ alias, Tailwind plugin, tsconfig paths, the kit stylesheet.',
-    run({ flags }) {
+    usage: 'kit init [--to <project>] [--src-dir src] [--no-lint] [--hooks]',
+    summary: 'Prepare a Vite + Vue project: @ alias, Tailwind, tsconfig paths, the kit stylesheet, ESLint and Prettier.',
+    run({ flags }, { registry, templateRoot }) {
       const { targetRoot, srcDir } = projectOf(flags);
       if (!existsSync(join(targetRoot, 'package.json'))) throw new KitError(`${targetRoot} has no package.json. Run it in your project, or pass --to.`);
-      for (const step of initProject({ targetRoot, srcDir })) {
-        const mark = { patched: '~', done: '=', manual: '!' }[step.status];
+      const steps = initProject({ targetRoot, srcDir });
+      const lint = flags['no-lint'] || !registry.lint ? null : initLint({ targetRoot, lint: registry.lint, templateRoot, hooks: Boolean(flags.hooks) });
+      for (const step of [...steps, ...(lint?.steps ?? [])]) {
+        const mark = { patched: '~', added: '+', done: '=', manual: '!' }[step.status];
         console.log(`${mark} ${step.file}: ${step.note}`);
         if (step.snippet) console.log(step.snippet.split('\n').map((line) => `    ${line}`).join('\n'));
       }
-      console.log('\n~ changed, = already set up, ! do it by hand (snippet above).\nNext: kit add <item...>   (see kit list)');
+      console.log('\n+ added, ~ changed, = already set up, ! yours is kept or do it by hand.');
+      if (lint?.missing.length) console.log(`\nInstall the lint and format tools:\n  pnpm add -D ${lint.missing.join(' ')}`);
+      if (flags.hooks) console.log('\nThe pre-commit hook is installed by "pnpm install" (husky\'s prepare script) in a git repository.');
+      console.log('\nNext: kit add <item...>   (see kit list)');
     },
   },
 

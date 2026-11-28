@@ -1,7 +1,9 @@
 // A published CLI cannot read the starter, so it carries the files it copies. `kit bundle` writes
-// every file `add` can read (item files, barrels, registry files) into `files/` next to registry.json.
+// every file `add` can read (item files, barrels, registry files) into `files/` next to registry.json,
+// and the root files `init` writes into `files/_project/`.
 import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { TEMPLATE_DIR, lintTemplateFiles } from './lint.mjs';
 
 export const BUNDLE_DIR = 'files';
 
@@ -22,10 +24,13 @@ export function writeBundle({ registry, sourceRoot, outDir }) {
   if (missing.length) throw new Error(`The source lacks ${missing.length} file(s) the registry lists: ${missing.slice(0, 5).join(', ')}. Run "kit build".`);
 
   rmSync(outDir, { recursive: true, force: true });
-  for (const file of files) {
-    const to = join(outDir, file);
+  const copy = (from, to) => {
     mkdirSync(dirname(to), { recursive: true });
-    copyFileSync(join(sourceRoot, file), to);
-  }
-  return files.length;
+    copyFileSync(from, to);
+  };
+  for (const file of files) copy(join(sourceRoot, file), join(outDir, file));
+  // The starter's root files `kit init` writes (eslint, prettier...), kept apart from src files.
+  const templates = lintTemplateFiles(registry.lint);
+  for (const file of templates) copy(join(sourceRoot, '..', file), join(outDir, TEMPLATE_DIR, file));
+  return files.length + templates.length;
 }

@@ -39,6 +39,24 @@ export default {
     ],
   },
 
+  // Lint and format setup `kit init` writes into a project: the starter's own files (paths from the
+  // starter root), each with the packages it needs, and the package.json scripts that run them.
+  // `hooks` is what `kit init --hooks` adds on top: a pre-commit hook running lint-staged.
+  lint: {
+    files: {
+      'eslint.config.ts': ['eslint', '@eslint/js', 'typescript-eslint', 'eslint-plugin-vue', 'eslint-config-prettier', 'globals', 'jiti'],
+      '.prettierrc': ['prettier', 'prettier-plugin-tailwindcss'],
+      '.prettierignore': [],
+    },
+    scripts: ['lint', 'lint:fix', 'format'],
+    hooks: {
+      files: { '.husky/pre-commit': ['husky', 'lint-staged'] },
+      scripts: ['prepare'],
+      // package.json keys copied as they are in the starter.
+      keys: ['lint-staged'],
+    },
+  },
+
   // Typings other code relies on without importing them (global types, library augmentations).
   // The installer adds them whenever it installs a component.
   ambient: ['types/global.d.ts'],
