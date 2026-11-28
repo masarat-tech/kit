@@ -122,13 +122,17 @@ export function barrelLines({ sourceRoot, barrel, installed }) {
   });
 }
 
-/** Writes the files and adds the barrel lines. Skips files that differ unless `overwrite`. */
+/**
+ * Writes the files and adds the barrel lines. Skips files that differ unless `overwrite`, which is
+ * a boolean or a function that decides per file (`kit update` replaces only the unedited ones).
+ */
 export function applyInstall(plan, { sourceRoot, targetRoot, srcDir = 'src', overwrite = false, dryRun = false }) {
+  const replaces = typeof overwrite === 'function' ? overwrite : () => overwrite;
   const written = [];
   const skipped = [];
   for (const entry of plan.files) {
     if (entry.status === 'identical') continue;
-    if (entry.status === 'differs' && !overwrite) {
+    if (entry.status === 'differs' && !replaces(entry)) {
       skipped.push(entry);
       continue;
     }
@@ -138,7 +142,7 @@ export function applyInstall(plan, { sourceRoot, targetRoot, srcDir = 'src', ove
     writeFileSync(entry.to, entry.text);
   }
 
-  if (!dryRun) recordInstalled(targetRoot, plan.files, { overwrite });
+  if (!dryRun) recordInstalled(targetRoot, plan.files, { overwrite: replaces });
 
   const installed = new Set(plan.files.map((f) => f.file));
   const targetSrc = join(targetRoot, srcDir);

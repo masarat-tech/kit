@@ -48,6 +48,7 @@
       "lib/defineEnv",
       "lib/errors",
       "lib/labels",
+      "lib/routeBuilder",
       "lib/table",
       "lib/upload",
       "lib/yup",
@@ -72,6 +73,7 @@
     {
       "name": "composables/tableHelpers",
       "type": "composable",
+      "description": "Which table state to show (loading, error, rows, empty) and page navigation helpers.",
       "files": [
         "composables/tableHelpers.ts"
       ],
@@ -88,6 +90,7 @@
     {
       "name": "composables/types",
       "type": "composable",
+      "description": "Types of the table and infinite-scroll composables.",
       "files": [
         "composables/types.ts"
       ],
@@ -104,6 +107,7 @@
     {
       "name": "composables/useDarkTheme",
       "type": "composable",
+      "description": "The light/dark choice, saved, following the device until the user picks one.",
       "files": [
         "composables/useDarkTheme.ts"
       ],
@@ -118,6 +122,7 @@
     {
       "name": "composables/useDataInfiniteScroll",
       "type": "composable",
+      "description": "An infinite-scroll list over TanStack Query, for any backend pagination.",
       "files": [
         "composables/useDataInfiniteScroll.ts"
       ],
@@ -137,6 +142,7 @@
     {
       "name": "composables/useDataTable",
       "type": "composable",
+      "description": "A paginated table over TanStack Query, for any backend pagination.",
       "files": [
         "composables/useDataTable.ts"
       ],
@@ -156,6 +162,7 @@
     {
       "name": "composables/useDialog",
       "type": "composable",
+      "description": "Open/close state for a dialog.",
       "files": [
         "composables/useDialog.ts"
       ],
@@ -169,6 +176,7 @@
     {
       "name": "composables/useFormMedia",
       "type": "composable",
+      "description": "Turns media field values into what the API expects on submit.",
       "files": [
         "composables/useFormMedia.ts"
       ],
@@ -186,6 +194,7 @@
     {
       "name": "composables/useNetwork",
       "type": "composable",
+      "description": "Online/offline state, with a callback when the connection drops.",
       "files": [
         "composables/useNetwork.ts"
       ],
@@ -199,6 +208,7 @@
     {
       "name": "composables/useTableState",
       "type": "composable",
+      "description": "Page, limit, sort, search and filters of a table, kept in one place.",
       "files": [
         "composables/useTableState.ts"
       ],
@@ -216,6 +226,7 @@
     {
       "name": "composables/useUploadImage",
       "type": "composable",
+      "description": "A mutation that uploads files with the project uploader.",
       "files": [
         "composables/useUploadImage.ts"
       ],
@@ -233,6 +244,7 @@
     {
       "name": "composables/useVirtualScroll",
       "type": "composable",
+      "description": "Renders only the visible rows of a long list.",
       "files": [
         "composables/useVirtualScroll.ts"
       ],
@@ -246,6 +258,7 @@
     {
       "name": "confirm-dialog",
       "type": "component",
+      "description": "A yes/no dialog for destructive or important actions, with a loading state while it runs.",
       "files": [
         "components/confirm-dialog/ConfirmDialog.vue"
       ],
@@ -266,6 +279,7 @@
     {
       "name": "CopyText",
       "type": "component",
+      "description": "Text with a copy button that shows a tick only when the copy worked.",
       "files": [
         "components/CopyText.vue"
       ],
@@ -282,6 +296,7 @@
     {
       "name": "css/colors",
       "type": "tokens",
+      "description": "The colour palette (gray, primary... shades).",
       "files": [
         "css/colors.css"
       ],
@@ -293,6 +308,7 @@
     {
       "name": "css/index",
       "type": "tokens",
+      "description": "The stylesheet entry: Tailwind, fonts and every token file.",
       "files": [
         "css/index.css"
       ],
@@ -312,6 +328,7 @@
     {
       "name": "css/token",
       "type": "tokens",
+      "description": "Semantic colour tokens (backgrounds, text, borders) for light and dark.",
       "files": [
         "css/token.css"
       ],
@@ -323,6 +340,7 @@
     {
       "name": "css/typography",
       "type": "tokens",
+      "description": "Type scale tokens.",
       "files": [
         "css/typography.css"
       ],
@@ -334,6 +352,7 @@
     {
       "name": "css/utilities",
       "type": "tokens",
+      "description": "Tailwind utilities the components use (container, hide-scrollbar).",
       "files": [
         "css/utilities.css"
       ],
@@ -345,6 +364,7 @@
     {
       "name": "data-table",
       "type": "component",
+      "description": "Paginated and infinite-scroll tables over TanStack Table, with sorting, row clicks and a pagination footer.",
       "files": [
         "components/data-table/InfiniteScrollTable.vue",
         "components/data-table/Table.vue",
@@ -381,6 +401,7 @@
     {
       "name": "EntityAvatar",
       "type": "component",
+      "description": "A name with its logo, or the first two letters of the name when there is no logo.",
       "files": [
         "components/EntityAvatar.vue"
       ],
@@ -394,6 +415,7 @@
     {
       "name": "ErrorBoundary",
       "type": "component",
+      "description": "Catches a render error in its children and shows a fallback instead of a blank page.",
       "files": [
         "components/ErrorBoundary.vue"
       ],
@@ -411,6 +433,7 @@
     {
       "name": "form-dialog",
       "type": "component",
+      "description": "A dialog that hosts a form: submit, cancel, and a loading state while it saves.",
       "files": [
         "components/form-dialog/FormDialog.vue"
       ],
@@ -430,6 +453,7 @@
     {
       "name": "form/checkbox",
       "type": "component",
+      "description": "A checkbox field with label, hint and validation message (vee-validate name or v-model).",
       "files": [
         "components/form/checkbox/BaseCheckbox.vue",
         "components/form/checkbox/Checkbox.vue",
@@ -452,6 +476,7 @@
     {
       "name": "form/checkbox-group",
       "type": "component",
+      "description": "A group of checkboxes whose value is the array of checked options.",
       "files": [
         "components/form/checkbox-group/BaseCheckboxGroup.vue",
         "components/form/checkbox-group/CheckboxGroup.vue",
@@ -474,6 +499,7 @@
     {
       "name": "form/date-picker",
       "type": "component",
+      "description": "A date field with a calendar popover.",
       "files": [
         "components/form/date-picker/BaseDatePicker.vue",
         "components/form/date-picker/DatePicker.vue",
@@ -503,6 +529,7 @@
     {
       "name": "form/editor",
       "type": "component",
+      "description": "A rich text field (Tiptap) with a toolbar.",
       "files": [
         "components/form/editor/BaseEditor.vue",
         "components/form/editor/Editor.vue",
@@ -542,6 +569,7 @@
     {
       "name": "form/file-upload",
       "type": "component",
+      "description": "A file field that uploads through the project uploader and holds the uploaded media.",
       "files": [
         "components/form/file-upload/BaseFileUpload.vue",
         "components/form/file-upload/FileUpload.vue",
@@ -574,6 +602,7 @@
     {
       "name": "form/image-upload",
       "type": "component",
+      "description": "An image field with cropping and upload, holding the uploaded media.",
       "files": [
         "components/form/image-upload/BaseImageUpload.vue",
         "components/form/image-upload/ImageCropperDialog.vue",
@@ -610,6 +639,7 @@
     {
       "name": "form/infinite-scroll-select",
       "type": "component",
+      "description": "A select that loads its options page by page as the list scrolls.",
       "files": [
         "components/form/infinite-scroll-select/BaseInfiniteScrollSelect.vue",
         "components/form/infinite-scroll-select/InfiniteScrollSelect.vue",
@@ -638,6 +668,7 @@
     {
       "name": "form/input-color",
       "type": "component",
+      "description": "A colour field with a picker and a copyable hex value.",
       "files": [
         "components/form/input-color/BaseInputColor.vue",
         "components/form/input-color/ColorDefaultVariant.vue",
@@ -678,6 +709,7 @@
     {
       "name": "form/input-number",
       "type": "component",
+      "description": "A number field with steppers and locale formatting.",
       "files": [
         "components/form/input-number/BaseInputNumber.vue",
         "components/form/input-number/InputNumber.vue",
@@ -702,6 +734,7 @@
     {
       "name": "form/input-otp",
       "type": "component",
+      "description": "A one-time-code field, one box per digit.",
       "files": [
         "components/form/input-otp/BaseInputOtp.vue",
         "components/form/input-otp/InputOtp.vue",
@@ -723,6 +756,7 @@
     {
       "name": "form/input-password",
       "type": "component",
+      "description": "A password field with a show/hide toggle.",
       "files": [
         "components/form/input-password/BaseInputPassword.vue",
         "components/form/input-password/InputPassword.vue",
@@ -746,6 +780,7 @@
     {
       "name": "form/input-text",
       "type": "component",
+      "description": "A text field with label, hint, icons and validation message.",
       "files": [
         "components/form/input-text/BaseInputText.vue",
         "components/form/input-text/InputText.vue",
@@ -770,6 +805,7 @@
     {
       "name": "form/multi-step-form",
       "type": "component",
+      "description": "A form split into steps, with per-step validation and optional saved progress.",
       "files": [
         "components/form/multi-step-form/MultiStepForm.vue",
         "components/form/multi-step-form/StepIndicator.vue",
@@ -800,6 +836,7 @@
     {
       "name": "form/phone",
       "type": "component",
+      "description": "A phone field with a country picker, validated with libphonenumber.",
       "files": [
         "components/form/phone/BasePhoneInput.vue",
         "components/form/phone/PhoneInput.vue",
@@ -828,6 +865,7 @@
     {
       "name": "form/radio",
       "type": "component",
+      "description": "A single radio option field.",
       "files": [
         "components/form/radio/BaseRadio.vue",
         "components/form/radio/Radio.vue",
@@ -849,6 +887,7 @@
     {
       "name": "form/radio-group",
       "type": "component",
+      "description": "A group of radio options whose value is the chosen option.",
       "files": [
         "components/form/radio-group/BaseRadioGroup.vue",
         "components/form/radio-group/RadioGroup.vue",
@@ -872,6 +911,7 @@
     {
       "name": "form/select",
       "type": "component",
+      "description": "A select field over a static list of options.",
       "files": [
         "components/form/select/Select.vue",
         "components/form/select/types.ts"
@@ -891,6 +931,7 @@
     {
       "name": "form/shared",
       "type": "component",
+      "description": "What every field is built on: the field shell, the value model and the field id.",
       "files": [
         "components/form/shared/FieldShell.vue",
         "components/form/shared/allowedTypesLabel.ts",
@@ -923,6 +964,7 @@
     {
       "name": "form/switch",
       "type": "component",
+      "description": "A switch (toggle) field.",
       "files": [
         "components/form/switch/BaseSwitch.vue",
         "components/form/switch/Switch.vue",
@@ -945,6 +987,7 @@
     {
       "name": "form/tags-input",
       "type": "component",
+      "description": "A field that holds a list of free-text tags.",
       "files": [
         "components/form/tags-input/BaseTagsInput.vue",
         "components/form/tags-input/TagsInput.vue",
@@ -965,6 +1008,7 @@
     {
       "name": "form/textarea",
       "type": "component",
+      "description": "A multi-line text field.",
       "files": [
         "components/form/textarea/TextAreaWithMedia.vue",
         "components/form/textarea/Textarea.vue",
@@ -997,6 +1041,7 @@
     {
       "name": "form/types",
       "type": "component",
+      "description": "Prop types shared by the form fields.",
       "files": [
         "components/form/types.ts"
       ],
@@ -1010,6 +1055,7 @@
     {
       "name": "icon",
       "type": "component",
+      "description": "An icon from the bundled icon set, by name.",
       "files": [
         "components/icon/Icon.vue",
         "components/icon/index.ts"
@@ -1027,6 +1073,7 @@
     {
       "name": "image",
       "type": "component",
+      "description": "An image with a placeholder while it loads and when it fails.",
       "files": [
         "components/image/Image.vue",
         "components/image/placeholder.ts"
@@ -1043,6 +1090,7 @@
     {
       "name": "infinite-scroll",
       "type": "component",
+      "description": "Calls a load function when its end scrolls into view.",
       "files": [
         "components/infinite-scroll/InfiniteScroll.vue"
       ],
@@ -1063,9 +1111,9 @@
     {
       "name": "lib/api",
       "type": "lib",
+      "description": "The Axios client (edit it for your backend: base url, headers).",
       "files": [
         "lib/api/client.ts",
-        "lib/api/routeBuilder.ts",
         "lib/api/table.ts"
       ],
       "dependencies": [
@@ -1084,6 +1132,7 @@
     {
       "name": "lib/defineEnv",
       "type": "lib",
+      "description": "Validates environment variables with a yup schema and returns them typed.",
       "files": [
         "lib/defineEnv.ts"
       ],
@@ -1097,6 +1146,7 @@
     {
       "name": "lib/errors",
       "type": "lib",
+      "description": "Flattens nested validation errors into field paths.",
       "files": [
         "lib/errors/flattenErrors.ts"
       ],
@@ -1108,6 +1158,7 @@
     {
       "name": "lib/labels",
       "type": "lib",
+      "description": "Merges a component's English default labels with the ones you pass.",
       "files": [
         "lib/labels.ts"
       ],
@@ -1119,6 +1170,7 @@
     {
       "name": "lib/queryClient",
       "type": "lib",
+      "description": "A TanStack Query client: no retry on 4xx, one error handler for mutations.",
       "files": [
         "lib/queryClient.ts"
       ],
@@ -1130,8 +1182,21 @@
       "appDependencies": []
     },
     {
+      "name": "lib/routeBuilder",
+      "type": "lib",
+      "description": "Typed named API routes: `route('users.detail', { id })` with checked params.",
+      "files": [
+        "lib/routeBuilder.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
       "name": "lib/table",
       "type": "lib",
+      "description": "The table contract: request params and the pagination any backend sends.",
       "files": [
         "lib/table/config.ts",
         "lib/table/contract.ts",
@@ -1147,6 +1212,7 @@
     {
       "name": "lib/testIds",
       "type": "lib",
+      "description": "The `data-test-id` values the components use.",
       "files": [
         "lib/testIds.ts"
       ],
@@ -1158,6 +1224,7 @@
     {
       "name": "lib/upload",
       "type": "lib",
+      "description": "The upload port: plug your storage in once with `configureUpload`.",
       "files": [
         "lib/upload/config.ts",
         "lib/upload/index.ts",
@@ -1171,6 +1238,7 @@
     {
       "name": "lib/yup",
       "type": "lib",
+      "description": "yup rules (phone, password, otp...) and English messages, translatable with one call.",
       "files": [
         "lib/yup/index.ts",
         "lib/yup/locale.ts",
@@ -1189,6 +1257,7 @@
     {
       "name": "PageWrapper",
       "type": "component",
+      "description": "The page frame: title, subtitle and content area.",
       "files": [
         "components/PageWrapper.vue"
       ],
@@ -1200,6 +1269,7 @@
     {
       "name": "placeholders",
       "type": "component",
+      "description": "Empty, error (inline or full page) and coming-soon states.",
       "files": [
         "components/placeholders/ComingSoonPlaceholder.vue",
         "components/placeholders/EmptyPlaceholder.vue",
@@ -1223,6 +1293,7 @@
     {
       "name": "StatusBadge",
       "type": "component",
+      "description": "A coloured badge for a status.",
       "files": [
         "components/StatusBadge.vue"
       ],
@@ -1234,6 +1305,7 @@
     {
       "name": "Tabs",
       "type": "component",
+      "description": "Tabs driven by a v-model or by the route.",
       "files": [
         "components/Tabs.vue"
       ],
@@ -1248,6 +1320,7 @@
     {
       "name": "tooltip",
       "type": "component",
+      "description": "A tooltip around any element.",
       "files": [
         "components/tooltip/Tooltip.vue"
       ],
@@ -1261,6 +1334,7 @@
     {
       "name": "types/api",
       "type": "types",
+      "description": "The API response shapes the default table contract and error helpers read.",
       "files": [
         "types/api.ts"
       ],
@@ -1272,6 +1346,7 @@
     {
       "name": "types/global",
       "type": "ambient",
+      "description": "Global typings: `Prettify` and the table column meta.",
       "files": [
         "types/global.d.ts"
       ],
@@ -1286,6 +1361,7 @@
     {
       "name": "types/media",
       "type": "types",
+      "description": "Media types, re-exported from utils/media.",
       "files": [
         "types/media.ts"
       ],
@@ -1299,6 +1375,7 @@
     {
       "name": "ui/accordion",
       "type": "component",
+      "description": "Accordion primitive.",
       "files": [
         "components/ui/accordion/Accordion.vue",
         "components/ui/accordion/AccordionContent.vue",
@@ -1323,6 +1400,7 @@
     {
       "name": "ui/avatar",
       "type": "component",
+      "description": "Avatar primitive with image and fallback.",
       "files": [
         "components/ui/avatar/Avatar.vue",
         "components/ui/avatar/AvatarFallback.vue",
@@ -1343,6 +1421,7 @@
     {
       "name": "ui/button",
       "type": "component",
+      "description": "Button with variants and sizes.",
       "files": [
         "components/ui/button/Button.vue",
         "components/ui/button/index.ts"
@@ -1364,6 +1443,7 @@
     {
       "name": "ui/calendar",
       "type": "component",
+      "description": "Calendar primitive.",
       "files": [
         "components/ui/calendar/Calendar.vue",
         "components/ui/calendar/CalendarCell.vue",
@@ -1399,6 +1479,7 @@
     {
       "name": "ui/card",
       "type": "component",
+      "description": "Card container with header, content and footer parts.",
       "files": [
         "components/ui/card/Card.vue",
         "components/ui/card/CardAction.vue",
@@ -1421,6 +1502,7 @@
     {
       "name": "ui/chart",
       "type": "component",
+      "description": "Shared chart parts (container, tooltip, legend) for the chart items.",
       "files": [
         "components/ui/chart/ChartContainer.vue",
         "components/ui/chart/ChartCrosshair.vue",
@@ -1451,6 +1533,7 @@
     {
       "name": "ui/chart-area",
       "type": "component",
+      "description": "Area chart.",
       "files": [
         "components/ui/chart-area/AreaChart.vue",
         "components/ui/chart-area/index.ts"
@@ -1472,6 +1555,7 @@
     {
       "name": "ui/chart-bar",
       "type": "component",
+      "description": "Bar chart.",
       "files": [
         "components/ui/chart-bar/BarChart.vue",
         "components/ui/chart-bar/index.ts"
@@ -1492,6 +1576,7 @@
     {
       "name": "ui/chart-donut",
       "type": "component",
+      "description": "Donut chart.",
       "files": [
         "components/ui/chart-donut/DonutChart.vue",
         "components/ui/chart-donut/index.ts"
@@ -1512,6 +1597,7 @@
     {
       "name": "ui/chart-line",
       "type": "component",
+      "description": "Line chart.",
       "files": [
         "components/ui/chart-line/LineChart.vue",
         "components/ui/chart-line/index.ts"
@@ -1532,6 +1618,7 @@
     {
       "name": "ui/checkbox",
       "type": "component",
+      "description": "Checkbox primitive.",
       "files": [
         "components/ui/checkbox/Checkbox.vue",
         "components/ui/checkbox/index.ts"
@@ -1554,6 +1641,7 @@
     {
       "name": "ui/combobox",
       "type": "component",
+      "description": "Combobox (searchable select) primitive.",
       "files": [
         "components/ui/combobox/Combobox.vue",
         "components/ui/combobox/ComboboxAnchor.vue",
@@ -1589,6 +1677,7 @@
     {
       "name": "ui/dialog",
       "type": "component",
+      "description": "Dialog primitive.",
       "files": [
         "components/ui/dialog/Dialog.vue",
         "components/ui/dialog/DialogClose.vue",
@@ -1621,6 +1710,7 @@
     {
       "name": "ui/dropdown-menu",
       "type": "component",
+      "description": "Dropdown menu primitive.",
       "files": [
         "components/ui/dropdown-menu/DropdownMenu.vue",
         "components/ui/dropdown-menu/DropdownMenuCheckboxItem.vue",
@@ -1655,6 +1745,7 @@
     {
       "name": "ui/form",
       "type": "component",
+      "description": "Form item, label, description and message parts bound to vee-validate.",
       "files": [
         "components/ui/form/FormControl.vue",
         "components/ui/form/FormDescription.vue",
@@ -1680,6 +1771,7 @@
     {
       "name": "ui/input",
       "type": "component",
+      "description": "Text input primitive.",
       "files": [
         "components/ui/input/Input.vue",
         "components/ui/input/index.ts"
@@ -1698,6 +1790,7 @@
     {
       "name": "ui/input-otp",
       "type": "component",
+      "description": "One-time-code input primitive.",
       "files": [
         "components/ui/input-otp/InputOTP.vue",
         "components/ui/input-otp/InputOTPGroup.vue",
@@ -1723,6 +1816,7 @@
     {
       "name": "ui/label",
       "type": "component",
+      "description": "Label primitive.",
       "files": [
         "components/ui/label/Label.vue",
         "components/ui/label/index.ts"
@@ -1741,6 +1835,7 @@
     {
       "name": "ui/native-select",
       "type": "component",
+      "description": "Native select primitive.",
       "files": [
         "components/ui/native-select/NativeSelect.vue",
         "components/ui/native-select/NativeSelectOptGroup.vue",
@@ -1764,6 +1859,7 @@
     {
       "name": "ui/number-field",
       "type": "component",
+      "description": "Number field primitive with steppers.",
       "files": [
         "components/ui/number-field/NumberField.vue",
         "components/ui/number-field/NumberFieldContent.vue",
@@ -1790,6 +1886,7 @@
     {
       "name": "ui/pagination",
       "type": "component",
+      "description": "Pagination primitive.",
       "files": [
         "components/ui/pagination/Pagination.vue",
         "components/ui/pagination/PaginationContent.vue",
@@ -1819,6 +1916,7 @@
     {
       "name": "ui/popover",
       "type": "component",
+      "description": "Popover primitive.",
       "files": [
         "components/ui/popover/Popover.vue",
         "components/ui/popover/PopoverAnchor.vue",
@@ -1841,6 +1939,7 @@
     {
       "name": "ui/radio-group",
       "type": "component",
+      "description": "Radio group primitive.",
       "files": [
         "components/ui/radio-group/RadioGroup.vue",
         "components/ui/radio-group/RadioGroupItem.vue",
@@ -1860,6 +1959,7 @@
     {
       "name": "ui/skeleton",
       "type": "component",
+      "description": "Loading skeleton block.",
       "files": [
         "components/ui/skeleton/Skeleton.vue",
         "components/ui/skeleton/index.ts"
@@ -1876,6 +1976,7 @@
     {
       "name": "ui/sonner",
       "type": "component",
+      "description": "The toaster that shows the toasts of utils/toast.",
       "files": [
         "components/ui/sonner/CustomToast.vue",
         "components/ui/sonner/Sonner.vue",
@@ -1897,6 +1998,7 @@
     {
       "name": "ui/switch",
       "type": "component",
+      "description": "Switch primitive.",
       "files": [
         "components/ui/switch/Switch.vue",
         "components/ui/switch/index.ts"
@@ -1916,6 +2018,7 @@
     {
       "name": "ui/table",
       "type": "component",
+      "description": "Table markup primitives.",
       "files": [
         "components/ui/table/Table.vue",
         "components/ui/table/TableBody.vue",
@@ -1943,6 +2046,7 @@
     {
       "name": "ui/tags-input",
       "type": "component",
+      "description": "Tags input primitive.",
       "files": [
         "components/ui/tags-input/TagsInput.vue",
         "components/ui/tags-input/TagsInputInput.vue",
@@ -1969,6 +2073,7 @@
     {
       "name": "ui/textarea",
       "type": "component",
+      "description": "Textarea primitive.",
       "files": [
         "components/ui/textarea/Textarea.vue",
         "components/ui/textarea/index.ts"
@@ -1987,6 +2092,7 @@
     {
       "name": "ui/tooltip",
       "type": "component",
+      "description": "Tooltip primitive.",
       "files": [
         "components/ui/tooltip/Tooltip.vue",
         "components/ui/tooltip/TooltipContent.vue",
@@ -2008,6 +2114,7 @@
     {
       "name": "utils/apiError",
       "type": "util",
+      "description": "Reads the message and field errors out of an API error.",
       "files": [
         "utils/apiError.ts"
       ],
@@ -2021,6 +2128,7 @@
     {
       "name": "utils/clipboard",
       "type": "util",
+      "description": "Copies text or rich content and answers true or false instead of throwing.",
       "files": [
         "utils/clipboard.ts"
       ],
@@ -2032,6 +2140,7 @@
     {
       "name": "utils/countries",
       "type": "util",
+      "description": "Country list and flag emoji from a country code.",
       "files": [
         "utils/countries.ts"
       ],
@@ -2045,6 +2154,7 @@
     {
       "name": "utils/device",
       "type": "util",
+      "description": "A stable id for this browser, saved in local storage.",
       "files": [
         "utils/device.ts"
       ],
@@ -2058,6 +2168,7 @@
     {
       "name": "utils/extractUrlDetails",
       "type": "util",
+      "description": "File name, extension and upload date from a media URL.",
       "files": [
         "utils/extractUrlDetails.ts"
       ],
@@ -2071,6 +2182,7 @@
     {
       "name": "utils/format",
       "type": "util",
+      "description": "Locale-aware formatters: numbers, money, dates, durations, sizes, lists, phones, text.",
       "files": [
         "utils/format/currency.ts",
         "utils/format/date.ts",
@@ -2096,6 +2208,7 @@
     {
       "name": "utils/index",
       "type": "util",
+      "description": "`cn()`: merges Tailwind classes.",
       "files": [
         "utils/index.ts"
       ],
@@ -2110,6 +2223,7 @@
     {
       "name": "utils/media",
       "type": "util",
+      "description": "The value a media field holds, and helpers to build and send it.",
       "files": [
         "utils/media.ts"
       ],
@@ -2121,6 +2235,7 @@
     {
       "name": "utils/openExternalLink",
       "type": "util",
+      "description": "Opens a URL in a new tab with noopener, adding https when it is missing.",
       "files": [
         "utils/openExternalLink.ts"
       ],
@@ -2132,6 +2247,7 @@
     {
       "name": "utils/permissions",
       "type": "util",
+      "description": "`can(granted, required)`: one function for permission checks.",
       "files": [
         "utils/permissions.ts"
       ],
@@ -2143,6 +2259,7 @@
     {
       "name": "utils/toast",
       "type": "util",
+      "description": "Toasts in one call (`success`, `error`...) with translatable default titles.",
       "files": [
         "utils/toast.ts"
       ],

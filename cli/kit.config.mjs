@@ -9,6 +9,9 @@ export default {
   // on `package` gets them from it; the rest of the kit still arrives as copies. Rename it here.
   core: {
     package: '@masarat-tech/kit-core',
+    // Where `kit build` writes its sources (then `pnpm build` there), relative to this file.
+    dir: '../core',
+    version: '0.2.0',
     // Written into the generated package.json (the CLI's own package.json is edited by hand).
     meta: {
       author: 'Beshoy Morad',
@@ -23,6 +26,7 @@ export default {
       'lib/labels',
       'lib/errors',
       'lib/defineEnv',
+      'lib/routeBuilder',
       'lib/yup',
       'utils/apiError',
       'utils/clipboard',

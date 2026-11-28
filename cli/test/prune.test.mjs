@@ -121,7 +121,7 @@ test('prune: a dry run changes nothing, and removing the last file removes its e
   assert.ok(existsSync(join(target, 'src')), 'the source folder itself stays');
 });
 
-test('cli: add tells you about obsolete files, and prune removes only the unmodified ones', () => {
+test('cli: add tells you about obsolete files, and update removes only the unmodified ones', () => {
   const target = tmp();
   write(target, 'package.json', '{"dependencies":{}}');
   execFileSync('node', [cli, 'add', 'utils/format', '--to', target], { encoding: 'utf8' });
@@ -137,26 +137,25 @@ test('cli: add tells you about obsolete files, and prune removes only the unmodi
 
   const added = execFileSync('node', [cli, 'add', 'utils/format', '--to', target], { encoding: 'utf8' });
   assert.match(added, /no longer ships 2 file\(s\)/);
-  assert.match(added, /- src\/utils\/legacy\/a\.ts/);
-  assert.match(added, /! src\/utils\/legacy\/b\.ts \(you changed it/);
 
-  const dry = execFileSync('node', [cli, 'prune', '--to', target, '--dry-run'], { encoding: 'utf8' });
+  const dry = execFileSync('node', [cli, 'update', '--to', target, '--dry-run'], { encoding: 'utf8' });
   assert.match(dry, /Would remove 1 file/);
   assert.ok(existsSync(join(target, 'src/utils/legacy/a.ts')));
 
-  const done = execFileSync('node', [cli, 'prune', '--to', target], { encoding: 'utf8' });
-  assert.match(done, /Removed 1 file\(s\); kept 1 you changed/);
+  const done = execFileSync('node', [cli, 'update', '--to', target], { encoding: 'utf8' });
+  assert.match(done, /Removed 1 file/);
+  assert.match(done, /! src\/utils\/legacy\/b\.ts \(no longer shipped\)/);
   assert.equal(existsSync(join(target, 'src/utils/legacy/a.ts')), false);
   assert.equal(read(target, 'src/utils/legacy/b.ts'), 'export const b = 2; // mine\n');
   assert.ok(existsSync(join(target, 'src/utils/format/index.ts')), 'shipped files stay');
 });
 
-test('cli: prune without a lock explains how to get one', () => {
+test('cli: update without a lock explains why', () => {
   const target = tmp();
   write(target, 'package.json', '{}');
 
   assert.throws(
-    () => execFileSync('node', [cli, 'prune', '--to', target], { encoding: 'utf8', stdio: 'pipe' }),
+    () => execFileSync('node', [cli, 'update', '--to', target], { encoding: 'utf8', stdio: 'pipe' }),
     /kit\.lock\.json not found/
   );
 });

@@ -15,7 +15,7 @@ const walk = (dir, out = []) => {
 const IMPORT = /import\s+(type\s+)?([\s\S]*?)\s+from\s+['"]([^'"]+)['"]|import\s+['"]([^'"]+)['"]/g;
 const EXPORT_FROM = /export\s+(type\s+)?(\*|\{[^}]*\})(?:\s+as\s+\w+)?\s+from\s+['"]([^'"]+)['"]/g;
 
-export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], tooling = [], registries = [], core = null }) {
+export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], tooling = [], registries = [], core = null, descriptions = {} }) {
   if (!existsSync(sourceRoot)) throw new Error(`Source not found: ${sourceRoot}`);
 
   const appPatterns = app.map((pattern) => new RegExp(pattern));
@@ -217,6 +217,7 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
     .map((i) => ({
       name: i.name,
       type: i.type,
+      ...(descriptions[i.name] ? { description: descriptions[i.name] } : {}),
       files: i.files.sort(),
       dependencies: [...i.dependencies].sort(),
       registryDependencies: [...i.registryDependencies].sort(),

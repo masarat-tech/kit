@@ -25,9 +25,10 @@ export function writeLock(targetRoot, lock) {
 
 /** Records the files `add` wrote or found identical. A file you changed and kept is not recorded. */
 export function recordInstalled(targetRoot, entries, { overwrite }) {
+  const replaces = typeof overwrite === 'function' ? overwrite : () => overwrite;
   const lock = readLock(targetRoot);
   for (const entry of entries) {
-    if (entry.status === 'differs' && !overwrite) continue;
+    if (entry.status === 'differs' && !replaces(entry)) continue;
     lock.files[entry.file] = hashText(entry.text);
   }
   writeLock(targetRoot, lock);

@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { checkCore } from '../lib/core.mjs';
 import { buildRegistry } from '../lib/buildRegistry.mjs';
-import { buildReview } from '../lib/review.mjs';
+import { findProblems } from '../lib/maintain.mjs';
 import { KitError, applyInstall, planInstall, resolveClosure } from '../lib/install.mjs';
 import config from '../kit.config.mjs';
+import descriptions from '../descriptions.mjs';
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cli = join(home, 'bin', 'kit.mjs');
@@ -168,7 +168,7 @@ test('cli: add into a project, then a missing target fails with a message', () =
   const ok = execFileSync('node', [cli, 'add', 'lib/labels', '--to', target], { encoding: 'utf8' });
   assert.match(ok, /Wrote 1 file/);
   assert.ok(existsSync(join(target, 'src/lib/labels.ts')));
-  assert.throws(() => execFileSync('node', [cli, 'add', 'lib/labels', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Target project not found/);
+  assert.throws(() => execFileSync('node', [cli, 'add', 'lib/labels', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Project not found/);
   assert.throws(() => execFileSync('node', [cli, 'add', 'nothing', '--to', target], { stdio: 'pipe' }), /Unknown item/);
 });
 
@@ -177,18 +177,8 @@ test('cli: add into a project, then a missing target fails with a message', () =
 const sourceRoot = resolve(home, config.source);
 const registry = JSON.parse(readFileSync(join(home, 'registry.json'), 'utf8'));
 
-test('registry.json matches the source (run "kit build" after changing the starter)', () => {
-  const fresh = buildRegistry({ sourceRoot, app: config.app, appBound: config.appBound, ambient: config.ambient, tooling: config.tooling, registries: config.registries, core: config.core }).registry;
-  assert.deepEqual(registry, fresh);
-});
-
-test('the core package items are framework-free and need nothing outside the package', () => {
-  assert.deepEqual(checkCore(registry.items, registry.core), []);
-});
-
-test('the real source has no unexpected app imports', () => {
-  const { coupled } = buildRegistry({ sourceRoot, app: config.app, appBound: config.appBound, ambient: config.ambient });
-  assert.deepEqual(coupled, []);
+test('kit check finds no problems in the real starter (fresh registry, no app imports, framework-free core, every item described)', () => {
+  assert.deepEqual(findProblems({ config, descriptions, sourceRoot, registry }), []);
 });
 
 /** Names a file exports, following `export *` and re-exports through the installed files. */
@@ -256,14 +246,4 @@ test('every item installs on its own into an empty project with all its imports 
     rmSync(target, { recursive: true, force: true });
   }
   assert.deepEqual(failures, []);
-});
-
-test('review lists every item and every file, and the barrel lines', () => {
-  const review = buildReview({ registry, sourceRoot, generated: 'test' });
-  for (const item of registry.items) {
-    assert.ok(review.includes(`\`${item.name}\``), `item ${item.name}`);
-    for (const file of item.files) assert.ok(review.includes(`\`${file}\``), `file ${file}`);
-  }
-  assert.match(review, /`components\/index\.ts` \(\d+ lines\)/);
-  assert.match(review, new RegExp(`${registry.items.length} items`));
 });
