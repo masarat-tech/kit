@@ -1,7 +1,6 @@
 node_modules
 dist
 
-docs/.vitepress/cache
 cli/files
 core/src
 
@@ -10,40 +9,3 @@ core/src
 .DS_Store
 .env
 .env.*
-
-# demos: only the hand-written files are kept; cli/scripts/demo*-setup.sh rebuild the rest
-demos/app/*
-!demos/app/README.md
-!demos/app/vitest.config.ts
-!demos/app/src/
-demos/app/src/*
-!demos/app/src/App.vue
-!demos/app/src/App.spec.ts
-!demos/app/tests/
-demos/app/tests/*
-!demos/app/tests/setup.ts
-
-demos/second/*
-!demos/second/README.md
-!demos/second/vitest.config.ts
-!demos/second/src/
-demos/second/src/*
-!demos/second/src/App.vue
-!demos/second/src/App.spec.ts
-!demos/second/src/main.ts
-!demos/second/src/router.ts
-!demos/second/src/setup.ts
-!demos/second/src/api/
-!demos/second/src/i18n/
-!demos/second/src/stores/
-!demos/second/src/pages/
-!demos/second/src/components/
-demos/second/src/components/*
-!demos/second/src/components/CustomerDialog.vue
-!demos/second/src/composables/
-demos/second/src/composables/*
-!demos/second/src/composables/useCan.ts
-!demos/second/tests/
-demos/second/tests/*
-!demos/second/tests/setup.ts
-!demos/second/tests/server.ts
