@@ -24,6 +24,7 @@
     "kit.config.mjs",
     "descriptions.mjs",
     "files",
+    "CATALOG.md",
     "README.md",
     "LICENSE"
   ],

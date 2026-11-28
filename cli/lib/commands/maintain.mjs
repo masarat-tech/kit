@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { writeBundle } from '../bundle.mjs';
 import { writeCorePackage } from '../core.mjs';
 import { KitError } from '../install.mjs';
-import { buildFromConfig, findProblems } from '../maintain.mjs';
+import { buildFromConfig, findProblems, renderDocs } from '../maintain.mjs';
 
 function printProblems(problems) {
   if (!problems.length) return console.log('No problems.');
@@ -15,7 +15,7 @@ function printProblems(problems) {
 export const maintainCommands = {
   build: {
     usage: 'kit build [--source <starter src>]',
-    summary: 'Regenerate registry.json, the bundled files/ and the core package sources from the starter.',
+    summary: 'Regenerate registry.json, the bundled files/, the core package sources and the generated docs from the starter.',
     run(_, { config, descriptions, sourceRoot, paths }) {
       const { registry, kitFileCount } = buildFromConfig({ config, descriptions, sourceRoot });
       writeFileSync(paths.registry, JSON.stringify(registry, null, 2) + '\n');
@@ -30,6 +30,10 @@ export const maintainCommands = {
         const core = writeCorePackage({ registry, sourceRoot, outDir: dir, version: config.core.version });
         console.log(`${registry.core.package}: ${core.items.length} items, ${core.files} files in ${dir} (then pnpm build there)`);
       }
+      for (const [path, text] of renderDocs({ config, registry, sourceRoot, home: paths.home })) {
+        writeFileSync(path, text);
+        console.log(`docs: ${path}`);
+      }
       printProblems(problems);
       if (problems.length) process.exitCode = 1;
     },
@@ -37,9 +41,9 @@ export const maintainCommands = {
 
   check: {
     usage: 'kit check [--source <starter src>]',
-    summary: 'Fail when registry.json is stale, an item imports app code, core is not framework-free, or an item is undescribed.',
-    run(_, { config, descriptions, sourceRoot, registry }) {
-      const problems = findProblems({ config, descriptions, sourceRoot, registry });
+    summary: 'Fail when registry.json or the generated docs are stale, an item imports app code, core is not framework-free, or an item is undescribed.',
+    run(_, { config, descriptions, sourceRoot, registry, paths }) {
+      const problems = findProblems({ config, descriptions, sourceRoot, registry, home: paths.home });
       printProblems(problems);
       if (problems.length) throw new KitError('check failed');
     },
