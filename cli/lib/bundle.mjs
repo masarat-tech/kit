@@ -3,6 +3,7 @@
 // and the root files `init` writes into `files/_project/`.
 import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { agentTemplateFiles } from './agents.mjs';
 import { TEMPLATE_DIR, lintTemplateFiles } from './lint.mjs';
 
 export const BUNDLE_DIR = 'files';
@@ -29,8 +30,8 @@ export function writeBundle({ registry, sourceRoot, outDir }) {
     copyFileSync(from, to);
   };
   for (const file of files) copy(join(sourceRoot, file), join(outDir, file));
-  // The starter's root files `kit init` writes (eslint, prettier...), kept apart from src files.
-  const templates = lintTemplateFiles(registry.lint);
+  // The starter's root files `kit init` writes (lint config, agent rules and skills), apart from src files.
+  const templates = [...lintTemplateFiles(registry.lint), ...agentTemplateFiles(registry.agents)];
   for (const file of templates) copy(join(sourceRoot, '..', file), join(outDir, TEMPLATE_DIR, file));
   return files.length + templates.length;
 }

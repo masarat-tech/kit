@@ -57,6 +57,29 @@ export default {
     },
   },
 
+  // Agent instructions `kit init --agent` writes, from the starter's kit rules and skills (paths from
+  // the starter root), each with the items that bring it: [] ships with every project,
+  // 'type:component' with any component, else with any of the listed items.
+  agents: {
+    rules: {
+      '.claude/rules/kit/overview.md': [],
+      '.claude/rules/kit/typescript.md': [],
+      '.claude/rules/kit/security.md': [],
+      '.claude/rules/kit/components.md': ['type:component'],
+      '.claude/rules/kit/accessibility-and-ux.md': ['type:component'],
+      '.claude/rules/kit/styling.md': ['css/index'],
+      '.claude/rules/kit/forms.md': ['form/shared'],
+      '.claude/rules/kit/uploads.md': ['form/file-upload', 'form/image-upload', 'composables/useFormMedia'],
+      '.claude/rules/kit/tables.md': ['lib/table', 'data-table'],
+      '.claude/rules/kit/api.md': ['lib/routeBuilder', 'utils/apiError', 'lib/queryClient'],
+      '.claude/rules/kit/formatting.md': ['utils/format'],
+      '.claude/rules/kit/permissions.md': ['utils/permissions'],
+    },
+    skills: {
+      '.claude/skills/verify': [],
+    },
+  },
+
   // Typings other code relies on without importing them (global types, library augmentations).
   // The installer adds them whenever it installs a component.
   ambient: ['types/global.d.ts'],

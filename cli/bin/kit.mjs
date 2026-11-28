@@ -13,7 +13,7 @@ import { KitError } from '../lib/install.mjs';
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const paths = { home, registry: join(home, 'registry.json'), bundle: join(home, BUNDLE_DIR) };
 const commands = { ...projectCommands, ...maintainCommands };
-const VALUE_FLAGS = ['to', 'source', 'src-dir', 'type'];
+const VALUE_FLAGS = ['to', 'source', 'src-dir', 'type', 'agent'];
 
 function parse(argv) {
   const positional = [];

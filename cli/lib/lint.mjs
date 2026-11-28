@@ -3,6 +3,7 @@
 // that has its own ESLint or Prettier config, script or lint-staged block keeps it.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { hashText, readLock, writeLock } from './lock.mjs';
 
 /** Where the bundle keeps the starter's root files (src files sit at the bundle root). */
 export const TEMPLATE_DIR = '_project';
@@ -73,6 +74,9 @@ export function initLint({ targetRoot, lint, templateRoot, hooks = false }) {
   const pkg = JSON.parse(raw);
   const steps = [];
   const needed = new Set();
+  // The files that are the kit's (written now, or already identical), so `kit update` refreshes them.
+  const lock = readLock(targetRoot);
+  const own = (file, text) => (lock.project[file] = { hash: hashText(text), kind: 'lint' });
 
   const files = { ...lint.files, ...(hooks ? lint.hooks?.files : {}) };
   for (const [file, packages] of Object.entries(files)) {
@@ -81,6 +85,7 @@ export function initLint({ targetRoot, lint, templateRoot, hooks = false }) {
     if (theirs === file && readFileSync(join(targetRoot, file), 'utf8').replace(/\r\n/g, '\n') === kit.replace(/\r\n/g, '\n')) {
       steps.push(step(file, 'done', 'already the kit version'));
       packages.forEach((name) => needed.add(name));
+      own(file, kit);
     } else if (theirs) {
       steps.push(step(file, 'manual', `you have ${theirs}: kept. The kit's version to compare: ${join(templateRoot, file)}`));
     } else {
@@ -88,8 +93,10 @@ export function initLint({ targetRoot, lint, templateRoot, hooks = false }) {
       writeFileSync(join(targetRoot, file), kit);
       steps.push(step(file, 'added', 'written'));
       packages.forEach((name) => needed.add(name));
+      own(file, kit);
     }
   }
+  writeLock(targetRoot, lock);
 
   let changed = false;
   const scripts = { ...lint.scripts, ...(hooks ? lint.hooks?.scripts : {}) };

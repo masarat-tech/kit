@@ -49,7 +49,7 @@ if (differs.length) {
   process.exit(1);
 }
 // init writes the lint files from the bundle; dotfiles must survive npm pack.
-run('node', [kit, 'init', '--hooks', '--to', project], consumer);
+run('node', [kit, 'init', '--hooks', '--agent', 'claude,cursor,codex,copilot', '--to', project], consumer);
 const lintFiles = ['eslint.config.ts', '.prettierrc', '.prettierignore', '.husky/pre-commit'];
 const lintMissing = lintFiles.filter((file) => !existsSync(join(project, file)) || (existsSync(join(starter, '..', file)) && readFileSync(join(project, file), 'utf8') !== readFileSync(join(starter, '..', file), 'utf8')));
 if (lintMissing.length) {
@@ -57,6 +57,13 @@ if (lintMissing.length) {
   process.exit(1);
 }
 console.log(`init wrote ${lintFiles.join(', ')} from the tarball`);
+const agentFiles = ['.claude/rules/kit/overview.md', '.claude/rules/kit/tables.md', '.claude/skills/verify/SKILL.md', '.cursor/rules/kit-tables.mdc', '.agents/rules/kit/tables.md', '.agents/skills/verify/SKILL.md', '.github/instructions/kit-tables.instructions.md', '.github/skills/verify/SKILL.md', 'AGENTS.md'];
+const agentMissing = agentFiles.filter((file) => !existsSync(join(project, file)));
+if (agentMissing.length) {
+  console.error(`FAILED: init --agent did not write ${agentMissing.join(', ')}`);
+  process.exit(1);
+}
+console.log(`init --agent wrote the rules and skills for 4 agents (${agentFiles.length} checked)`);
 
 const leaked = walk(installed).filter((file) => /spec\.ts$|node_modules\/.*node_modules/.test(file));
 console.log(`installed ${written} file(s) from the tarball; no starter needed; ${leaked.length} spec file(s) in the package`);

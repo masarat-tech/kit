@@ -3,6 +3,7 @@
 import { join } from 'node:path';
 import { buildRegistry } from './buildRegistry.mjs';
 import { checkCore } from './core.mjs';
+import { describeAgents } from './agents.mjs';
 import { describeLint } from './lint.mjs';
 
 /** The registry as the current starter and config give it. Writes nothing. */
@@ -20,6 +21,8 @@ export function buildFromConfig({ config, descriptions = {}, sourceRoot }) {
   // The lint files sit at the starter root, next to src/.
   const lint = describeLint(config.lint, join(sourceRoot, '..'));
   if (lint) built.registry.lint = lint;
+  const agents = describeAgents(config.agents, join(sourceRoot, '..'));
+  if (agents) built.registry.agents = agents;
   return built;
 }
 
@@ -36,6 +39,9 @@ export function findProblems({ config, descriptions = {}, sourceRoot, registry =
     ...checkCore(fresh.registry.items, fresh.registry.core).map((problem) => `core: ${problem}`),
     ...fresh.registry.items.filter((item) => !item.description).map((item) => `${item.name} has no description in descriptions.mjs`),
     ...Object.keys(descriptions).filter((name) => !names.has(name)).map((name) => `descriptions.mjs describes ${name}, which is not an item`),
+    ...[...(fresh.registry.agents?.rules ?? []), ...(fresh.registry.agents?.skills ?? [])].flatMap((entry) =>
+      entry.items.filter((need) => !need.startsWith('type:') && !names.has(need)).map((need) => `kit.config.mjs agents: ${entry.file ?? entry.dir} comes with ${need}, which is not an item`)
+    ),
     ...(registry && JSON.stringify(registry) !== JSON.stringify(fresh.registry) ? ['registry.json is out of date: run "kit build"'] : []),
   ];
 }

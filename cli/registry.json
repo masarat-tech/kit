@@ -2332,5 +2332,162 @@
       "prettier-plugin-tailwindcss": "0.8.0",
       "typescript-eslint": "8.60.0"
     }
+  },
+  "agents": {
+    "rules": [
+      {
+        "file": ".claude/rules/kit/overview.md",
+        "name": "overview",
+        "title": "Kit overview",
+        "paths": [],
+        "items": []
+      },
+      {
+        "file": ".claude/rules/kit/typescript.md",
+        "name": "typescript",
+        "title": "TypeScript and lint limits",
+        "paths": [
+          "**/*.ts",
+          "**/*.vue"
+        ],
+        "items": []
+      },
+      {
+        "file": ".claude/rules/kit/security.md",
+        "name": "security",
+        "title": "Security",
+        "paths": [
+          "**/*.vue",
+          "**/*.ts"
+        ],
+        "items": []
+      },
+      {
+        "file": ".claude/rules/kit/components.md",
+        "name": "components",
+        "title": "Kit components",
+        "paths": [
+          "**/*.vue"
+        ],
+        "items": [
+          "type:component"
+        ]
+      },
+      {
+        "file": ".claude/rules/kit/accessibility-and-ux.md",
+        "name": "accessibility-and-ux",
+        "title": "Accessibility and UX",
+        "paths": [
+          "**/*.vue",
+          "src/css/**"
+        ],
+        "items": [
+          "type:component"
+        ]
+      },
+      {
+        "file": ".claude/rules/kit/styling.md",
+        "name": "styling",
+        "title": "Kit styling",
+        "paths": [
+          "src/css/**",
+          "**/*.vue"
+        ],
+        "items": [
+          "css/index"
+        ]
+      },
+      {
+        "file": ".claude/rules/kit/forms.md",
+        "name": "forms",
+        "title": "Kit forms",
+        "paths": [
+          "**/*.vue",
+          "**/schemas/**/*.ts",
+          "src/components/form/**"
+        ],
+        "items": [
+          "form/shared"
+        ]
+      },
+      {
+        "file": ".claude/rules/kit/uploads.md",
+        "name": "uploads",
+        "title": "Kit uploads",
+        "paths": [
+          "**/*.vue",
+          "src/composables/**",
+          "src/components/form/**",
+          "**/schemas/**/*.ts"
+        ],
+        "items": [
+          "form/file-upload",
+          "form/image-upload",
+          "composables/useFormMedia"
+        ]
+      },
+      {
+        "file": ".claude/rules/kit/tables.md",
+        "name": "tables",
+        "title": "Kit tables and lists",
+        "paths": [
+          "**/*.vue",
+          "**/composables/**/*.ts",
+          "**/api/**/*.ts"
+        ],
+        "items": [
+          "lib/table",
+          "data-table"
+        ]
+      },
+      {
+        "file": ".claude/rules/kit/api.md",
+        "name": "api",
+        "title": "Kit API helpers",
+        "paths": [
+          "**/*.ts",
+          "**/*.vue"
+        ],
+        "items": [
+          "lib/routeBuilder",
+          "utils/apiError",
+          "lib/queryClient"
+        ]
+      },
+      {
+        "file": ".claude/rules/kit/formatting.md",
+        "name": "formatting",
+        "title": "Kit formatting",
+        "paths": [
+          "**/*.vue",
+          "**/*.ts"
+        ],
+        "items": [
+          "utils/format"
+        ]
+      },
+      {
+        "file": ".claude/rules/kit/permissions.md",
+        "name": "permissions",
+        "title": "Kit permissions",
+        "paths": [
+          "**/*.vue",
+          "**/*.ts"
+        ],
+        "items": [
+          "utils/permissions"
+        ]
+      }
+    ],
+    "skills": [
+      {
+        "dir": ".claude/skills/verify",
+        "name": "verify",
+        "files": [
+          "SKILL.md"
+        ],
+        "items": []
+      }
+    ]
   }
 }

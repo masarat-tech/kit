@@ -3,9 +3,11 @@
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { initProject } from '../init.mjs';
+import { AGENTS } from '../agents.mjs';
 import { initLint } from '../lint.mjs';
+import { syncAgents, syncLint } from '../projectFiles.mjs';
 import { KitError, applyInstall, isDirectory, planInstall, resolveClosure } from '../install.mjs';
-import { findObsolete } from '../lock.mjs';
+import { findObsolete, readLock, writeLock } from '../lock.mjs';
 import { applyUpdate, planUpdate } from '../update.mjs';
 
 const projectOf = (flags) => {
@@ -27,6 +29,24 @@ function printNeeds(plan) {
   for (const item of plan.appBound) console.log(`\nEdit for your backend: ${item.name} (${item.why})`);
 }
 
+const MARKS = { patched: '~', updated: '~', added: '+', removed: '-', done: '=', manual: '!' };
+
+/** Steps of files outside src/ (init, agent and lint files). `quiet` leaves out the unchanged ones. */
+function printSteps(steps, { quiet = false } = {}) {
+  for (const step of steps.filter((s) => !quiet || s.status !== 'done')) {
+    console.log(`${MARKS[step.status]} ${step.file}: ${step.note}`);
+    if (step.snippet) console.log(step.snippet.split('\n').map((line) => `    ${line}`).join('\n'));
+  }
+}
+
+/** `--agent claude,cursor`: the names, checked. */
+function agentsOf(flag) {
+  const names = String(flag).split(',').map((name) => name.trim().toLowerCase()).filter(Boolean);
+  const unknown = names.filter((name) => !AGENTS.includes(name));
+  if (unknown.length || !names.length) throw new KitError(`Unknown agent "${unknown.join(', ') || flag}". Pick from: ${AGENTS.join(', ')}`);
+  return names;
+}
+
 function printSynced(result, srcDir) {
   for (const { file, added, created, unmergeable } of result.registriesSynced) {
     if (unmergeable) console.log(`\n${srcDir}/${file} has no object to merge into; add these by hand: ${added.join(', ')}`);
@@ -39,21 +59,23 @@ function printSynced(result, srcDir) {
 
 export const projectCommands = {
   init: {
-    usage: 'kit init [--to <project>] [--src-dir src] [--no-lint] [--hooks]',
-    summary: 'Prepare a Vite + Vue project: @ alias, Tailwind, tsconfig paths, the kit stylesheet, ESLint and Prettier.',
+    usage: 'kit init [--to <project>] [--agent claude,cursor,codex,copilot] [--hooks] [--no-lint] [--src-dir src]',
+    summary: 'Prepare a Vite + Vue project: @ alias, Tailwind, tsconfig paths, the kit stylesheet, ESLint, Prettier and agent rules.',
     run({ flags }, { registry, templateRoot }) {
       const { targetRoot, srcDir } = projectOf(flags);
       if (!existsSync(join(targetRoot, 'package.json'))) throw new KitError(`${targetRoot} has no package.json. Run it in your project, or pass --to.`);
+      const agents = flags.agent ? agentsOf(flags.agent) : [];
       const steps = initProject({ targetRoot, srcDir });
       const lint = flags['no-lint'] || !registry.lint ? null : initLint({ targetRoot, lint: registry.lint, templateRoot, hooks: Boolean(flags.hooks) });
-      for (const step of [...steps, ...(lint?.steps ?? [])]) {
-        const mark = { patched: '~', added: '+', done: '=', manual: '!' }[step.status];
-        console.log(`${mark} ${step.file}: ${step.note}`);
-        if (step.snippet) console.log(step.snippet.split('\n').map((line) => `    ${line}`).join('\n'));
+      if (agents.length) {
+        const lock = readLock(targetRoot);
+        writeLock(targetRoot, { ...lock, agents: [...new Set([...lock.agents, ...agents])] });
       }
+      printSteps([...steps, ...(lint?.steps ?? []), ...syncAgents({ targetRoot, registry, templateRoot })]);
       console.log('\n+ added, ~ changed, = already set up, ! yours is kept or do it by hand.');
       if (lint?.missing.length) console.log(`\nInstall the lint and format tools:\n  pnpm add -D ${lint.missing.join(' ')}`);
       if (flags.hooks) console.log('\nThe pre-commit hook is installed by "pnpm install" (husky\'s prepare script) in a git repository.');
+      if (agents.length) console.log(`\nAgent rules for ${agents.join(', ')}: kit add and kit update keep them in step with your items.`);
       console.log('\nNext: kit add <item...>   (see kit list)');
     },
   },
@@ -61,7 +83,7 @@ export const projectCommands = {
   add: {
     usage: 'kit add <item...> [--to <project>] [--dry-run] [--overwrite]',
     summary: 'Copy items and everything they need into the project. Files you changed are kept.',
-    run({ positional, flags }, { registry, sourceRoot }) {
+    run({ positional, flags }, { registry, sourceRoot, templateRoot }) {
       if (!positional.length) throw new KitError('Name at least one item: kit add form/input-text data-table   (see kit list)');
       const { targetRoot, srcDir } = projectOf(flags);
       const plan = planInstall({ registry, names: positional, sourceRoot, targetRoot, srcDir });
@@ -78,6 +100,11 @@ export const projectCommands = {
         for (const entry of result.skipped) console.log(`  ! ${srcDir}/${entry.file}`);
       }
       printSynced(result, srcDir);
+      if (!result.dryRun) {
+        const agentSteps = syncAgents({ targetRoot, registry, templateRoot });
+        if (agentSteps.some((step) => step.status !== 'done')) console.log('\nAgent rules:');
+        printSteps(agentSteps, { quiet: true });
+      }
       printNeeds(plan);
       const obsolete = findObsolete({ targetRoot, srcDir, registry });
       if (obsolete.removable.length || obsolete.modified.length) {
@@ -89,7 +116,7 @@ export const projectCommands = {
   update: {
     usage: 'kit update [--to <project>] [--dry-run]',
     summary: 'Bring installed items to this kit version: replace unedited files, keep yours, remove dropped ones.',
-    run({ flags }, { registry, sourceRoot }) {
+    run({ flags }, { registry, sourceRoot, templateRoot }) {
       const { targetRoot, srcDir } = projectOf(flags);
       const dryRun = Boolean(flags['dry-run']);
       const update = planUpdate({ registry, sourceRoot, targetRoot, srcDir });
@@ -108,7 +135,11 @@ export const projectCommands = {
         console.log(`\nKept ${kept.length} file(s) you edited. Compare them with the kit (kit add <item> --dry-run --overwrite) and merge by hand:`);
         for (const file of kept) console.log(`  ! ${srcDir}/${file}${obsolete.modified.includes(file) ? ' (no longer shipped)' : ''}`);
       }
-      if (!update.outdated.length && !update.added.length && !obsolete.removable.length && !kept.length) console.log('Everything is up to date.');
+      const outside = [...syncLint({ targetRoot, registry, templateRoot, dryRun }), ...syncAgents({ targetRoot, registry, templateRoot, dryRun })];
+      if (outside.some((step) => step.status !== 'done')) console.log(`\n${dryRun ? 'Would sync' : 'Synced'} lint and agent files:`);
+      printSteps(outside, { quiet: true });
+      const quiet = outside.every((step) => step.status === 'done');
+      if (!update.outdated.length && !update.added.length && !obsolete.removable.length && !kept.length && quiet) console.log('Everything is up to date.');
       if (result) printSynced(result, srcDir);
       if (update.plan) printNeeds(update.plan);
     },
