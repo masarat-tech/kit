@@ -12,6 +12,7 @@ const TYPE_TITLES = {
   lib: 'Libraries',
   util: 'Utilities',
   tokens: 'Styles',
+  constants: 'Constants',
   types: 'Types',
   ambient: 'Global typings',
 };

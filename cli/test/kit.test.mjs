@@ -165,10 +165,10 @@ test('add: keeps the existing barrel content and its line endings', () => {
 
 test('cli: add into a project, then a missing target fails with a message', () => {
   const target = tmp();
-  const ok = execFileSync('node', [cli, 'add', 'lib/labels', '--to', target], { encoding: 'utf8' });
+  const ok = execFileSync('node', [cli, 'add', 'utils/labels', '--to', target], { encoding: 'utf8' });
   assert.match(ok, /Wrote 1 file/);
-  assert.ok(existsSync(join(target, 'src/lib/labels.ts')));
-  assert.throws(() => execFileSync('node', [cli, 'add', 'lib/labels', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Project not found/);
+  assert.ok(existsSync(join(target, 'src/utils/labels.ts')));
+  assert.throws(() => execFileSync('node', [cli, 'add', 'utils/labels', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Project not found/);
   assert.throws(() => execFileSync('node', [cli, 'add', 'nothing', '--to', target], { stdio: 'pipe' }), /Unknown item/);
 });
 

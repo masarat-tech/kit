@@ -5,22 +5,6 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    "./lib/defineEnv": {
-      "types": "./dist/lib/defineEnv.d.ts",
-      "import": "./dist/lib/defineEnv.js"
-    },
-    "./lib/errors": {
-      "types": "./dist/lib/errors/flattenErrors.d.ts",
-      "import": "./dist/lib/errors/flattenErrors.js"
-    },
-    "./lib/labels": {
-      "types": "./dist/lib/labels.d.ts",
-      "import": "./dist/lib/labels.js"
-    },
-    "./lib/routeBuilder": {
-      "types": "./dist/lib/routeBuilder.d.ts",
-      "import": "./dist/lib/routeBuilder.js"
-    },
     "./lib/table": {
       "types": "./dist/lib/table/index.d.ts",
       "import": "./dist/lib/table/index.js"
@@ -57,9 +41,9 @@
       "types": "./dist/utils/countries.d.ts",
       "import": "./dist/utils/countries.js"
     },
-    "./utils/extractUrlDetails": {
-      "types": "./dist/utils/extractUrlDetails.d.ts",
-      "import": "./dist/utils/extractUrlDetails.js"
+    "./utils/defineEnv": {
+      "types": "./dist/utils/defineEnv.d.ts",
+      "import": "./dist/utils/defineEnv.js"
     },
     "./utils/format": {
       "types": "./dist/utils/format/index.d.ts",
@@ -68,6 +52,10 @@
     "./utils/format/*": {
       "types": "./dist/utils/format/*.d.ts",
       "import": "./dist/utils/format/*.js"
+    },
+    "./utils/labels": {
+      "types": "./dist/utils/labels.d.ts",
+      "import": "./dist/utils/labels.js"
     },
     "./utils/media": {
       "types": "./dist/utils/media.d.ts",
@@ -80,6 +68,10 @@
     "./utils/permissions": {
       "types": "./dist/utils/permissions.d.ts",
       "import": "./dist/utils/permissions.js"
+    },
+    "./utils/routeBuilder": {
+      "types": "./dist/utils/routeBuilder.d.ts",
+      "import": "./dist/utils/routeBuilder.js"
     }
   },
   "files": [

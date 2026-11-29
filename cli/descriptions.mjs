@@ -87,22 +87,20 @@ export default {
 
   // ── lib ──
   'lib/api': 'The Axios client (edit it for your backend: base url, headers).',
-  'lib/defineEnv': 'Validates environment variables with a yup schema and returns them typed.',
-  'lib/errors': 'Flattens nested validation errors into field paths.',
-  'lib/labels': 'Merges a component\'s English default labels with the ones you pass.',
+  'utils/defineEnv': 'Validates environment variables with a yup schema and returns them typed.',
+  'utils/labels': 'Merges a component\'s English default labels with the ones you pass.',
   'lib/queryClient': 'A TanStack Query client: no retry on 4xx, one error handler for mutations.',
-  'lib/routeBuilder': 'Typed named API routes: `route(\'users.detail\', { id })` with checked params.',
+  'utils/routeBuilder': 'Typed named API routes: `route(\'users.detail\', { id })` with checked params.',
   'lib/table': 'The table contract: request params and the pagination any backend sends.',
-  'lib/testIds': 'The `data-test-id` values the components use.',
+  'constants/testIds': 'The `data-test-id` values the components use.',
   'lib/upload': 'The upload port: plug your storage in once with `configureUpload`.',
   'lib/yup': 'yup rules (phone, password, otp...) and English messages, translatable with one call.',
 
   // ── utils ──
-  'utils/apiError': 'Reads the message and field errors out of an API error.',
+  'utils/apiError': 'Reads the message and field errors out of an API error, and flattens nested validation errors into field paths.',
   'utils/clipboard': 'Copies text or rich content and answers true or false instead of throwing.',
   'utils/countries': 'Country list and flag emoji from a country code.',
   'utils/device': 'A stable id for this browser, saved in local storage.',
-  'utils/extractUrlDetails': 'File name, extension and upload date from a media URL.',
   'utils/format': 'Locale-aware formatters: numbers, money, dates, durations, sizes, lists, phones, text.',
   'utils/index': '`cn()`: merges Tailwind classes.',
   'utils/media': 'The value a media field holds, and helpers to build and send it.',

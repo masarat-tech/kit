@@ -45,21 +45,19 @@
   "core": {
     "package": "@masarat-tech/kit-core",
     "items": [
-      "lib/defineEnv",
-      "lib/errors",
-      "lib/labels",
-      "lib/routeBuilder",
       "lib/table",
       "lib/upload",
       "lib/yup",
       "utils/apiError",
       "utils/clipboard",
       "utils/countries",
-      "utils/extractUrlDetails",
+      "utils/defineEnv",
       "utils/format",
+      "utils/labels",
       "utils/media",
       "utils/openExternalLink",
-      "utils/permissions"
+      "utils/permissions",
+      "utils/routeBuilder"
     ],
     "meta": {
       "author": "Beshoy Morad",
@@ -277,6 +275,18 @@
       "appDependencies": []
     },
     {
+      "name": "constants/testIds",
+      "type": "constants",
+      "description": "The `data-test-id` values the components use.",
+      "files": [
+        "constants/testIds.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
       "name": "CopyText",
       "type": "component",
       "description": "Text with a copy button that shows a tick only when the copy worked.",
@@ -381,17 +391,17 @@
         "vue"
       ],
       "registryDependencies": [
+        "constants/testIds",
         "icon",
-        "lib/labels",
         "lib/table",
-        "lib/testIds",
         "placeholders",
         "ui/button",
         "ui/dropdown-menu",
         "ui/pagination",
         "ui/skeleton",
         "ui/table",
-        "utils/index"
+        "utils/index",
+        "utils/labels"
       ],
       "barrels": [
         "components/index.ts"
@@ -553,13 +563,13 @@
         "form/shared",
         "form/types",
         "icon",
-        "lib/labels",
         "tooltip",
         "ui/button",
         "ui/input",
         "ui/popover",
         "ui/skeleton",
-        "utils/index"
+        "utils/index",
+        "utils/labels"
       ],
       "barrels": [
         "components/index.ts"
@@ -585,12 +595,12 @@
         "form/shared",
         "form/types",
         "icon",
-        "lib/labels",
         "types/media",
         "ui/button",
         "ui/skeleton",
         "utils/format",
         "utils/index",
+        "utils/labels",
         "utils/media",
         "utils/toast"
       ],
@@ -618,16 +628,16 @@
         "vue-advanced-cropper"
       ],
       "registryDependencies": [
+        "constants/testIds",
         "form/shared",
         "form/types",
         "icon",
-        "lib/labels",
-        "lib/testIds",
         "types/media",
         "ui/button",
         "ui/dialog",
         "ui/skeleton",
         "utils/index",
+        "utils/labels",
         "utils/media",
         "utils/toast"
       ],
@@ -695,11 +705,11 @@
         "form/shared",
         "form/types",
         "icon",
-        "lib/labels",
         "ui/input",
         "ui/popover",
         "utils/clipboard",
-        "utils/index"
+        "utils/index",
+        "utils/labels"
       ],
       "barrels": [
         "components/index.ts"
@@ -822,10 +832,10 @@
       ],
       "registryDependencies": [
         "icon",
-        "lib/labels",
         "ui/button",
         "utils/apiError",
         "utils/index",
+        "utils/labels",
         "utils/media"
       ],
       "barrels": [
@@ -851,11 +861,11 @@
         "form/shared",
         "form/types",
         "icon",
-        "lib/labels",
         "ui/input",
         "ui/popover",
         "utils/countries",
-        "utils/index"
+        "utils/index",
+        "utils/labels"
       ],
       "barrels": [
         "components/index.ts"
@@ -952,11 +962,11 @@
       ],
       "registryDependencies": [
         "form/types",
-        "lib/labels",
         "types/media",
         "ui/form",
         "ui/label",
-        "utils/index"
+        "utils/index",
+        "utils/labels"
       ],
       "barrels": [],
       "appDependencies": []
@@ -1023,13 +1033,13 @@
         "form/shared",
         "form/types",
         "icon",
-        "lib/labels",
         "tooltip",
         "types/media",
         "ui/button",
         "ui/textarea",
         "utils/format",
         "utils/index",
+        "utils/labels",
         "utils/media",
         "utils/toast"
       ],
@@ -1130,44 +1140,6 @@
       ]
     },
     {
-      "name": "lib/defineEnv",
-      "type": "lib",
-      "description": "Validates environment variables with a yup schema and returns them typed.",
-      "files": [
-        "lib/defineEnv.ts"
-      ],
-      "dependencies": [
-        "yup"
-      ],
-      "registryDependencies": [],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
-      "name": "lib/errors",
-      "type": "lib",
-      "description": "Flattens nested validation errors into field paths.",
-      "files": [
-        "lib/errors/flattenErrors.ts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
-      "name": "lib/labels",
-      "type": "lib",
-      "description": "Merges a component's English default labels with the ones you pass.",
-      "files": [
-        "lib/labels.ts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
       "name": "lib/queryClient",
       "type": "lib",
       "description": "A TanStack Query client: no retry on 4xx, one error handler for mutations.",
@@ -1182,18 +1154,6 @@
       "appDependencies": []
     },
     {
-      "name": "lib/routeBuilder",
-      "type": "lib",
-      "description": "Typed named API routes: `route('users.detail', { id })` with checked params.",
-      "files": [
-        "lib/routeBuilder.ts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
       "name": "lib/table",
       "type": "lib",
       "description": "The table contract: request params and the pagination any backend sends.",
@@ -1203,18 +1163,6 @@
         "lib/table/derive.ts",
         "lib/table/index.ts",
         "lib/table/types.ts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
-      "name": "lib/testIds",
-      "type": "lib",
-      "description": "The `data-test-id` values the components use.",
-      "files": [
-        "lib/testIds.ts"
       ],
       "dependencies": [],
       "registryDependencies": [],
@@ -1279,9 +1227,9 @@
         "vue"
       ],
       "registryDependencies": [
+        "constants/testIds",
         "icon",
         "image",
-        "lib/testIds",
         "ui/button",
         "utils/index"
       ],
@@ -1666,8 +1614,8 @@
       ],
       "registryDependencies": [
         "icon",
-        "lib/labels",
-        "utils/index"
+        "utils/index",
+        "utils/labels"
       ],
       "barrels": [
         "components/index.ts"
@@ -1987,8 +1935,8 @@
         "vue-sonner"
       ],
       "registryDependencies": [
-        "icon",
-        "lib/testIds"
+        "constants/testIds",
+        "icon"
       ],
       "barrels": [
         "components/index.ts"
@@ -2114,14 +2062,12 @@
     {
       "name": "utils/apiError",
       "type": "util",
-      "description": "Reads the message and field errors out of an API error.",
+      "description": "Reads the message and field errors out of an API error, and flattens nested validation errors into field paths.",
       "files": [
         "utils/apiError.ts"
       ],
       "dependencies": [],
-      "registryDependencies": [
-        "lib/errors"
-      ],
+      "registryDependencies": [],
       "barrels": [],
       "appDependencies": []
     },
@@ -2152,6 +2098,20 @@
       "appDependencies": []
     },
     {
+      "name": "utils/defineEnv",
+      "type": "util",
+      "description": "Validates environment variables with a yup schema and returns them typed.",
+      "files": [
+        "utils/defineEnv.ts"
+      ],
+      "dependencies": [
+        "yup"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
       "name": "utils/device",
       "type": "util",
       "description": "A stable id for this browser, saved in local storage.",
@@ -2162,20 +2122,6 @@
         "@vueuse/core"
       ],
       "registryDependencies": [],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
-      "name": "utils/extractUrlDetails",
-      "type": "util",
-      "description": "File name, extension and upload date from a media URL.",
-      "files": [
-        "utils/extractUrlDetails.ts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils/format"
-      ],
       "barrels": [],
       "appDependencies": []
     },
@@ -2221,6 +2167,18 @@
       "appDependencies": []
     },
     {
+      "name": "utils/labels",
+      "type": "util",
+      "description": "Merges a component's English default labels with the ones you pass.",
+      "files": [
+        "utils/labels.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
       "name": "utils/media",
       "type": "util",
       "description": "The value a media field holds, and helpers to build and send it.",
@@ -2250,6 +2208,18 @@
       "description": "`can(granted, required)`: one function for permission checks.",
       "files": [
         "utils/permissions.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/routeBuilder",
+      "type": "util",
+      "description": "Typed named API routes: `route('users.detail', { id })` with checked params.",
+      "files": [
+        "utils/routeBuilder.ts"
       ],
       "dependencies": [],
       "registryDependencies": [],
@@ -2449,7 +2419,7 @@
           "**/*.vue"
         ],
         "items": [
-          "lib/routeBuilder",
+          "utils/routeBuilder",
           "utils/apiError",
           "lib/queryClient"
         ]

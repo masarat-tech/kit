@@ -23,19 +23,17 @@ export default {
     items: [
       'lib/table',
       'lib/upload',
-      'lib/labels',
-      'lib/errors',
-      'lib/defineEnv',
-      'lib/routeBuilder',
       'lib/yup',
       'utils/apiError',
       'utils/clipboard',
       'utils/countries',
-      'utils/extractUrlDetails',
+      'utils/defineEnv',
       'utils/format',
+      'utils/labels',
       'utils/media',
       'utils/openExternalLink',
       'utils/permissions',
+      'utils/routeBuilder',
     ],
   },
 
@@ -71,7 +69,7 @@ export default {
       '.claude/rules/kit/forms.md': ['form/shared'],
       '.claude/rules/kit/uploads.md': ['form/file-upload', 'form/image-upload', 'composables/useFormMedia'],
       '.claude/rules/kit/tables.md': ['lib/table', 'data-table'],
-      '.claude/rules/kit/api.md': ['lib/routeBuilder', 'utils/apiError', 'lib/queryClient'],
+      '.claude/rules/kit/api.md': ['utils/routeBuilder', 'utils/apiError', 'lib/queryClient'],
       '.claude/rules/kit/formatting.md': ['utils/format'],
       '.claude/rules/kit/permissions.md': ['utils/permissions'],
     },
@@ -104,8 +102,8 @@ export default {
     '^components/ui/sidebar/',
     '^lib/api/interceptors\\.ts$',
     '^lib/api/endpoints',
-    // The starter's storage backend (presigned urls over its Axios client).
-    '^lib/api/upload\\.ts$',
+    // The starter's storage backend: presigned urls over its Axios client, and S3 file metadata.
+    '^lib/api/(upload|extractUrlDetails)\\.ts$',
     // The starter's own query keys (users, corporates...): a registry each project writes.
     '^lib/queryKeys\\.ts$',
     '^composables/(useAuthRedirect|useTableLabels)\\.ts$',
