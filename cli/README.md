@@ -4,7 +4,7 @@ Copies the shared pieces of the Masarat Vue starter into your project: form fiel
 
 It also sets up what those pieces expect (the `@/` alias, Tailwind, ESLint, Prettier) and writes rules for your AI coding agent, so it uses the pieces instead of writing new ones.
 
-Plain Node 20+, no dependencies. It never installs packages: it prints the `pnpm add` line with the versions the kit was tested with.
+Plain Node 20+, no dependencies of its own. `add` and `init` install the packages the pieces need with your project's package manager (pnpm, npm, yarn or bun: from `packageManager` in package.json, else the lockfile), at the versions the kit was tested with. `--no-install` prints the commands instead.
 
 ## Quick start
 
@@ -13,13 +13,12 @@ In a Vite + Vue + TypeScript project (`pnpm create vite my-app --template vue-ts
 ```sh
 npx @masarat-tech/kit add css/index form/input-text lib/yup data-table
 npx @masarat-tech/kit init --agent claude      # alias, Tailwind, tsconfig paths, styles, ESLint, Prettier, agent rules
-pnpm add ...                                    # the lines add and init printed
 pnpm add @vee-validate/yup                      # used by the form below, not by the kit pieces
 ```
 
 Add first: `init` then finds the stylesheet to import and writes the agent rules for what you added. Remove the template's `import './style.css'` from `src/main.ts` (init reminds you).
 
-pnpm 11 runs no dependency build script until you approve it, and stops later commands until you do. When it asks, run `pnpm approve-builds` and allow `vue-demi` (the starter does too).
+With pnpm 11, the kit approves the one install script its packages need (`vue-demi`, through `reka-ui`) by passing `--allow-build=vue-demi`; pnpm records it in `pnpm-workspace.yaml`.
 
 Then use them:
 
@@ -53,9 +52,9 @@ Every piece and what it is for: [CATALOG.md](./CATALOG.md), or `kit list`.
 
 | Command | What it does |
 | --- | --- |
-| `kit init` | Prepares the project: `@/` alias and Tailwind in the Vite config, `paths` in tsconfig, the kit stylesheet in `main.ts`, ESLint and Prettier. `--agent <names>` adds agent rules, `--hooks` a pre-commit hook (husky + lint-staged), `--no-lint` skips ESLint and Prettier. |
-| `kit add <item...>` | Copies the items and every item they need. Prints the packages to install. A file you changed is kept (`--overwrite` replaces it); `--dry-run` shows what would change. |
-| `kit update` | Brings everything installed to this kit version: replaces the files you did not edit, adds new ones, removes the ones the kit dropped, and lists the files you edited so you can merge by hand. Lint and agent files too. `--dry-run` first. |
+| `kit init` | Prepares the project: `@/` alias and Tailwind in the Vite config, `paths` in tsconfig, the kit stylesheet in `main.ts`, ESLint and Prettier (and installs them). `--agent <names>` adds agent rules, `--hooks` a pre-commit hook (husky + lint-staged), `--no-lint` skips ESLint and Prettier, `--no-install` prints the install command. |
+| `kit add <item...>` | Copies the items and every item they need, and installs their packages. A file you changed is kept (`--overwrite` replaces it); `--dry-run` shows what would change; `--no-install` prints the install commands instead of running them. |
+| `kit update` | Brings everything installed to this kit version: replaces the files you did not edit, adds new ones, removes the ones the kit dropped, lists the files you edited so you can merge by hand, and installs packages a new version needs. Lint and agent files too. `--dry-run` first. |
 | `kit list [--type component]` | Every item with a one-line description. |
 | `kit info <item>` | One item: its files, packages and the items it brings. |
 

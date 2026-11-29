@@ -132,15 +132,15 @@ test('the lock keeps src files, project files and agents apart', () => {
 test('cli: init --agent writes the base rules, add brings the rules of its items, an unknown agent fails', () => {
   const root = tmp();
   write(root, 'package.json', '{}');
-  execFileSync('node', [cli, 'init', '--agent', 'cursor', '--no-lint', '--to', root], { encoding: 'utf8' });
+  execFileSync('node', [cli, 'init', '--no-install', '--agent', 'cursor', '--no-lint', '--to', root], { encoding: 'utf8' });
   assert.ok(existsSync(join(root, '.cursor/rules/kit-overview.mdc')));
   assert.equal(existsSync(join(root, '.cursor/rules/kit-forms.mdc')), false);
 
-  const added = execFileSync('node', [cli, 'add', 'form/input-text', '--to', root], { encoding: 'utf8' });
+  const added = execFileSync('node', [cli, 'add', '--no-install', 'form/input-text', '--to', root], { encoding: 'utf8' });
   assert.match(added, /\+ \.cursor\/rules\/kit-forms\.mdc/);
   assert.deepEqual(readLock(root).agents, ['cursor']);
 
-  assert.throws(() => execFileSync('node', [cli, 'init', '--agent', 'vim', '--to', root], { stdio: 'pipe' }), /Unknown agent "vim"/);
+  assert.throws(() => execFileSync('node', [cli, 'init', '--no-install', '--agent', 'vim', '--to', root], { stdio: 'pipe' }), /Unknown agent "vim"/);
 });
 
 test('the real kit config: every rule exists in the starter, and only the overview applies everywhere', () => {

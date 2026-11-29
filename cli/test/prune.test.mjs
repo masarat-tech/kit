@@ -124,7 +124,7 @@ test('prune: a dry run changes nothing, and removing the last file removes its e
 test('cli: add tells you about obsolete files, and update removes only the unmodified ones', () => {
   const target = tmp();
   write(target, 'package.json', '{"dependencies":{}}');
-  execFileSync('node', [cli, 'add', 'utils/format', '--to', target], { encoding: 'utf8' });
+  execFileSync('node', [cli, 'add', '--no-install', 'utils/format', '--to', target], { encoding: 'utf8' });
   assert.ok(existsSync(join(target, LOCK_FILE)));
 
   // pretend an older kit version shipped two more files
@@ -135,14 +135,14 @@ test('cli: add tells you about obsolete files, and update removes only the unmod
   write(target, 'src/utils/legacy/a.ts', 'export const a = 1;\n');
   write(target, 'src/utils/legacy/b.ts', 'export const b = 2; // mine\n');
 
-  const added = execFileSync('node', [cli, 'add', 'utils/format', '--to', target], { encoding: 'utf8' });
+  const added = execFileSync('node', [cli, 'add', '--no-install', 'utils/format', '--to', target], { encoding: 'utf8' });
   assert.match(added, /no longer ships 2 file\(s\)/);
 
-  const dry = execFileSync('node', [cli, 'update', '--to', target, '--dry-run'], { encoding: 'utf8' });
+  const dry = execFileSync('node', [cli, 'update', '--no-install', '--to', target, '--dry-run'], { encoding: 'utf8' });
   assert.match(dry, /Would remove 1 file/);
   assert.ok(existsSync(join(target, 'src/utils/legacy/a.ts')));
 
-  const done = execFileSync('node', [cli, 'update', '--to', target], { encoding: 'utf8' });
+  const done = execFileSync('node', [cli, 'update', '--no-install', '--to', target], { encoding: 'utf8' });
   assert.match(done, /Removed 1 file/);
   assert.match(done, /! src\/utils\/legacy\/b\.ts \(no longer shipped\)/);
   assert.equal(existsSync(join(target, 'src/utils/legacy/a.ts')), false);
@@ -155,7 +155,7 @@ test('cli: update without a lock explains why', () => {
   write(target, 'package.json', '{}');
 
   assert.throws(
-    () => execFileSync('node', [cli, 'update', '--to', target], { encoding: 'utf8', stdio: 'pipe' }),
+    () => execFileSync('node', [cli, 'update', '--no-install', '--to', target], { encoding: 'utf8', stdio: 'pipe' }),
     /kit\.lock\.json not found/
   );
 });

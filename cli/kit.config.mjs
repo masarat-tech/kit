@@ -82,6 +82,11 @@ export default {
   // The installer adds them whenever it installs a component.
   ambient: ['types/global.d.ts'],
 
+  // Dependencies whose install script a pnpm 11 project must approve, or `pnpm add` fails. The kit
+  // passes them as `--allow-build` when it installs. vue-demi (reka-ui -> @floating-ui/vue) only
+  // picks its Vue 3 build on postinstall; the starter approves it too.
+  allowBuilds: ['vue-demi'],
+
   // Packages the styles need at build time. Nothing imports them, so the import graph misses them.
   tooling: ['@tailwindcss/vite', '@iconify/tailwind4', '@iconify-json/hugeicons', 'tw-animate-css'],
 

@@ -29,7 +29,7 @@ const project = join(scratch, 'project');
 mkdirSync(project);
 writeFileSync(join(project, 'package.json'), '{}');
 
-const out = run('node', [kit, 'add', 'ui/button', 'utils/format', 'lib/table', '--to', project], consumer);
+const out = run('node', [kit, 'add', '--no-install', 'ui/button', 'utils/format', 'lib/table', '--to', project], consumer);
 console.log(out.split('\n').slice(0, 3).join('\n'));
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
@@ -49,7 +49,7 @@ if (differs.length) {
   process.exit(1);
 }
 // init writes the lint files from the bundle; dotfiles must survive npm pack.
-run('node', [kit, 'init', '--hooks', '--agent', 'claude,cursor,codex,copilot', '--to', project], consumer);
+run('node', [kit, 'init', '--no-install', '--hooks', '--agent', 'claude,cursor,codex,copilot', '--to', project], consumer);
 const lintFiles = ['eslint.config.ts', '.prettierrc', '.prettierignore', '.husky/pre-commit'];
 const lintMissing = lintFiles.filter((file) => !existsSync(join(project, file)) || (existsSync(join(starter, '..', file)) && readFileSync(join(project, file), 'utf8') !== readFileSync(join(starter, '..', file), 'utf8')));
 if (lintMissing.length) {

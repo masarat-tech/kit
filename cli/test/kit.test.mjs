@@ -92,9 +92,13 @@ test('packages keep the source version range, and tooling is reported once style
 
   const real = tmp();
   write(real, 'package.json', JSON.stringify({ dependencies: {} }));
+  write(real, 'pnpm-lock.yaml', '');
   const out = execFileSync('node', [cli, 'add', 'ui/button', '--to', real, '--dry-run'], { encoding: 'utf8' });
-  assert.match(out, /pnpm add .*clsx@\d/);
+  assert.match(out, /Would install the packages they need:\n  pnpm add .*clsx@\d/);
   assert.match(out, /pnpm add -D .*@tailwindcss\/vite@\d/);
+  rmSync(join(real, 'pnpm-lock.yaml'));
+  const npm = execFileSync('node', [cli, 'add', 'ui/button', '--to', real, '--dry-run'], { encoding: 'utf8', env: { ...process.env, npm_config_user_agent: '' } });
+  assert.match(npm, /npm install .*clsx@\d/, 'no lockfile: npm');
 });
 
 test('add: copies files, adds only the barrel lines it needs, reports missing packages', () => {
@@ -165,11 +169,11 @@ test('add: keeps the existing barrel content and its line endings', () => {
 
 test('cli: add into a project, then a missing target fails with a message', () => {
   const target = tmp();
-  const ok = execFileSync('node', [cli, 'add', 'utils/labels', '--to', target], { encoding: 'utf8' });
+  const ok = execFileSync('node', [cli, 'add', '--no-install', 'utils/labels', '--to', target], { encoding: 'utf8' });
   assert.match(ok, /Wrote 1 file/);
   assert.ok(existsSync(join(target, 'src/utils/labels.ts')));
-  assert.throws(() => execFileSync('node', [cli, 'add', 'utils/labels', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Project not found/);
-  assert.throws(() => execFileSync('node', [cli, 'add', 'nothing', '--to', target], { stdio: 'pipe' }), /Unknown item/);
+  assert.throws(() => execFileSync('node', [cli, 'add', '--no-install', 'utils/labels', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Project not found/);
+  assert.throws(() => execFileSync('node', [cli, 'add', '--no-install', 'nothing', '--to', target], { stdio: 'pipe' }), /Unknown item/);
 });
 
 // ── the real registry ─────────────────────────────────────────────────────────────────────────

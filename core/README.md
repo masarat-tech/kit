@@ -7,10 +7,10 @@ You rarely install it by hand. Projects that copy kit components with [`@masarat
 ## Install
 
 ```sh
-pnpm add @masarat-tech/kit-core dayjs libphonenumber-js yup
+pnpm add @masarat-tech/kit-core
 ```
 
-`dayjs`, `libphonenumber-js` and `yup` are peer dependencies: the formatters use the first two, `lib/yup` and `lib/defineEnv` the third.
+That is all: pnpm and npm (7+) also install its peer dependencies, `dayjs`, `libphonenumber-js` and `yup`. They are peers, not plain dependencies, on purpose: `yup` and `dayjs` keep settings (yup's messages from `setupYupLocale`, dayjs's language and plugins), so the package must use the same copy as your app, not one of its own. Add them to your own `package.json` too when your code imports them.
 
 ## Use it
 

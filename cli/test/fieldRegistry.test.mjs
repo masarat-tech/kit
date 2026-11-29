@@ -143,13 +143,13 @@ test('add: writes the Field registry and exports it from the components barrel',
   const target = tmp();
   write(target, 'package.json', '{"dependencies":{}}');
 
-  execFileSync('node', [cli, 'add', 'form/input-text', '--to', target], { encoding: 'utf8' });
+  execFileSync('node', [cli, 'add', '--no-install', 'form/input-text', '--to', target], { encoding: 'utf8' });
   const registry = readFileSync(join(target, 'src/components/form/index.ts'), 'utf8');
   assert.match(registry, /Text: InputText,/);
   assert.doesNotMatch(registry, /Select/);
   assert.match(readFileSync(join(target, 'src/components/index.ts'), 'utf8'), /export \* from '\.\/form';/);
 
-  const out = execFileSync('node', [cli, 'add', 'form/select', '--to', target], { encoding: 'utf8' });
+  const out = execFileSync('node', [cli, 'add', '--no-install', 'form/select', '--to', target], { encoding: 'utf8' });
   assert.match(out, /Updated src\/components\/form\/index\.ts: Select/);
   assert.match(readFileSync(join(target, 'src/components/form/index.ts'), 'utf8'), /Select: Select,/);
 });

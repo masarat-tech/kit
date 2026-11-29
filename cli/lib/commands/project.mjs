@@ -9,6 +9,7 @@ import { syncAgents, syncLint } from '../projectFiles.mjs';
 import { KitError, applyInstall, isDirectory, planInstall, resolveClosure } from '../install.mjs';
 import { findObsolete, readLock, writeLock } from '../lock.mjs';
 import { applyUpdate, planUpdate } from '../update.mjs';
+import { detectPackageManager, installCommand, installPackages } from '../packageManager.mjs';
 
 const projectOf = (flags) => {
   const targetRoot = resolve(flags.to ?? process.cwd());
@@ -16,16 +17,30 @@ const projectOf = (flags) => {
   return { targetRoot, srcDir: flags['src-dir'] ?? 'src' };
 };
 
-/** The npm lines, version warnings and backend notes `add` and `update` both print. */
-function printNeeds(plan) {
-  const pinned = (names) => names.map((name) => (plan.npm.versions[name] ? `${name}@${plan.npm.versions[name]}` : name)).join(' ');
-  if (plan.npm.missing.length) {
-    console.log(`\nInstall the packages they need${plan.npm.packageJson ? '' : ' (no package.json found)'}:\n  pnpm add ${pinned(plan.npm.missing)}`);
+/**
+ * Installs the packages with the project's package manager, at the versions the kit was tested
+ * with. With --no-install or --dry-run (or no package.json), prints the commands instead.
+ */
+function provide({ targetRoot, deps = [], devDeps = [], allowBuilds = [], flags, what }) {
+  if (!deps.length && !devDeps.length) return;
+  const manager = detectPackageManager(targetRoot);
+  const commands = [...(deps.length ? [installCommand(manager, deps, { allowBuilds })] : []), ...(devDeps.length ? [installCommand(manager, devDeps, { dev: true, allowBuilds })] : [])];
+  if (flags['no-install'] || flags['dry-run'] || !existsSync(join(targetRoot, 'package.json'))) {
+    console.log(`\n${flags['dry-run'] ? 'Would install' : 'Install'} ${what}:\n${commands.map((c) => `  ${c.join(' ')}`).join('\n')}`);
+    return;
   }
+  console.log(`\nInstalling ${what} with ${manager}:\n${commands.map((c) => `  ${c.join(' ')}`).join('\n')}`);
+  const { failed } = installPackages({ targetRoot, deps, devDeps, allowBuilds, manager });
+  if (failed) throw new KitError(`"${failed.join(' ')}" failed (see above). The files are in place: fix the error and run that command again.`);
+}
+
+/** The packages, version warnings and backend notes `add` and `update` both report. */
+function provideNeeds(plan, { targetRoot, flags, allowBuilds }) {
+  const pinned = (names) => names.map((name) => (plan.npm.versions[name] ? `${name}@${plan.npm.versions[name]}` : name));
+  provide({ targetRoot, deps: pinned(plan.npm.missing), devDeps: pinned(plan.tooling), allowBuilds, flags, what: 'the packages they need' });
   for (const { name, yours, starter } of plan.npm.mismatched) {
     console.log(`\n${name} is ${yours} here; the kit was tested with ${starter}. Another major can break the components.`);
   }
-  if (plan.tooling.length) console.log(`\nAnd the build tooling for styles and icons:\n  pnpm add -D ${pinned(plan.tooling)}`);
   for (const item of plan.appBound) console.log(`\nEdit for your backend: ${item.name} (${item.why})`);
 }
 
@@ -59,7 +74,7 @@ function printSynced(result, srcDir) {
 
 export const projectCommands = {
   init: {
-    usage: 'kit init [--to <project>] [--agent claude,cursor,codex,copilot] [--hooks] [--no-lint] [--src-dir src]',
+    usage: 'kit init [--to <project>] [--agent claude,cursor,codex,copilot] [--hooks] [--no-lint] [--no-install] [--src-dir src]',
     summary: 'Prepare a Vite + Vue project: @ alias, Tailwind, tsconfig paths, the kit stylesheet, ESLint, Prettier and agent rules.',
     run({ flags }, { registry, templateRoot }) {
       const { targetRoot, srcDir } = projectOf(flags);
@@ -73,17 +88,16 @@ export const projectCommands = {
       }
       printSteps([...steps, ...(lint?.steps ?? []), ...syncAgents({ targetRoot, registry, templateRoot })]);
       console.log('\n+ added, ~ changed, = already set up, ! yours is kept or do it by hand.');
-      if (lint?.missing.length) console.log(`\nInstall the lint and format tools:\n  pnpm add -D ${lint.missing.join(' ')}`);
-      if (lint?.missing.length || flags.hooks) console.log('pnpm 11 asks to approve build scripts once: run "pnpm approve-builds" and allow vue-demi.');
-      if (flags.hooks) console.log('\nThe pre-commit hook is installed by "pnpm install" (husky\'s prepare script) in a git repository.');
+      provide({ targetRoot, devDeps: lint?.missing ?? [], allowBuilds: registry.allowBuilds, flags, what: 'the lint and format tools' });
+      if (flags.hooks) console.log('\nhusky sets the pre-commit hook up on the next install (its prepare script), in a git repository.');
       if (agents.length) console.log(`\nAgent rules for ${agents.join(', ')}: kit add and kit update keep them in step with your items.`);
       console.log('\nNext: kit add <item...>   (see kit list)');
     },
   },
 
   add: {
-    usage: 'kit add <item...> [--to <project>] [--dry-run] [--overwrite]',
-    summary: 'Copy items and everything they need into the project. Files you changed are kept.',
+    usage: 'kit add <item...> [--to <project>] [--dry-run] [--overwrite] [--no-install]',
+    summary: 'Copy items and everything they need into the project and install their packages. Files you changed are kept.',
     run({ positional, flags }, { registry, sourceRoot, templateRoot }) {
       if (!positional.length) throw new KitError('Name at least one item: kit add form/input-text data-table   (see kit list)');
       const { targetRoot, srcDir } = projectOf(flags);
@@ -106,7 +120,7 @@ export const projectCommands = {
         if (agentSteps.some((step) => step.status !== 'done')) console.log('\nAgent rules:');
         printSteps(agentSteps, { quiet: true });
       }
-      printNeeds(plan);
+      provideNeeds(plan, { targetRoot, flags, allowBuilds: registry.allowBuilds });
       const obsolete = findObsolete({ targetRoot, srcDir, registry });
       if (obsolete.removable.length || obsolete.modified.length) {
         console.log(`\nThe kit no longer ships ${obsolete.removable.length + obsolete.modified.length} file(s) you have. kit update removes the unedited ones.`);
@@ -115,7 +129,7 @@ export const projectCommands = {
   },
 
   update: {
-    usage: 'kit update [--to <project>] [--dry-run]',
+    usage: 'kit update [--to <project>] [--dry-run] [--no-install]',
     summary: 'Bring installed items to this kit version: replace unedited files, keep yours, remove dropped ones.',
     run({ flags }, { registry, sourceRoot, templateRoot }) {
       const { targetRoot, srcDir } = projectOf(flags);
@@ -142,7 +156,7 @@ export const projectCommands = {
       const quiet = outside.every((step) => step.status === 'done');
       if (!update.outdated.length && !update.added.length && !obsolete.removable.length && !kept.length && quiet) console.log('Everything is up to date.');
       if (result) printSynced(result, srcDir);
-      if (update.plan) printNeeds(update.plan);
+      if (update.plan) provideNeeds(update.plan, { targetRoot, flags: { ...flags, 'dry-run': dryRun }, allowBuilds: registry.allowBuilds });
     },
   },
 

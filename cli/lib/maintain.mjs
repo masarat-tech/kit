@@ -25,6 +25,7 @@ export function buildFromConfig({ config, descriptions = {}, sourceRoot }) {
   if (lint) built.registry.lint = lint;
   const agents = describeAgents(config.agents, join(sourceRoot, '..'));
   if (agents) built.registry.agents = agents;
+  if (config.allowBuilds?.length) built.registry.allowBuilds = [...config.allowBuilds];
   return built;
 }
 
