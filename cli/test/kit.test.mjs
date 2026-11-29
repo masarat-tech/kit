@@ -153,6 +153,22 @@ test('add: running twice changes nothing and does not duplicate barrel lines', (
   assert.equal(barrel.split('\n').filter((l) => l.includes('Icon')).length, 1);
 });
 
+test('add: writes a folder barrel nobody imports, with multi-line exports, only for what is installed', () => {
+  const src = tmp();
+  write(src, 'composables/useA.ts', 'export const useA = () => 1;\nexport const helperA = 2;\n');
+  write(src, 'composables/useB.ts', 'export const useB = () => 1;\n');
+  write(src, 'composables/index.ts', "export {\n  useA,\n  helperA,\n} from './useA';\nexport { useB } from './useB';\n");
+  const { registry } = buildRegistry({ sourceRoot: src, app: [] });
+  assert.deepEqual(registry.items.find((i) => i.name === 'composables/useA').barrels, ['composables/index.ts']);
+
+  const target = tmp();
+  applyInstall(planInstall({ registry, names: ['composables/useA'], sourceRoot: src, targetRoot: target }), { sourceRoot: src, targetRoot: target });
+  assert.equal(readFileSync(join(target, 'src/composables/index.ts'), 'utf8'), "export {\n  useA,\n  helperA,\n} from './useA';\n");
+
+  applyInstall(planInstall({ registry, names: ['composables/useA', 'composables/useB'], sourceRoot: src, targetRoot: target }), { sourceRoot: src, targetRoot: target });
+  assert.equal(readFileSync(join(target, 'src/composables/index.ts'), 'utf8'), "export {\n  useA,\n  helperA,\n} from './useA';\nexport { useB } from './useB';\n", 'the multi-line export is not added twice');
+});
+
 test('add: keeps the existing barrel content and its line endings', () => {
   const source = fixture();
   const { registry } = buildRegistry({ sourceRoot: source, ...fixtureConfig });

@@ -2,7 +2,7 @@
 
 The framework-free part of the Masarat kit as one npm package: the table contract, the upload port, formatters, yup rules, API error reading, typed routes, permissions and small utils. Nothing here imports Vue, a UI library or app code, so it works in any TypeScript project.
 
-You rarely install it by hand. Projects that copy kit components with [`@masarat-tech/kit`](../cli/README.md) get these pieces as copies too. Depend on this package instead when you want them updated with `pnpm update` rather than owned as copies: `kit add` then skips them and points the copies it writes at the package.
+You rarely install it by hand. Projects that copy kit components with [`@masarat-tech/kit`](https://www.npmjs.com/package/@masarat-tech/kit) get these pieces as copies too. Depend on this package instead when you want them updated with `pnpm update` rather than owned as copies: `kit add` then skips them and points the copies it writes at the package.
 
 ## Install
 

@@ -40,7 +40,10 @@ export function installCommand(manager, packages, { dev = false, allowBuilds = [
   return [manager, verb, ...(dev ? [devFlag] : []), ...approve, ...packages];
 }
 
-const defaultRun = (command, cwd) => spawnSync(command[0], command.slice(1), { cwd, stdio: 'inherit', shell: process.platform === 'win32' }).status;
+/** `<manager> run <script>`: the same for all four. */
+export const runScript = (manager, script) => [manager, 'run', script];
+
+export const defaultRun = (command, cwd) => spawnSync(command[0], command.slice(1), { cwd, stdio: 'inherit', shell: process.platform === 'win32' }).status;
 
 /**
  * Installs the dependencies, then the dev dependencies. Returns the commands that ran and the

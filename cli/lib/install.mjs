@@ -106,9 +106,11 @@ export function planInstall({ registry, names, sourceRoot, targetRoot, srcDir = 
   };
 }
 
-const EXPORT_LINE = /^\s*export\s+(?:type\s+)?(?:\*|\{[^}]*\})(?:\s+as\s+\w+)?\s+from\s+['"](\.[^'"]*)['"]\s*;?\s*$/;
+// One re-export statement, which may span lines (`export {\n  a,\n  b,\n} from './x';`).
+const EXPORT_STATEMENT = /^[ \t]*export\s+(?:type\s+)?(?:\*|\{[^}]*\})(?:\s+as\s+\w+)?\s+from\s+['"](\.[^'"]*)['"][ \t]*;?/gm;
+const flat = (statement) => statement.replace(/\s+/g, ' ').trim();
 
-/** Export lines of the source barrel that point at installed files. */
+/** Export statements of the source barrel that point at installed files. */
 export function barrelLines({ sourceRoot, barrel, installed }) {
   const text = readFileSync(join(sourceRoot, barrel), 'utf8').replace(/\r\n/g, '\n');
   const dir = posix.dirname(barrel);
@@ -116,10 +118,7 @@ export function barrelLines({ sourceRoot, barrel, installed }) {
     const base = posix.normalize(posix.join(dir, spec));
     return [base, `${base}.ts`, `${base}.vue`, `${base}/index.ts`].some((candidate) => installed.has(candidate));
   };
-  return text.split('\n').filter((line) => {
-    const match = EXPORT_LINE.exec(line);
-    return match && resolves(match[1]);
-  });
+  return [...text.matchAll(EXPORT_STATEMENT)].filter((match) => resolves(match[1])).map((match) => match[0].trim());
 }
 
 /**
@@ -161,15 +160,15 @@ export function applyInstall(plan, { sourceRoot, targetRoot, srcDir = 'src', ove
     const lines = barrelLines({ sourceRoot, barrel, installed });
     const target = join(targetRoot, srcDir, barrel);
     const existing = existsSync(target) ? readFileSync(target, 'utf8') : '';
-    const known = new Set(existing.replace(/\r\n/g, '\n').split('\n').map((l) => l.trim()));
-    const missing = lines.filter((line) => !known.has(line.trim()));
+    const known = new Set([...existing.replace(/\r\n/g, '\n').matchAll(EXPORT_STATEMENT)].map((match) => flat(match[0])));
+    const missing = lines.filter((line) => !known.has(flat(line)));
     if (!missing.length) continue;
     barrelsAdded.push({ barrel, lines: missing });
     if (dryRun) continue;
     mkdirSync(dirname(target), { recursive: true });
     const eol = existing.includes('\r\n') ? '\r\n' : '\n';
     const body = existing && !existing.endsWith('\n') ? existing + eol : existing;
-    writeFileSync(target, body + missing.join(eol) + eol);
+    writeFileSync(target, body + missing.join('\n').replace(/\n/g, eol) + eol);
   }
 
   return { written, skipped, barrelsAdded, registriesSynced, dryRun };

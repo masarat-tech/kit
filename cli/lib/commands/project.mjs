@@ -9,7 +9,7 @@ import { syncAgents, syncLint } from '../projectFiles.mjs';
 import { KitError, applyInstall, isDirectory, planInstall, resolveClosure } from '../install.mjs';
 import { findObsolete, readLock, writeLock } from '../lock.mjs';
 import { applyUpdate, planUpdate } from '../update.mjs';
-import { detectPackageManager, installCommand, installPackages } from '../packageManager.mjs';
+import { defaultRun, detectPackageManager, installCommand, installPackages, runScript } from '../packageManager.mjs';
 
 const projectOf = (flags) => {
   const targetRoot = resolve(flags.to ?? process.cwd());
@@ -34,10 +34,27 @@ function provide({ targetRoot, deps = [], devDeps = [], allowBuilds = [], flags,
   if (failed) throw new KitError(`"${failed.join(' ')}" failed (see above). The files are in place: fix the error and run that command again.`);
 }
 
+/**
+ * husky installs the pre-commit hook from the `prepare` script, which pnpm 11 does not run on
+ * install: run it once now, in a git repository.
+ */
+function setUpHooks({ targetRoot, flags }) {
+  const command = runScript(detectPackageManager(targetRoot), 'prepare');
+  if (!existsSync(join(targetRoot, '.git'))) {
+    console.log(`\nThe pre-commit hook needs a git repository: after git init, run ${command.join(' ')}.`);
+  } else if (flags['no-install']) {
+    console.log(`\nAfter installing, run ${command.join(' ')} once to turn on the pre-commit hook.`);
+  } else {
+    console.log(`\nTurning on the pre-commit hook: ${command.join(' ')}`);
+    if (defaultRun(command, targetRoot) !== 0) throw new KitError(`"${command.join(' ')}" failed (see above). Run it again once the error is fixed.`);
+  }
+}
+
 /** The packages, version warnings and backend notes `add` and `update` both report. */
-function provideNeeds(plan, { targetRoot, flags, allowBuilds }) {
+function provideNeeds(plan, { targetRoot, flags, allowBuilds, setupNotes = {} }) {
   const pinned = (names) => names.map((name) => (plan.npm.versions[name] ? `${name}@${plan.npm.versions[name]}` : name));
   provide({ targetRoot, deps: pinned(plan.npm.missing), devDeps: pinned(plan.tooling), allowBuilds, flags, what: 'the packages they need' });
+  for (const name of plan.npm.missing.filter((n) => setupNotes[n])) console.log(`\nSet up once: ${setupNotes[name]}`);
   for (const { name, yours, starter } of plan.npm.mismatched) {
     console.log(`\n${name} is ${yours} here; the kit was tested with ${starter}. Another major can break the components.`);
   }
@@ -89,7 +106,7 @@ export const projectCommands = {
       printSteps([...steps, ...(lint?.steps ?? []), ...syncAgents({ targetRoot, registry, templateRoot })]);
       console.log('\n+ added, ~ changed, = already set up, ! yours is kept or do it by hand.');
       provide({ targetRoot, devDeps: lint?.missing ?? [], allowBuilds: registry.allowBuilds, flags, what: 'the lint and format tools' });
-      if (flags.hooks) console.log('\nhusky sets the pre-commit hook up on the next install (its prepare script), in a git repository.');
+      if (flags.hooks) setUpHooks({ targetRoot, flags });
       if (agents.length) console.log(`\nAgent rules for ${agents.join(', ')}: kit add and kit update keep them in step with your items.`);
       console.log('\nNext: kit add <item...>   (see kit list)');
     },
@@ -120,7 +137,7 @@ export const projectCommands = {
         if (agentSteps.some((step) => step.status !== 'done')) console.log('\nAgent rules:');
         printSteps(agentSteps, { quiet: true });
       }
-      provideNeeds(plan, { targetRoot, flags, allowBuilds: registry.allowBuilds });
+      provideNeeds(plan, { targetRoot, flags, allowBuilds: registry.allowBuilds, setupNotes: registry.setupNotes });
       const obsolete = findObsolete({ targetRoot, srcDir, registry });
       if (obsolete.removable.length || obsolete.modified.length) {
         console.log(`\nThe kit no longer ships ${obsolete.removable.length + obsolete.modified.length} file(s) you have. kit update removes the unedited ones.`);
@@ -154,9 +171,10 @@ export const projectCommands = {
       if (outside.some((step) => step.status !== 'done')) console.log(`\n${dryRun ? 'Would sync' : 'Synced'} lint and agent files:`);
       printSteps(outside, { quiet: true });
       const quiet = outside.every((step) => step.status === 'done');
-      if (!update.outdated.length && !update.added.length && !obsolete.removable.length && !kept.length && quiet) console.log('Everything is up to date.');
+      const synced = Boolean(result && (result.barrelsAdded.length || result.registriesSynced.length));
+      if (!update.outdated.length && !update.added.length && !obsolete.removable.length && !kept.length && quiet && !synced) console.log('Everything is up to date.');
       if (result) printSynced(result, srcDir);
-      if (update.plan) provideNeeds(update.plan, { targetRoot, flags: { ...flags, 'dry-run': dryRun }, allowBuilds: registry.allowBuilds });
+      if (update.plan) provideNeeds(update.plan, { targetRoot, flags: { ...flags, 'dry-run': dryRun }, allowBuilds: registry.allowBuilds, setupNotes: registry.setupNotes });
     },
   },
 

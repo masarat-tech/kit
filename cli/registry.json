@@ -99,7 +99,9 @@
       "registryDependencies": [
         "lib/table"
       ],
-      "barrels": [],
+      "barrels": [
+        "composables/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -114,7 +116,9 @@
         "vue"
       ],
       "registryDependencies": [],
-      "barrels": [],
+      "barrels": [
+        "composables/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -134,7 +138,9 @@
         "composables/useTableState",
         "lib/table"
       ],
-      "barrels": [],
+      "barrels": [
+        "composables/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -154,7 +160,9 @@
         "composables/useTableState",
         "lib/table"
       ],
-      "barrels": [],
+      "barrels": [
+        "composables/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -168,7 +176,9 @@
         "vue"
       ],
       "registryDependencies": [],
-      "barrels": [],
+      "barrels": [
+        "composables/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -186,7 +196,9 @@
         "types/media",
         "utils/media"
       ],
-      "barrels": [],
+      "barrels": [
+        "composables/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -200,7 +212,9 @@
         "vue"
       ],
       "registryDependencies": [],
-      "barrels": [],
+      "barrels": [
+        "composables/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -236,7 +250,9 @@
         "utils/apiError",
         "utils/toast"
       ],
-      "barrels": [],
+      "barrels": [
+        "composables/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -250,7 +266,9 @@
         "vue"
       ],
       "registryDependencies": [],
-      "barrels": [],
+      "barrels": [
+        "composables/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -300,7 +318,9 @@
         "icon",
         "utils/clipboard"
       ],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -419,7 +439,9 @@
       "registryDependencies": [
         "ui/avatar"
       ],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -1077,7 +1099,9 @@
       "registryDependencies": [
         "utils/index"
       ],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -1094,7 +1118,9 @@
       "registryDependencies": [
         "composables/useDarkTheme"
       ],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -1211,7 +1237,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -1247,7 +1275,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -1262,7 +1292,9 @@
         "vue-router"
       ],
       "registryDependencies": [],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -1276,7 +1308,9 @@
       "registryDependencies": [
         "ui/tooltip"
       ],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -1363,7 +1397,9 @@
       "registryDependencies": [
         "utils/index"
       ],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -1475,7 +1511,9 @@
         "ui/button",
         "utils/index"
       ],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -1881,7 +1919,9 @@
       "registryDependencies": [
         "utils/index"
       ],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -1918,7 +1958,9 @@
       "registryDependencies": [
         "utils/index"
       ],
-      "barrels": [],
+      "barrels": [
+        "components/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -2462,5 +2504,8 @@
   },
   "allowBuilds": [
     "vue-demi"
-  ]
+  ],
+  "setupNotes": {
+    "@tanstack/vue-query": "Tables, infinite lists and uploads run on TanStack Query. In main.ts, before mount:\n    app.use(VueQueryPlugin, { queryClient: createQueryClient() })\n  with VueQueryPlugin from '@tanstack/vue-query' and createQueryClient from '@/lib/queryClient' (kit add lib/queryClient)."
+  }
 }

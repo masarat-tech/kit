@@ -87,6 +87,12 @@ export default {
   // picks its Vue 3 build on postinstall; the starter approves it too.
   allowBuilds: ['vue-demi'],
 
+  // One-time setup a package needs in the app, printed by `add` when it first installs the package.
+  setupNotes: {
+    '@tanstack/vue-query':
+      "Tables, infinite lists and uploads run on TanStack Query. In main.ts, before mount:\n    app.use(VueQueryPlugin, { queryClient: createQueryClient() })\n  with VueQueryPlugin from '@tanstack/vue-query' and createQueryClient from '@/lib/queryClient' (kit add lib/queryClient).",
+  },
+
   // Packages the styles need at build time. Nothing imports them, so the import graph misses them.
   tooling: ['@tailwindcss/vite', '@iconify/tailwind4', '@iconify-json/hugeicons', 'tw-animate-css'],
 

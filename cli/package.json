@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Installs shared Vue components, composables and logic from the Masarat starter into your project, then you own them.",
   "bin": {
-    "kit": "./bin/kit.mjs"
+    "kit": "bin/kit.mjs"
   },
   "scripts": {
     "build": "node bin/kit.mjs build",

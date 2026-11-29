@@ -44,7 +44,7 @@ Then use them:
 </template>
 ```
 
-Every piece and what it is for: [CATALOG.md](./CATALOG.md), or `kit list`.
+Every piece and what it is for: `kit list`, or `CATALOG.md` in the package (`node_modules/@masarat-tech/kit/CATALOG.md`).
 
 ## Commands
 
@@ -86,16 +86,17 @@ A rule comes with the items it describes: `init` writes the overview, TypeScript
 
 The pieces work without setup. Where backends differ, set each once at startup:
 
+- TanStack Query, for tables, infinite lists and uploads: `app.use(VueQueryPlugin, { queryClient: createQueryClient() })` in `main.ts` (`createQueryClient` from `@/lib/queryClient`). `kit add` reminds you when it first installs `@tanstack/vue-query`.
 - Tables: `configureTable({ fetcher, contract })` from `@/lib/table`: how to fetch a page and where your response keeps rows and pagination (`createContract`).
 - Uploads: `configureUpload({ uploader })` from `@/lib/upload`: your storage, returning the id or url your API takes.
 - Error bodies: `setApiErrorReader(reader)` from `@/utils/apiError`, when your client reports errors in another shape.
 - Language: components take their text through props; formatters follow `setFormatDefaults({ locale })`; yup messages `setupYupLocale(t)`.
 
-Examples for each: [`@masarat-tech/kit-core`](../core/README.md).
+Examples for each: [`@masarat-tech/kit-core`](https://www.npmjs.com/package/@masarat-tech/kit-core).
 
 ## The core package
 
-The framework-free pieces (formatters, table contract, yup rules, routes, permissions...) also ship as [`@masarat-tech/kit-core`](../core/README.md). When your project depends on it, `add` skips those pieces and the copies it writes import them from the package, so `pnpm update` updates them.
+The framework-free pieces (formatters, table contract, yup rules, routes, permissions...) also ship as [`@masarat-tech/kit-core`](https://www.npmjs.com/package/@masarat-tech/kit-core). When your project depends on it, `add` skips those pieces and the copies it writes import them from the package, so `pnpm update` updates them.
 
 ## For maintainers
 

@@ -212,6 +212,15 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
     }
   }
 
+  // A folder barrel that is not an item (components/index.ts, composables/index.ts) comes with every
+  // item it re-exports, even when no item imports it: projects import from `@/composables`.
+  for (const r of kitFiles.filter((f) => /^[^/]+\/index\.ts$/.test(f) && !fileItem.has(f))) {
+    for (const m of read(r).matchAll(/export\s+(?:type\s+)?(?:\*|\{[^}]*\})\s+from\s+['"](\.[^'"]*)['"]/g)) {
+      const owner = fileItem.get(fromPath(r, m[1]) ?? '');
+      if (owner) items.get(owner).barrels.add(r);
+    }
+  }
+
   const out = [...items.values()]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((i) => ({
