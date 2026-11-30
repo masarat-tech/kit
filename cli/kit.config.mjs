@@ -78,7 +78,7 @@ export default {
 
   // Typings other code relies on without importing them (global types, library augmentations).
   // The installer adds them whenever it installs a component.
-  ambient: ['types/global.d.ts'],
+  ambient: [],
 
   // Dependencies whose install script a pnpm 11 project must approve, or `pnpm add` fails. The kit
   // passes them as `--allow-build` when it installs. vue-demi (reka-ui -> @floating-ui/vue) only

@@ -115,6 +115,5 @@ export default {
   'css/typography': 'Type scale tokens.',
   'css/utilities': 'Tailwind utilities the components use (container, hide-scrollbar).',
   'types/api': 'The API response shapes the default table contract and error helpers read.',
-  'types/global': 'Global typings: `Prettify` and the table column meta.',
   'types/media': 'Media types, re-exported from utils/media.',
 };

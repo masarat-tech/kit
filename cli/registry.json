@@ -399,6 +399,7 @@
         "components/data-table/TableHead.vue",
         "components/data-table/TablePagination.vue",
         "components/data-table/TableRow.vue",
+        "components/data-table/columnMeta.ts",
         "components/data-table/labels.ts",
         "components/data-table/useDataTableState.ts",
         "components/data-table/useTableRowClick.ts"
@@ -1321,21 +1322,6 @@
       "dependencies": [],
       "registryDependencies": [],
       "barrels": [],
-      "appDependencies": []
-    },
-    {
-      "name": "types/global",
-      "type": "ambient",
-      "description": "Global typings: `Prettify` and the table column meta.",
-      "files": [
-        "types/global.d.ts"
-      ],
-      "dependencies": [
-        "@tanstack/vue-table"
-      ],
-      "registryDependencies": [],
-      "barrels": [],
-      "ambient": true,
       "appDependencies": []
     },
     {

@@ -166,7 +166,7 @@ export const projectCommands = {
       for (const file of obsolete.removable) console.log(`  - ${srcDir}/${file}`);
       const kept = [...update.edited.map((entry) => entry.file), ...obsolete.modified];
       if (kept.length) {
-        console.log(`\nKept ${kept.length} file(s) you edited. Compare them with the kit (kit add <item> --dry-run --overwrite) and merge by hand:`);
+        console.log(`\nKept ${kept.length} file(s) you edited. See what the kit changed with kit diff <item>, and merge it by hand:`);
         for (const file of kept) console.log(`  ! ${srcDir}/${file}${obsolete.modified.includes(file) ? ' (no longer shipped)' : ''}`);
       }
       const outside = [...syncLint({ targetRoot, registry, templateRoot, dryRun }), ...syncAgents({ targetRoot, registry, templateRoot, dryRun })];
