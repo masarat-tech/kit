@@ -12,6 +12,7 @@ import './docs.css';
 import Preview from './Preview.vue';
 import Install from './Install.vue';
 import Props from './Props.vue';
+import { useDemoBackend } from './demoBackend';
 
 export default {
   extends: DefaultTheme,
@@ -22,6 +23,7 @@ export default {
     app.use(createRouter({ history: createMemoryHistory(), routes: [{ path: '/:p(.*)*', component: { render: () => null } }] }));
     app.use(VueQueryPlugin, { queryClient: createQueryClient() });
     setupYupLocale();
+    useDemoBackend();
     app.component('Preview', Preview);
     app.component('Install', Install);
     app.component('Props', Props);

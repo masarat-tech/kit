@@ -27,7 +27,7 @@
   <div class="kit-install">
     <div class="kit-demo-tabs" role="tablist">
       <button type="button" role="tab" :aria-selected="mode === 'cli'" @click="mode = 'cli'">CLI</button>
-      <button type="button" role="tab" :aria-selected="mode === 'manual'" @click="mode = 'manual'">Manual</button>
+      <button v-if="$slots.manual" type="button" role="tab" :aria-selected="mode === 'manual'" @click="mode = 'manual'">Manual</button>
     </div>
     <div v-show="mode === 'cli'" class="kit-install-cli">
       <div class="kit-install-managers">
@@ -37,9 +37,9 @@
         <code>{{ command }}</code>
         <button type="button" class="kit-copy" :aria-label="copied ? 'Copied' : 'Copy the command'" @click="copy">{{ copied ? 'Copied' : 'Copy' }}</button>
       </div>
-      <p class="kit-install-note">Copies the files below into <code>src/</code>, adds what they need, and installs the packages.</p>
+      <p class="kit-install-note">Copies the files into <code>src/</code>, adds what they need, and installs the packages.</p>
     </div>
-    <div v-show="mode === 'manual'" class="kit-install-manual">
+    <div v-if="$slots.manual" v-show="mode === 'manual'" class="kit-install-manual">
       <p>Copy each file into the same path under your <code>src/</code>.</p>
       <slot name="manual" />
     </div>

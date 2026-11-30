@@ -2,38 +2,15 @@
 title: Button
 ---
 
-<script setup>
-import Demo from '../examples/button/Demo.vue';
-import Variants from '../examples/button/Variants.vue';
-import Outline from '../examples/button/Outline.vue';
-import Sizes from '../examples/button/Sizes.vue';
-import WithIcon from '../examples/button/WithIcon.vue';
-import Loading from '../examples/button/Loading.vue';
-import AsLink from '../examples/button/AsLink.vue';
-</script>
-
 # Button
 
 A button with variants, sizes, an icon and a loading state.
 
-<Preview>
-  <Demo />
-  <template #code>
-
-<<< @/examples/button/Demo.vue
-
-  </template>
-</Preview>
+<Example name="button/Demo" />
 
 ## Installation
 
-<Install item="ui/button">
-<template #manual>
-
-<!--@include: ../.vitepress/generated/files/ui__button.md-->
-
-</template>
-</Install>
+<Install item="ui/button" />
 
 It also brings `icon` and `utils/index` (the `cn()` helper), which it uses.
 
@@ -55,79 +32,37 @@ It also brings `icon` and `utils/index` (the `cn()` helper), which it uses.
 
 ### Variants
 
-<Preview>
-  <Variants />
-  <template #code>
-
-<<< @/examples/button/Variants.vue
-
-  </template>
-</Preview>
+<Example name="button/Variants" />
 
 ### Outline
 
 `outline` works with every colour variant.
 
-<Preview>
-  <Outline />
-  <template #code>
-
-<<< @/examples/button/Outline.vue
-
-  </template>
-</Preview>
+<Example name="button/Outline" />
 
 ### Sizes
 
 `icon`, `icon-sm` and `icon-lg` make a square button for an icon alone. Give it an `aria-label`.
 
-<Preview>
-  <Sizes />
-  <template #code>
-
-<<< @/examples/button/Sizes.vue
-
-  </template>
-</Preview>
+<Example name="button/Sizes" />
 
 ### With an icon
 
 `icon` takes an icon name from the [Hugeicons](https://hugeicons.com) set: `hugeicons--<name>`. `icon-position="right"` puts it after the text.
 
-<Preview>
-  <WithIcon />
-  <template #code>
-
-<<< @/examples/button/WithIcon.vue
-
-  </template>
-</Preview>
+<Example name="button/WithIcon" />
 
 ### Loading
 
 `loading` shows a spinner and disables the button, so it cannot be clicked twice.
 
-<Preview>
-  <Loading />
-  <template #code>
-
-<<< @/examples/button/Loading.vue
-
-  </template>
-</Preview>
+<Example name="button/Loading" />
 
 ### As a link
 
 `as="a"` renders a link that looks like a button. `as-child` passes the styles to your own element, such as a `RouterLink`.
 
-<Preview>
-  <AsLink />
-  <template #code>
-
-<<< @/examples/button/AsLink.vue
-
-  </template>
-</Preview>
+<Example name="button/AsLink" />
 
 ## Customizing
 

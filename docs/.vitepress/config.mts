@@ -3,11 +3,119 @@ import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitepress';
 
-// One sidebar entry per component page that exists; the list grows as pages are written.
-const componentPages: [string, string][] = [
-  ['Button', 'button'],
-  ['Text field', 'input-text'],
+// The sidebar after "Getting started": one group per kind of piece, `[title, path]` per page.
+const sections: [string, [string, string][]][] = [
+  [
+    'Forms',
+    [
+      ['Overview', '/forms/overview'],
+      ['Validation rules', '/forms/validation'],
+      ['Text field', '/components/input-text'],
+      ['Password', '/components/input-password'],
+      ['Number', '/components/input-number'],
+      ['Textarea', '/components/textarea'],
+      ['One-time code', '/components/input-otp'],
+      ['Select', '/components/select'],
+      ['Infinite-scroll select', '/components/infinite-scroll-select'],
+      ['Checkbox', '/components/checkbox'],
+      ['Checkbox group', '/components/checkbox-group'],
+      ['Radio', '/components/radio'],
+      ['Radio group', '/components/radio-group'],
+      ['Switch', '/components/switch'],
+      ['Date picker', '/components/date-picker'],
+      ['Phone', '/components/phone'],
+      ['Tags', '/components/tags-input'],
+      ['Colour', '/components/input-color'],
+      ['Rich text editor', '/components/editor'],
+      ['File upload', '/components/file-upload'],
+      ['Image upload', '/components/image-upload'],
+      ['Multi-step form', '/components/multi-step-form'],
+    ],
+  ],
+  [
+    'Data',
+    [
+      ['Data table', '/components/data-table'],
+      ['Infinite scroll', '/components/infinite-scroll'],
+      ['Charts', '/components/charts'],
+    ],
+  ],
+  [
+    'Overlays and feedback',
+    [
+      ['Confirm dialog', '/components/confirm-dialog'],
+      ['Form dialog', '/components/form-dialog'],
+      ['Toast', '/components/toast'],
+      ['Tooltip', '/components/tooltip'],
+      ['Placeholders', '/components/placeholders'],
+      ['Error boundary', '/components/error-boundary'],
+    ],
+  ],
+  [
+    'Display',
+    [
+      ['Button', '/components/button'],
+      ['Card', '/components/card'],
+      ['Accordion', '/components/accordion'],
+      ['Tabs', '/components/tabs'],
+      ['Status badge', '/components/status-badge'],
+      ['Avatar', '/components/avatar'],
+      ['Image', '/components/image'],
+      ['Icon', '/components/icon'],
+      ['Copy text', '/components/copy-text'],
+      ['Skeleton', '/components/skeleton'],
+      ['Page wrapper', '/components/page-wrapper'],
+    ],
+  ],
+  [
+    'Primitives',
+    [
+      ['Dialog', '/components/dialog'],
+      ['Dropdown menu', '/components/dropdown-menu'],
+      ['Popover', '/components/popover'],
+      ['Combobox', '/components/combobox'],
+      ['Calendar', '/components/calendar'],
+      ['Table', '/components/table'],
+      ['Pagination', '/components/pagination'],
+      ['Field primitives', '/components/field-primitives'],
+    ],
+  ],
+  [
+    'Composables',
+    [
+      ['useDataTable', '/composables/use-data-table'],
+      ['useDataInfiniteScroll', '/composables/use-data-infinite-scroll'],
+      ['useFormMedia', '/composables/use-form-media'],
+      ['useDialog', '/composables/use-dialog'],
+      ['useDarkTheme', '/composables/use-dark-theme'],
+      ['useNetwork', '/composables/use-network'],
+      ['useVirtualScroll', '/composables/use-virtual-scroll'],
+    ],
+  ],
+  [
+    'Setup and utilities',
+    [
+      ['Connecting your backend', '/lib/backend'],
+      ['Uploads', '/lib/upload'],
+      ['Formatting', '/utils/format'],
+      ['API errors', '/utils/api-error'],
+      ['Permissions', '/utils/permissions'],
+      ['API routes', '/utils/route-builder'],
+      ['Environment variables', '/utils/define-env'],
+      ['Small helpers', '/utils/helpers'],
+    ],
+  ],
 ];
+
+// `<Example name="button/Sizes" />` in a page: the live example and its source, highlighted at build.
+// Rewritten before parsing, so the `<<<` include inside resolves like a hand-written one.
+const EXAMPLE = /^<Example name="([\w/-]+)"((?: \w+="[^"]*")*) \/>$/gm;
+// `<Install item="ui/button" />`: the install box, with the files of that one item under "Manual".
+const INSTALL = /^<Install item="([\w/-]+)" \/>$/gm;
+const expandExamples = (src: string) =>
+  src
+    .replace(EXAMPLE, (_, name, attrs) => `<Preview name="${name}"${attrs}>\n<template #code>\n\n<<< @/examples/${name}.vue\n\n</template>\n</Preview>`)
+    .replace(INSTALL, (_, item) => `<Install item="${item}">\n<template #manual>\n\n${readFileSync(new URL(`./generated/files/${item.replace(/\//g, '__')}.md`, import.meta.url), 'utf8')}\n\n</template>\n</Install>`);
 
 const fonts: string[] = JSON.parse(readFileSync(new URL('./generated/fonts.json', import.meta.url), 'utf8'));
 
@@ -16,6 +124,7 @@ export default defineConfig({
   description: 'Vue components, composables and helpers you copy into your project and own.',
   base: '/kit/',
   cleanUrls: true,
+  ignoreDeadLinks: true, // TEMP while pages are written
   lastUpdated: false,
   head: [
     ['link', { rel: 'icon', href: '/kit/favicon.svg' }],
@@ -23,6 +132,13 @@ export default defineConfig({
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ...fonts.map((href): [string, Record<string, string>] => ['link', { rel: 'stylesheet', href }]),
   ],
+  markdown: {
+    config(md) {
+      md.core.ruler.before('normalize', 'kit-example', (state) => {
+        state.src = expandExamples(state.src);
+      });
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
     resolve: { alias: { '@': fileURLToPath(new URL('./kit', import.meta.url)) } },
@@ -31,7 +147,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: 'Docs', link: '/docs/introduction' },
-      { text: 'Components', link: '/components/button' },
+      { text: 'Components', link: '/forms/overview' },
       { text: 'npm', link: 'https://www.npmjs.com/package/@masarat-tech/kit' },
     ],
     sidebar: [
@@ -48,7 +164,7 @@ export default defineConfig({
           { text: 'CLI reference', link: '/docs/cli' },
         ],
       },
-      { text: 'Components', items: componentPages.map(([text, slug]) => ({ text, link: `/components/${slug}` })) },
+      ...sections.map(([text, pages]) => ({ text, collapsed: false, items: pages.map(([page, link]) => ({ text: page, link })) })),
     ],
     search: { provider: 'local' },
     outline: { level: [2, 3], label: 'On this page' },

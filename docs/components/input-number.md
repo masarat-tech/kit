@@ -1,0 +1,47 @@
+---
+title: Number
+---
+
+# Number
+
+A number field with − and + steppers, keyboard arrows, limits, and locale formatting (currency, percent, units) while the value stays a plain number.
+
+<Example name="input-number/Demo" />
+
+## Installation
+
+<Install item="form/input-number" />
+
+## Usage
+
+```vue
+<Field.Number name="quantity" label="Quantity" :min="1" :max="10" test-id="quantity" />
+```
+
+The value is a `number` (or `undefined` when empty), never a formatted string.
+
+## Examples
+
+### Formats
+
+`format-options` takes any [`Intl.NumberFormat` options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options). The field shows the formatted text and holds the number. `step` is how much the steppers and arrow keys add. `hide-steppers` removes the buttons.
+
+<Example name="input-number/Formats" />
+
+### In a form
+
+With rules from `@/lib/yup`: `rules.number({ min, max, integer })`, `rules.positiveNumber()`, `rules.percentage()` or `rules.price({ decimals })`. `icon` puts an icon in the field (left by default, `icon-position="right"`).
+
+<Example name="input-number/InForm" />
+
+::: tip Decimals
+By default `Intl.NumberFormat` rounds to 3 decimals. For prices with more, pass `:format-options="{ maximumFractionDigits: 4 }"`; `rules.price({ decimals: 4 })` then checks it.
+:::
+
+## Customizing
+
+`BaseInputNumber.vue` builds the field from the `ui/number-field` parts (`NumberField`, `NumberFieldInput`, `NumberFieldIncrement`, `NumberFieldDecrement`), which you can also use alone. See [Field primitives](/components/field-primitives).
+
+## API
+
+<Props file="form/input-number/InputNumber.vue" />

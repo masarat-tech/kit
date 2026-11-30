@@ -13,7 +13,7 @@
 | `data-table` | Paginated and infinite-scroll tables over TanStack Table, with sorting, row clicks and a pagination footer. | `constants/testIds`, `icon`, `lib/table`, `placeholders`, `ui/button`, `ui/dropdown-menu`, `ui/pagination`, `ui/skeleton`, `ui/table`, `utils/index`, `utils/labels` | `@tanstack/vue-table`, `@vueuse/core`, `vue` |
 | `EntityAvatar` | A name with its logo, or the first two letters of the name when there is no logo. | `ui/avatar` |  |
 | `ErrorBoundary` | Catches a render error in its children and shows a fallback instead of a blank page. | `placeholders` | `vue` |
-| `form-dialog` | A dialog that hosts a form: submit, cancel, and a loading state while it saves. | `ui/button`, `ui/dialog`, `utils/index` | `vue` |
+| `form-dialog` | A dialog that hosts a form: submit, cancel, and a loading state while it saves. | `ui/button`, `ui/dialog`, `utils/index` | `@formkit/auto-animate`, `vue` |
 | `form/checkbox` | A checkbox field with label, hint and validation message (vee-validate name or v-model). | `form/shared`, `form/types`, `ui/checkbox`, `utils/index` | `@vueuse/core`, `class-variance-authority`, `vue` |
 | `form/checkbox-group` | A group of checkboxes whose value is the array of checked options. | `form/checkbox`, `form/shared`, `form/types` | `@vueuse/core`, `class-variance-authority`, `vue` |
 | `form/date-picker` | A date field with a calendar popover. | `form/shared`, `form/types`, `icon`, `ui/button`, `ui/calendar`, `ui/input`, `ui/popover`, `utils/index` | `@internationalized/date`, `@vueuse/core`, `dayjs`, `vue` |
@@ -26,7 +26,7 @@
 | `form/input-otp` | A one-time-code field, one box per digit. | `form/shared`, `form/types`, `ui/input-otp` | `@vueuse/core`, `vue`, `vue-input-otp` |
 | `form/input-password` | A password field with a show/hide toggle. | `form/input-text`, `form/shared`, `form/types`, `icon` | `@vueuse/core`, `vue` |
 | `form/input-text` | A text field with label, hint, icons and validation message. | `form/shared`, `form/types`, `icon`, `ui/input`, `utils/index` | `@vueuse/core`, `vue` |
-| `form/multi-step-form` | A form split into steps, with per-step validation and optional saved progress. | `icon`, `ui/button`, `utils/apiError`, `utils/index`, `utils/labels`, `utils/media` | `@vee-validate/yup`, `vee-validate`, `vue`, `yup` |
+| `form/multi-step-form` | A form split into steps, with per-step validation and optional saved progress. | `icon`, `ui/button`, `utils/apiError`, `utils/index`, `utils/labels`, `utils/media` | `@formkit/auto-animate`, `@vee-validate/yup`, `vee-validate`, `vue`, `yup` |
 | `form/phone` | A phone field with a country picker, validated with libphonenumber. | `form/shared`, `form/types`, `icon`, `ui/input`, `ui/popover`, `utils/countries`, `utils/index`, `utils/labels` | `libphonenumber-js`, `vue` |
 | `form/radio` | A single radio option field. | `form/shared`, `form/types`, `ui/radio-group`, `utils/index` | `@vueuse/core`, `vue` |
 | `form/radio-group` | A group of radio options whose value is the chosen option. | `form/shared`, `form/types`, `ui/radio-group`, `utils/index` | `@vueuse/core`, `class-variance-authority`, `vue` |

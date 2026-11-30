@@ -2,36 +2,15 @@
 title: Text field
 ---
 
-<script setup>
-import Demo from '../examples/input-text/Demo.vue';
-import InForm from '../examples/input-text/InForm.vue';
-import VModel from '../examples/input-text/VModel.vue';
-import WithIcon from '../examples/input-text/WithIcon.vue';
-import Description from '../examples/input-text/Description.vue';
-</script>
-
 # Text field
 
 A text input with its label, hint and validation message. Works inside a form by `name`, or alone with `v-model`.
 
-<Preview>
-  <Demo />
-  <template #code>
-
-<<< @/examples/input-text/Demo.vue
-
-  </template>
-</Preview>
+<Example name="input-text/Demo" />
 
 ## Installation
 
-<Install item="form/input-text">
-<template #manual>
-
-<!--@include: ../.vitepress/generated/files/form__input-text.md-->
-
-</template>
-</Install>
+<Install item="form/input-text" />
 
 It also brings `form/shared` (what every field is built on), `ui/input`, `ui/label`, `ui/form` and `icon`, and installs `vee-validate`.
 
@@ -55,14 +34,7 @@ It also brings `form/shared` (what every field is built on), `ui/input`, `ui/lab
 
 Bind by `name`: the form owns the value and the field shows its error. Rules come from `@/lib/yup` (`kit add lib/yup`). Press **Save** with empty fields, then with a wrong email.
 
-<Preview>
-  <InForm />
-  <template #code>
-
-<<< @/examples/input-text/InForm.vue
-
-  </template>
-</Preview>
+<Example name="input-text/InForm" />
 
 ::: tip Same wording for every message
 Call `setupYupLocale()` from `@/lib/yup` once at startup. Without it, yup's own checks (`required`, `email`) keep yup's wording ("is a required field") next to the kit's.
@@ -72,40 +44,19 @@ Call `setupYupLocale()` from `@/lib/yup` once at startup. Without it, yup's own 
 
 For a search or filter input that is not part of a form. Without `name` it is not validated or submitted.
 
-<Preview>
-  <VModel />
-  <template #code>
-
-<<< @/examples/input-text/VModel.vue
-
-  </template>
-</Preview>
+<Example name="input-text/VModel" />
 
 A field with both `name` and `v-model` is in the form and keeps your variable in sync, both ways: use it when the component must read or change the value.
 
 ### Icons and loading
 
-<Preview>
-  <WithIcon />
-  <template #code>
-
-<<< @/examples/input-text/WithIcon.vue
-
-  </template>
-</Preview>
+<Example name="input-text/WithIcon" />
 
 ### Hint and disabled
 
 `description` shows a hint under the field. Attributes such as `disabled`, `placeholder`, `type` or `autocomplete` go to the input.
 
-<Preview>
-  <Description />
-  <template #code>
-
-<<< @/examples/input-text/Description.vue
-
-  </template>
-</Preview>
+<Example name="input-text/Description" />
 
 ## Customizing
 
