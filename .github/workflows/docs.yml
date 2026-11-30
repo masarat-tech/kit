@@ -37,9 +37,14 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-          cache-dependency-path: kit/docs/pnpm-lock.yaml
-      # registry.json is committed (built where the starter's packages are installed); this only
-      # checks it still matches the starter.
+          cache-dependency-path: |
+            kit/docs/pnpm-lock.yaml
+            vue-starter-project/pnpm-lock.yaml
+      # The registry pins the versions the starter has installed, so install them (no scripts needed).
+      - name: Install the starter's packages
+        working-directory: vue-starter-project
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      # registry.json is committed; this checks it still matches the starter.
       - name: Check the kit against the starter
         working-directory: kit/cli
         run: node bin/kit.mjs check
