@@ -124,7 +124,6 @@ export default defineConfig({
   description: 'Vue components, composables and helpers you copy into your project and own.',
   base: '/kit/',
   cleanUrls: true,
-  ignoreDeadLinks: true, // TEMP while pages are written
   lastUpdated: false,
   head: [
     ['link', { rel: 'icon', href: '/kit/favicon.svg' }],

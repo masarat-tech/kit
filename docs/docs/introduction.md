@@ -36,4 +36,13 @@ It is not a component library you install and import from `node_modules`. The `k
 - `utils/` holds plain functions you call anywhere (`utils/format`, `utils/apiError`).
 - `constants/` holds fixed data (`constants/testIds`).
 
+## The core package
+
+The framework-free pieces (formatters, the table contract, the upload port, yup rules, API error reading, routes, permissions, small utils) also ship as one npm package, [`@masarat-tech/kit-core`](https://www.npmjs.com/package/@masarat-tech/kit-core). Choose per project:
+
+- **Copies** (the default): `kit add` writes them into `src/` like everything else. Edit them freely; `kit update` brings changes to the ones you did not edit.
+- **The package**: `pnpm add @masarat-tech/kit-core`. From then on `kit add` skips those pieces, and the components it copies import them from the package (`@masarat-tech/kit-core/utils/format`), so `pnpm update` updates them. You cannot edit them, but you never merge them either.
+
+Components, composables and styles are always copies.
+
 Next: [Installation](/docs/installation).

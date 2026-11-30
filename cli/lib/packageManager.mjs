@@ -2,7 +2,7 @@
 // `packageManager` field of package.json, else the lockfile (in the project or a parent folder, for
 // monorepos), else the one that ran kit (`npx`, `pnpm dlx`...), else npm.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 export const MANAGERS = ['pnpm', 'npm', 'yarn', 'bun'];
@@ -29,15 +29,49 @@ export function detectPackageManager(targetRoot, userAgent = process.env.npm_con
   return MANAGERS.includes(agent) ? agent : 'npm';
 }
 
-/**
- * The command that adds `packages` (`name@version`) as dependencies, or dev dependencies.
- * `allowBuilds` are approved for pnpm, which otherwise fails on their install scripts.
- */
-export function installCommand(manager, packages, { dev = false, allowBuilds = [] } = {}) {
+/** The command that adds `packages` (`name@version`) as dependencies, or dev dependencies. */
+export function installCommand(manager, packages, { dev = false } = {}) {
   const verb = manager === 'npm' ? 'install' : 'add';
   const devFlag = { pnpm: '-D', npm: '--save-dev', yarn: '-D', bun: '-d' }[manager];
-  const approve = manager === 'pnpm' ? allowBuilds.map((name) => `--allow-build=${name}`) : [];
-  return [manager, verb, ...(dev ? [devFlag] : []), ...approve, ...packages];
+  return [manager, verb, ...(dev ? [devFlag] : []), ...packages];
+}
+
+/** The pnpm-workspace.yaml pnpm reads for this project: the nearest one up, else a new one here. */
+export function workspaceFile(targetRoot) {
+  for (let dir = targetRoot; ; dir = dirname(dir)) {
+    if (existsSync(join(dir, 'pnpm-workspace.yaml'))) return join(dir, 'pnpm-workspace.yaml');
+    if (dirname(dir) === dir) return join(targetRoot, 'pnpm-workspace.yaml');
+  }
+}
+
+/**
+ * Approves install scripts for pnpm 11, which fails on unapproved ones: adds `name: true` under
+ * `allowBuilds` in pnpm-workspace.yaml. Not `pnpm add --allow-build`, which replaces the whole list
+ * and so drops the project's own approvals (esbuild...). A name already listed, approved or denied,
+ * is left as it is. Returns the names it added.
+ */
+export function approveBuilds(targetRoot, names) {
+  const file = workspaceFile(targetRoot);
+  const text = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  const eol = text.includes('\r\n') ? '\r\n' : '\n';
+  const lines = text ? text.split(/\r?\n/) : [];
+  let at = lines.findIndex((line) => /^allowBuilds:\s*(\{\s*\})?\s*$/.test(line));
+  if (at === -1) {
+    if (lines.length && lines.at(-1) === '') lines.pop();
+    lines.push('allowBuilds:');
+    at = lines.length - 1;
+  } else {
+    lines[at] = 'allowBuilds:';
+  }
+  let end = at + 1;
+  while (end < lines.length && /^\s+\S/.test(lines[end])) end++;
+  const listed = new Set(lines.slice(at + 1, end).map((line) => line.trim().split(':')[0].replace(/^['"]|['"]$/g, '')));
+  const indent = lines[at + 1]?.match(/^(\s+)\S/)?.[1] ?? '  ';
+  const added = names.filter((name) => !listed.has(name));
+  if (!added.length) return [];
+  lines.splice(end, 0, ...added.map((name) => `${indent}${name}: true`));
+  writeFileSync(file, `${lines.join(eol).replace(/(\r?\n)*$/, '')}${eol}`);
+  return added;
 }
 
 /** The command that uninstalls `packages`. */
@@ -53,9 +87,10 @@ export const defaultRun = (command, cwd) => spawnSync(command[0], command.slice(
  * first one that failed (then nothing after it runs). `run` is replaceable for tests.
  */
 export function installPackages({ targetRoot, deps = [], devDeps = [], allowBuilds = [], manager = detectPackageManager(targetRoot), run = defaultRun }) {
+  if (manager === 'pnpm' && allowBuilds.length) approveBuilds(targetRoot, allowBuilds);
   const commands = [
-    ...(deps.length ? [installCommand(manager, deps, { allowBuilds })] : []),
-    ...(devDeps.length ? [installCommand(manager, devDeps, { dev: true, allowBuilds })] : []),
+    ...(deps.length ? [installCommand(manager, deps)] : []),
+    ...(devDeps.length ? [installCommand(manager, devDeps, { dev: true })] : []),
   ];
   const ran = [];
   for (const command of commands) {

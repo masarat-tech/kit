@@ -26,9 +26,12 @@ const projectOf = (flags) => {
 function provide({ targetRoot, deps = [], devDeps = [], allowBuilds = [], flags, what }) {
   if (!deps.length && !devDeps.length) return;
   const manager = detectPackageManager(targetRoot);
-  const commands = [...(deps.length ? [installCommand(manager, deps, { allowBuilds })] : []), ...(devDeps.length ? [installCommand(manager, devDeps, { dev: true, allowBuilds })] : [])];
+  const commands = [...(deps.length ? [installCommand(manager, deps)] : []), ...(devDeps.length ? [installCommand(manager, devDeps, { dev: true })] : [])];
   if (flags['no-install'] || flags['dry-run'] || !existsSync(join(targetRoot, 'package.json'))) {
     console.log(`\n${flags['dry-run'] ? 'Would install' : 'Install'} ${what}:\n${commands.map((c) => `  ${c.join(' ')}`).join('\n')}`);
+    if (manager === 'pnpm' && allowBuilds.length) {
+      console.log(`With pnpm 11, first approve their install scripts in pnpm-workspace.yaml:\n  allowBuilds:\n${allowBuilds.map((name) => `    ${name}: true`).join('\n')}`);
+    }
     return;
   }
   console.log(`\nInstalling ${what} with ${manager}:\n${commands.map((c) => `  ${c.join(' ')}`).join('\n')}`);

@@ -21,13 +21,13 @@ Wrote 5 file(s).
 Added 2 export(s) to src/components/index.ts
 
 Installing the packages they need with pnpm:
-  pnpm add --allow-build=vue-demi class-variance-authority@0.7.1 clsx@2.1.1 reka-ui@2.9.8 tailwind-merge@3.6.0 vue@3.5.35
-  pnpm add -D --allow-build=vue-demi @tailwindcss/vite@4.3.0 @iconify/tailwind4@1.2.3 @iconify-json/hugeicons@1.2.28 tw-animate-css@1.4.0
+  pnpm add class-variance-authority@0.7.1 clsx@2.1.1 reka-ui@2.9.8 tailwind-merge@3.6.0 vue@3.5.35
+  pnpm add -D @tailwindcss/vite@4.3.0 @iconify/tailwind4@1.2.3 @iconify-json/hugeicons@1.2.28 tw-animate-css@1.4.0
 ```
 
 1. **Files.** The button and what it uses (`icon`, `cn()` in `utils/index`) land in `src/`, at the same paths as in the kit.
 2. **Barrels.** Export lines go into `src/components/index.ts` (and `src/composables/index.ts` for composables), so you import from `@/components`. Form fields also get their entry in the `Field` object (`src/components/form/index.ts`).
-3. **Packages.** Installed with your package manager (from `packageManager` in `package.json`, else your lockfile), at the versions the kit was tested with. `--allow-build=vue-demi` approves the one install script pnpm 11 asks about.
+3. **Packages.** Installed with your package manager (from `packageManager` in `package.json`, else your lockfile), at the versions the kit was tested with. With pnpm, the kit first approves the one install script its packages need (`vue-demi: true` under `allowBuilds` in `pnpm-workspace.yaml`), keeping the approvals you already have.
 4. **Lock.** Every file is recorded in `kit.lock.json`.
 
 Running `add` again is safe: files that already match are left alone.

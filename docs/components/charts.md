@@ -64,7 +64,7 @@ The area and bar charts take a `#custom-tooltip` slot with `{ title, data }` for
 ```vue
 <AreaChart :data="data" index="month" :categories="['revenue']">
   <template #custom-tooltip="{ title, data }">
-    <div class="bg-bg-surface rounded-lg border p-3 shadow">
+    <div class="bg-bg-surface border-border-default rounded-lg border p-3 shadow">
       <p class="text-text-caption text-xs">{{ title }}</p>
       <p v-for="item in data" :key="item.name" class="font-semibold">{{ formatCurrency(item.value) }}</p>
     </div>

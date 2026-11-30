@@ -13,8 +13,9 @@ const registry = JSON.parse(readFileSync(resolve(root, '../cli/registry.json'), 
 const kitDir = '.vitepress/kit';
 const generated = join(root, '.vitepress/generated');
 
-// 1. Every item except the backend bindings (lib/api needs an app's env), as a project would get it.
-const items = registry.items.filter((item) => !item.appBound && !item.ambient).map((item) => item.name);
+// 1. Every item, as a project would get it. lib/api is copied for its page but never imported here
+//    (it reads the app's env).
+const items = registry.items.filter((item) => !item.ambient).map((item) => item.name);
 execFileSync('node', [cli, 'add', ...items, '--to', '.', '--src-dir', kitDir, '--overwrite'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] });
 
 // 2. The kit stylesheet as an app gets it, with Tailwind's base reset (preflight) scoped to the

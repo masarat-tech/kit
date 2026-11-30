@@ -81,8 +81,8 @@ export default {
   ambient: [],
 
   // Dependencies whose install script a pnpm 11 project must approve, or `pnpm add` fails. The kit
-  // passes them as `--allow-build` when it installs. vue-demi (reka-ui -> @floating-ui/vue) only
-  // picks its Vue 3 build on postinstall; the starter approves it too.
+  // adds them under `allowBuilds` in pnpm-workspace.yaml before it installs. vue-demi
+  // (reka-ui -> @floating-ui/vue) only picks its Vue 3 build on postinstall; the starter approves it.
   allowBuilds: ['vue-demi'],
 
   // One-time setup a package needs in the app, printed by `add` when it first installs the package.

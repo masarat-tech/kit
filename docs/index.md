@@ -10,7 +10,7 @@ hero:
       link: /docs/installation
     - theme: alt
       text: Components
-      link: /components/button
+      link: /forms/overview
 features:
   - title: Copied, not imported
     details: "kit add writes the component's files into your src/. They are your code: read them, change them, keep them."

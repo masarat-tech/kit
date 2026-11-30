@@ -8,7 +8,7 @@
 </script>
 
 <template>
-  <div class="rounded-lg border p-6 text-center">
+  <div class="rounded-lg border p-6 text-center border-border-default">
     <p class="text-text-caption text-sm">Sales this week</p>
     <p class="text-3xl font-bold">{{ total() }}</p>
   </div>

@@ -14,7 +14,9 @@ Search, filter by status, sort by a column header, change the page size, and cli
 
 <Install item="data-table" />
 
-It brings `composables/useDataTable`, `composables/useDataInfiniteScroll`, `lib/table` and the placeholders, and installs `@tanstack/vue-table` and `@tanstack/vue-query`.
+It brings the table parts, the pagination and the placeholders, and installs `@tanstack/vue-table`. To load rows from an API, add the composables (they install `@tanstack/vue-query`):
+
+<Install item="composables/useDataTable composables/useDataInfiniteScroll lib/queryClient" />
 
 The tables need two things once, at startup: the query client, and how to reach your backend.
 

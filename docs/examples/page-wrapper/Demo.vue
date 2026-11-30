@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <PageWrapper title="Customers" subtitle="Everyone who bought from you this year" class="w-full border">
+  <PageWrapper title="Customers" subtitle="Everyone who bought from you this year" class="w-full border border-border-default">
     <template #actions>
       <div class="flex gap-2">
         <Button icon="hugeicons--add-01" test-id="new-customer">New customer</Button>

@@ -6,9 +6,9 @@
 </script>
 
 <template>
-  <InfiniteScroll :has-more="false" :loading="false" virtual :items="rows" :item-height="40" max-height="320px" class="w-full max-w-md rounded-lg border">
+  <InfiniteScroll :has-more="false" :loading="false" virtual :items="rows" :item-height="40" max-height="320px" class="w-full max-w-md rounded-lg border border-border-default">
     <template #default="{ items }">
-      <div v-for="row in items" :key="row.id" class="flex h-10 items-center border-b px-4 text-sm">{{ row.label }}</div>
+      <div v-for="row in items" :key="row.id" class="flex h-10 items-center border-b px-4 text-sm border-border-default">{{ row.label }}</div>
     </template>
   </InfiniteScroll>
 </template>

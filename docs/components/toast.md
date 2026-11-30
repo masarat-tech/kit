@@ -42,7 +42,7 @@ info('New version', 'Reload to get the latest features.');
 notify('success', { title: 'Exported', body: 'users.csv is ready.', duration: 10000, action: openFile });
 ```
 
-Each message gets a title from its kind ("Success", "Error"…). For API errors, pass the text from [`getApiErrorMessage`](/utils/api-error), never the raw response. Mutations made with the kit's [query client](/lib/backend#the-query-client) already toast their errors.
+Each message gets a title from its kind ("Success", "Error"…). For API errors, pass the text from [`getApiErrorMessage`](/utils/api-error), never the raw response. To toast every failed mutation in one place, pass `onMutationError` to the [query client](/lib/backend#the-query-client).
 
 ## Translating
 

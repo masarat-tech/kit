@@ -18,7 +18,7 @@ pnpm add @vee-validate/yup                      # used by the form below, not by
 
 Add first: `init` then finds the stylesheet to import and writes the agent rules for what you added. Remove the template's `import './style.css'` from `src/main.ts` (init reminds you).
 
-With pnpm 11, the kit approves the one install script its packages need (`vue-demi`, through `reka-ui`) by passing `--allow-build=vue-demi`; pnpm records it in `pnpm-workspace.yaml`.
+With pnpm 11, the kit approves the one install script its packages need (`vue-demi`, through `reka-ui`) by adding `vue-demi: true` under `allowBuilds` in `pnpm-workspace.yaml`. Your own approvals there stay as they are (`pnpm add --allow-build` would replace them).
 
 Then use them:
 
