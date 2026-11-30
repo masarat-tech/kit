@@ -21,6 +21,10 @@ export const maintainCommands = {
       writeFileSync(paths.registry, JSON.stringify(registry, null, 2) + '\n');
       const types = Object.entries(registry.items.reduce((acc, i) => ({ ...acc, [i.type]: (acc[i.type] ?? 0) + 1 }), {}));
       console.log(`registry.json: ${registry.items.length} items from ${kitFileCount} files (${types.map(([t, n]) => `${t} ${n}`).join(', ')})`);
+      const ranges = Object.entries(registry.packages).filter(([, version]) => !/^\d/.test(version));
+      if (ranges.length) {
+        console.log(`Warning: ${ranges.length} package(s) have no installed version in the starter, so projects get a range instead of the tested version (${ranges.map(([name]) => name).slice(0, 3).join(', ')}...). Run pnpm install in the starter, then build again.`);
+      }
 
       console.log(`files/: ${writeBundle({ registry, sourceRoot, outDir: paths.bundle })} file(s)`);
 

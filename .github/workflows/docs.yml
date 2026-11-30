@@ -1,5 +1,5 @@
 # Builds the docs site and publishes it to GitHub Pages (https://masarat-tech.github.io/kit/).
-# The site installs the real kit, which is built from the starter, so both repos are checked out
+# The site installs the real kit, whose files come from the starter, so both repos are checked out
 # side by side, as kit.config.mjs expects (../vue-starter-project next to this repo).
 name: Docs
 
@@ -38,9 +38,11 @@ jobs:
           node-version: 22
           cache: pnpm
           cache-dependency-path: kit/docs/pnpm-lock.yaml
-      - name: Build the kit from the starter
+      # registry.json is committed (built where the starter's packages are installed); this only
+      # checks it still matches the starter.
+      - name: Check the kit against the starter
         working-directory: kit/cli
-        run: node bin/kit.mjs build && node bin/kit.mjs check
+        run: node bin/kit.mjs check
       - name: Build the site
         working-directory: kit/docs
         run: |

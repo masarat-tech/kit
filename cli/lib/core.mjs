@@ -101,7 +101,7 @@ export function writeCorePackage({ registry, sourceRoot, outDir, version = '0.1.
         }
       : { license: 'UNLICENSED' }),
     engines: { node: '>=20' },
-    peerDependencies: Object.fromEntries(npm.map((name) => [name, `^${registry.packages?.[name] ?? '0.0.0'}`])),
+    peerDependencies: Object.fromEntries(npm.map((name) => [name, `^${(registry.packages?.[name] ?? '0.0.0').replace(/^[\^~]/, '')}`])),
     devDependencies: { typescript: '^6.0.3', ...Object.fromEntries(npm.map((name) => [name, registry.packages?.[name] ?? 'latest'])) },
   };
   writeFileSync(join(outDir, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
