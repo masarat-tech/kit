@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitepress';
@@ -8,13 +9,20 @@ const componentPages: [string, string][] = [
   ['Text field', 'input-text'],
 ];
 
+const fonts: string[] = JSON.parse(readFileSync(new URL('./generated/fonts.json', import.meta.url), 'utf8'));
+
 export default defineConfig({
   title: 'Masarat Kit',
   description: 'Vue components, composables and helpers you copy into your project and own.',
   base: '/kit/',
   cleanUrls: true,
   lastUpdated: false,
-  head: [['link', { rel: 'icon', href: '/kit/favicon.svg' }]],
+  head: [
+    ['link', { rel: 'icon', href: '/kit/favicon.svg' }],
+    // The kit's web fonts, so previews use the same type as an app (written by scripts/sync.mjs).
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    ...fonts.map((href): [string, Record<string, string>] => ['link', { rel: 'stylesheet', href }]),
+  ],
   vite: {
     plugins: [tailwindcss()],
     resolve: { alias: { '@': fileURLToPath(new URL('./kit', import.meta.url)) } },

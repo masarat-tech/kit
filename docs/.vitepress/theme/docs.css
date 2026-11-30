@@ -1,12 +1,9 @@
-/* Previews render real kit components inside VitePress pages. VitePress styles tables, lists,
-   links and so on inside `.vp-doc`; `revert-layer` hands those elements back to the kit's Tailwind
-   styles, so a component looks here exactly as it does in an app. */
-.vp-doc .kit-preview :is(table, thead, tbody, tr, th, td, p, ul, ol, li, h1, h2, h3, h4, a, code, button, input, label, textarea, select) {
+/* Previews render real kit components inside VitePress pages. VitePress styles buttons, inputs,
+   tables, links and so on without a layer, which beats the kit's Tailwind layers; `revert-layer`
+   hands those elements back to the kit (its scoped preflight and utilities), so a component looks
+   here exactly as it does in an app. Dialogs and dropdowns open on <body>, outside the page. */
+:is(.vp-doc .kit-preview, body > :not(#app)) :is(table, thead, tbody, tr, th, td, p, ul, ol, li, h1, h2, h3, h4, h5, h6, a, code, pre, kbd, hr, blockquote, img, svg, button, input, label, textarea, select) {
   all: revert-layer;
-}
-.kit-preview,
-.kit-preview * {
-  box-sizing: border-box;
 }
 
 /* ── Preview / Code ──────────────────────────────────────────────────────────── */
@@ -41,10 +38,7 @@
   padding: 40px 24px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 10px;
-  color: var(--color-text-default, var(--vp-c-text-1));
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
+  color: var(--color-text-default);
 }
 .kit-preview-center {
   justify-content: center;

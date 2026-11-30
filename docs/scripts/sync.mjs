@@ -17,15 +17,25 @@ const generated = join(root, '.vitepress/generated');
 const items = registry.items.filter((item) => !item.appBound && !item.ambient).map((item) => item.name);
 execFileSync('node', [cli, 'add', ...items, '--to', '.', '--src-dir', kitDir, '--overwrite'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] });
 
-// 2. The kit stylesheet without Tailwind's preflight and web fonts, so VitePress keeps its own base.
+// 2. The kit stylesheet as an app gets it, with Tailwind's base reset (preflight) scoped to the
+//    previews and to what kit components open on <body> (dialogs, dropdowns), so VitePress keeps its own.
+const preflight = readFileSync(join(root, 'node_modules/tailwindcss/preflight.css'), 'utf8').replace(/html,\s*:host/, ':scope');
+writeFileSync(join(root, kitDir, 'css/preflight.css'), `@scope (.kit-preview, body > :not(#app)) {\n${preflight}\n}\n`);
+// Its web fonts become <link> tags (generated/fonts.json, read by the config): bundled, an @import
+// lands mid-file and browsers ignore it.
+const fonts = [];
 const css = readFileSync(join(root, kitDir, 'css/index.css'), 'utf8')
-  .replace("@import 'tailwindcss';", "@import 'tailwindcss/theme.css' layer(theme);\n@import 'tailwindcss/utilities.css' layer(utilities);")
-  .replace(/@import url\('https:\/\/fonts[^\n]*\n/g, '');
+  .replace(/@import url\('(https:\/\/fonts[^']*)'\);?\r?\n/g, (_, url) => (fonts.push(url), ''))
+  .replace(
+    "@import 'tailwindcss';",
+    "@import 'tailwindcss/theme.css' layer(theme);\n@import './preflight.css' layer(base);\n@import 'tailwindcss/utilities.css' layer(utilities);"
+  );
 // The kit folder is git-ignored, and Tailwind skips ignored folders unless told to scan them.
 writeFileSync(join(root, kitDir, 'css/preview.css'), `${css}\n@source "../";\n@source "../../../examples";\n`);
 
 // 3. Per item: the files it copies, as collapsible code blocks a page includes.
 mkdirSync(join(generated, 'files'), { recursive: true });
+writeFileSync(join(generated, 'fonts.json'), JSON.stringify(fonts));
 for (const item of registry.items) {
   const blocks = item.files.map((file) => `::: details src/${file}\n\n<<< @/${kitDir}/${file}\n\n:::\n`);
   writeFileSync(join(generated, 'files', `${item.name.replace(/\//g, '__')}.md`), blocks.join('\n'));
