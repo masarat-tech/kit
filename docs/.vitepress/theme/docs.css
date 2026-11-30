@@ -1,0 +1,123 @@
+/* Previews render real kit components inside VitePress pages. VitePress styles tables, lists,
+   links and so on inside `.vp-doc`; `revert-layer` hands those elements back to the kit's Tailwind
+   styles, so a component looks here exactly as it does in an app. */
+.vp-doc .kit-preview :is(table, thead, tbody, tr, th, td, p, ul, ol, li, h1, h2, h3, h4, a, code, button, input, label, textarea, select) {
+  all: revert-layer;
+}
+.kit-preview,
+.kit-preview * {
+  box-sizing: border-box;
+}
+
+/* ── Preview / Code ──────────────────────────────────────────────────────────── */
+.kit-demo,
+.kit-install {
+  margin: 16px 0 24px;
+}
+.kit-demo-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  margin-bottom: 12px;
+}
+.kit-demo-tabs button {
+  padding: 6px 2px;
+  margin-bottom: -1px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  border-bottom: 2px solid transparent;
+}
+.kit-demo-tabs button[aria-selected='true'] {
+  color: var(--vp-c-text-1);
+  border-bottom-color: var(--vp-c-text-1);
+}
+.kit-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  min-height: 280px;
+  padding: 40px 24px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  color: var(--color-text-default, var(--vp-c-text-1));
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.kit-preview-center {
+  justify-content: center;
+}
+.kit-preview-start {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.kit-demo-code > div[class*='language-'],
+.kit-install-manual div[class*='language-'] {
+  margin: 0;
+  max-height: 480px;
+  overflow: auto;
+}
+
+/* ── Install ─────────────────────────────────────────────────────────────────── */
+.kit-install-managers {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.kit-install-managers button {
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+.kit-install-managers button[aria-pressed='true'] {
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
+}
+.kit-install-command {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--vp-code-block-bg);
+  font-family: var(--vp-font-family-mono);
+  font-size: 14px;
+}
+.kit-install-command code {
+  background: none !important;
+  padding: 0 !important;
+}
+.kit-copy {
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+.kit-install-note {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+/* ── Props ───────────────────────────────────────────────────────────────────── */
+.kit-props table {
+  display: table;
+  width: 100%;
+}
+.kit-props td {
+  vertical-align: top;
+}
+.kit-type {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.kit-required {
+  color: var(--vp-c-danger-1);
+  margin-inline-start: 2px;
+}
+.kit-props-description {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}

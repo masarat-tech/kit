@@ -1,0 +1,51 @@
+// The docs show the real kit, so this installs it with the kit's own CLI, then writes what the pages
+// read and must never drift: which files each item copies, and each component's props, events and
+// slots. Run by `pnpm dev` and `pnpm build`; everything it writes is git-ignored.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createChecker } from 'vue-component-meta';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const cli = resolve(root, '../cli/bin/kit.mjs');
+const registry = JSON.parse(readFileSync(resolve(root, '../cli/registry.json'), 'utf8'));
+const kitDir = '.vitepress/kit';
+const generated = join(root, '.vitepress/generated');
+
+// 1. Every item except the backend bindings (lib/api needs an app's env), as a project would get it.
+const items = registry.items.filter((item) => !item.appBound && !item.ambient).map((item) => item.name);
+execFileSync('node', [cli, 'add', ...items, '--to', '.', '--src-dir', kitDir, '--overwrite'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] });
+
+// 2. The kit stylesheet without Tailwind's preflight and web fonts, so VitePress keeps its own base.
+const css = readFileSync(join(root, kitDir, 'css/index.css'), 'utf8')
+  .replace("@import 'tailwindcss';", "@import 'tailwindcss/theme.css' layer(theme);\n@import 'tailwindcss/utilities.css' layer(utilities);")
+  .replace(/@import url\('https:\/\/fonts[^\n]*\n/g, '');
+// The kit folder is git-ignored, and Tailwind skips ignored folders unless told to scan them.
+writeFileSync(join(root, kitDir, 'css/preview.css'), `${css}\n@source "../";\n@source "../../../examples";\n`);
+
+// 3. Per item: the files it copies, as collapsible code blocks a page includes.
+mkdirSync(join(generated, 'files'), { recursive: true });
+for (const item of registry.items) {
+  const blocks = item.files.map((file) => `::: details src/${file}\n\n<<< @/${kitDir}/${file}\n\n:::\n`);
+  writeFileSync(join(generated, 'files', `${item.name.replace(/\//g, '__')}.md`), blocks.join('\n'));
+}
+writeFileSync(join(generated, 'items.json'), JSON.stringify(Object.fromEntries(registry.items.map((i) => [i.name, { description: i.description, files: i.files, packages: i.dependencies, needs: i.registryDependencies }]))));
+
+// 4. Props, events and slots of every component, read from the code with vue-component-meta.
+const components = join(root, kitDir, 'components');
+const vueFiles = (dir) => readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? vueFiles(join(dir, name)) : name.endsWith('.vue') ? [join(dir, name)] : []));
+const checker = createChecker(join(root, 'tsconfig.json'), { forceUseTs: true, printer: { newLine: 1 } });
+const api = {};
+for (const file of vueFiles(components)) {
+  const meta = checker.getComponentMeta(file);
+  api[relative(components, file)] = {
+    props: meta.props
+      .filter((p) => !p.global)
+      .map((p) => ({ name: p.name, type: p.type.replace(/\s*\|\s*undefined$/, ''), required: p.required, default: p.default ?? '', description: p.description ?? '' })),
+    events: meta.events.map((e) => ({ name: e.name, type: e.type, description: e.description ?? '' })),
+    slots: meta.slots.map((s) => ({ name: s.name, type: s.type, description: s.description ?? '' })),
+  };
+}
+writeFileSync(join(generated, 'api.json'), JSON.stringify(api));
+console.log(`docs: ${items.length} kit items installed, ${Object.keys(api).length} component APIs read`);
