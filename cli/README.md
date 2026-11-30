@@ -55,6 +55,8 @@ Every piece and what it is for: `kit list`, or `CATALOG.md` in the package (`nod
 | `kit init` | Prepares the project: `@/` alias and Tailwind in the Vite config, `paths` in tsconfig, the kit stylesheet in `main.ts`, ESLint and Prettier (and installs them). `--agent <names>` adds agent rules, `--hooks` a pre-commit hook (husky + lint-staged), `--no-lint` skips ESLint and Prettier, `--no-install` prints the install command. |
 | `kit add <item...>` | Copies the items and every item they need, and installs their packages. A file you changed is kept (`--overwrite` replaces it); `--dry-run` shows what would change; `--no-install` prints the install commands instead of running them. |
 | `kit update` | Brings everything installed to this kit version: replaces the files you did not edit, adds new ones, removes the ones the kit dropped, lists the files you edited so you can merge by hand, and installs packages a new version needs. Lint and agent files too. `--dry-run` first. |
+| `kit remove <item...>` | Takes items out: deletes their files you did not edit, removes their barrel lines and `Field` entries, keeps and lists the files you edited. Refuses an item another installed item needs. Lists the packages nothing uses any more (it does not uninstall them). |
+| `kit diff [item...]` | Before updating: lists which installed files the kit changed, added or dropped, and which you edited. With an item, prints the changes as a diff. |
 | `kit list [--type component]` | Every item with a one-line description. |
 | `kit info <item>` | One item: its files, packages and the items it brings. |
 
@@ -90,7 +92,8 @@ The pieces work without setup. Where backends differ, set each once at startup:
 - Tables: `configureTable({ fetcher, contract })` from `@/lib/table`: how to fetch a page and where your response keeps rows and pagination (`createContract`).
 - Uploads: `configureUpload({ uploader })` from `@/lib/upload`: your storage, returning the id or url your API takes.
 - Error bodies: `setApiErrorReader(reader)` from `@/utils/apiError`, when your client reports errors in another shape.
-- Language: components take their text through props; formatters follow `setFormatDefaults({ locale })`; yup messages `setupYupLocale(t)`.
+- Validation messages: call `setupYupLocale()` once at startup, so yup's own checks (`required`, `email`...) use the same English wording as the kit's rules. Pass your translator, `setupYupLocale(t)`, to translate them all.
+- Language: components take their text through props; formatters follow `setFormatDefaults({ locale })`.
 
 Examples for each: [`@masarat-tech/kit-core`](https://www.npmjs.com/package/@masarat-tech/kit-core).
 

@@ -1,15 +1,17 @@
 // The commands a project runs: init, add, update, list, info. `--to` is the project (default: the
 // current folder); files go under its `src/` unless `--src-dir` says otherwise.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { initProject } from '../init.mjs';
 import { AGENTS } from '../agents.mjs';
 import { initLint } from '../lint.mjs';
 import { syncAgents, syncLint } from '../projectFiles.mjs';
 import { KitError, applyInstall, isDirectory, planInstall, resolveClosure } from '../install.mjs';
-import { findObsolete, readLock, writeLock } from '../lock.mjs';
-import { applyUpdate, planUpdate } from '../update.mjs';
-import { defaultRun, detectPackageManager, installCommand, installPackages, runScript } from '../packageManager.mjs';
+import { LOCK_FILE, findObsolete, hashText, readLock, writeLock } from '../lock.mjs';
+import { applyUpdate, installedItems, planUpdate } from '../update.mjs';
+import { applyRemove, planRemove } from '../remove.mjs';
+import { unifiedDiff } from '../diff.mjs';
+import { defaultRun, detectPackageManager, installCommand, installPackages, removeCommand, runScript } from '../packageManager.mjs';
 
 const projectOf = (flags) => {
   const targetRoot = resolve(flags.to ?? process.cwd());
@@ -175,6 +177,67 @@ export const projectCommands = {
       if (!update.outdated.length && !update.added.length && !obsolete.removable.length && !kept.length && quiet && !synced) console.log('Everything is up to date.');
       if (result) printSynced(result, srcDir);
       if (update.plan) provideNeeds(update.plan, { targetRoot, flags: { ...flags, 'dry-run': dryRun }, allowBuilds: registry.allowBuilds, setupNotes: registry.setupNotes });
+    },
+  },
+
+  remove: {
+    usage: 'kit remove <item...> [--to <project>] [--dry-run]',
+    summary: 'Take items out: delete their files you did not edit, keep and list the ones you did.',
+    run({ positional, flags }, { registry, sourceRoot, templateRoot }) {
+      if (!positional.length) throw new KitError('Name at least one installed item: kit remove form/editor');
+      const { targetRoot, srcDir } = projectOf(flags);
+      const dryRun = Boolean(flags['dry-run']);
+      const plan = planRemove({ registry, targetRoot, srcDir, names: positional });
+      const result = applyRemove(plan, { registry, sourceRoot, targetRoot, srcDir, dryRun });
+
+      console.log(`${dryRun ? 'Would delete' : 'Deleted'} ${result.deleted.size} file(s) of ${plan.names.join(', ')}:`);
+      for (const file of result.deleted) console.log(`  - ${srcDir}/${file}`);
+      const edited = plan.entries.filter((e) => e.status === 'edited' || e.status === 'untracked');
+      if (edited.length) {
+        console.log(`\nKept ${edited.length} file(s) you edited (now yours alone; delete them by hand if you do not need them):`);
+        for (const entry of edited) console.log(`  ! ${srcDir}/${entry.file}`);
+      }
+      for (const { barrel, removed } of result.barrels) console.log(`\nRemoved ${removed} export(s) from ${srcDir}/${barrel}`);
+      if (result.registryKeys.length) console.log(`\nRemoved from the Field registry: ${result.registryKeys.join(', ')}`);
+      if (!dryRun) printSteps(syncAgents({ targetRoot, registry, templateRoot }), { quiet: true });
+      if (plan.orphans.length) console.log(`\nNothing else needs these now: ${plan.orphans.join(', ')}. Remove them too with kit remove ${plan.orphans.join(' ')}`);
+      if (plan.packages.length) console.log(`\nNo kit item uses these packages any more. If your own code does not either:\n  ${removeCommand(detectPackageManager(targetRoot), plan.packages).join(' ')}`);
+    },
+  },
+
+  diff: {
+    usage: 'kit diff [item...] [--to <project>]',
+    summary: 'Before updating: which installed files differ from this kit version, or the changes of one item.',
+    run({ positional, flags }, { registry, sourceRoot }) {
+      const { targetRoot, srcDir } = projectOf(flags);
+      if (!existsSync(join(targetRoot, LOCK_FILE))) throw new KitError(`${LOCK_FILE} not found in ${targetRoot}. Nothing was installed with "kit add" here.`);
+      const lock = readLock(targetRoot);
+      const names = positional.length ? positional : installedItems(registry, lock).map((item) => item.name);
+      const plan = planInstall({ registry, names, sourceRoot, targetRoot, srcDir });
+      const files = plan.files.filter((entry) => entry.status !== 'identical' && (!positional.length || positional.includes(entry.item)));
+      const yours = (entry) => entry.status === 'differs' && lock.files[entry.file] !== hashText(readFileSync(entry.to, 'utf8'));
+
+      if (positional.length) {
+        if (!files.length) return console.log(`${positional.join(', ')}: your copy matches the kit.`);
+        for (const entry of files) {
+          const current = entry.status === 'new' ? '' : readFileSync(entry.to, 'utf8');
+          console.log(unifiedDiff(current, entry.text, { from: `${srcDir}/${entry.file} (${entry.status === 'new' ? 'not in your project' : yours(entry) ? 'yours, edited' : 'yours'})`, to: `${srcDir}/${entry.file} (kit)` }));
+        }
+        return console.log(files.some(yours) ? 'kit update keeps the files you edited: merge these changes by hand.' : 'kit update applies these changes.');
+      }
+      const groups = [
+        ['Changed in the kit (kit update replaces them):', files.filter((e) => e.status === 'differs' && !yours(e))],
+        ['New in the kit (kit update adds them):', files.filter((e) => e.status === 'new')],
+        ['You edited (kit update keeps them; see kit diff <item>):', files.filter(yours)],
+      ];
+      const obsolete = findObsolete({ targetRoot, srcDir, registry });
+      for (const [title, list] of groups.filter(([, list]) => list.length)) {
+        console.log(`${title}\n${list.map((e) => `  ${e.item}: ${srcDir}/${e.file}`).join('\n')}\n`);
+      }
+      if (obsolete.removable.length || obsolete.modified.length) {
+        console.log(`No longer shipped (kit update deletes the unedited ones):\n${[...obsolete.removable, ...obsolete.modified].map((f) => `  ${srcDir}/${f}`).join('\n')}\n`);
+      }
+      if (!files.length && !obsolete.removable.length && !obsolete.modified.length) console.log('Your copies match the kit.');
     },
   },
 

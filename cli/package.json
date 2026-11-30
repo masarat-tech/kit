@@ -40,13 +40,5 @@
     "masarat"
   ],
   "author": "Beshoy Morad",
-  "homepage": "https://github.com/masarat-tech/kit#readme",
-  "bugs": {
-    "url": "https://github.com/masarat-tech/kit/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/masarat-tech/kit.git",
-    "directory": "cli"
-  }
+  "homepage": "https://masarat-tech.github.io/kit/"
 }

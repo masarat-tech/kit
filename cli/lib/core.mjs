@@ -91,7 +91,15 @@ export function writeCorePackage({ registry, sourceRoot, outDir, version = '0.1.
     files: ['dist', 'README.md', 'LICENSE'],
     scripts: { build: 'tsc -p tsconfig.json', prepack: 'pnpm build' },
     publishConfig: { access: 'public' },
-    ...(core.meta ? { author: core.meta.author, license: core.meta.license, homepage: core.meta.homepage, bugs: { url: core.meta.bugs }, repository: { type: 'git', url: `git+${core.meta.repository}`, directory: 'core' } } : { license: 'UNLICENSED' }),
+    ...(core.meta
+      ? {
+          author: core.meta.author,
+          license: core.meta.license,
+          ...(core.meta.homepage ? { homepage: core.meta.homepage } : {}),
+          ...(core.meta.bugs ? { bugs: { url: core.meta.bugs } } : {}),
+          ...(core.meta.repository ? { repository: { type: 'git', url: `git+${core.meta.repository}`, directory: 'core' } } : {}),
+        }
+      : { license: 'UNLICENSED' }),
     engines: { node: '>=20' },
     peerDependencies: Object.fromEntries(npm.map((name) => [name, `^${registry.packages?.[name] ?? '0.0.0'}`])),
     devDependencies: { typescript: '^6.0.3', ...Object.fromEntries(npm.map((name) => [name, registry.packages?.[name] ?? 'latest'])) },

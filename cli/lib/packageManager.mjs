@@ -40,6 +40,9 @@ export function installCommand(manager, packages, { dev = false, allowBuilds = [
   return [manager, verb, ...(dev ? [devFlag] : []), ...approve, ...packages];
 }
 
+/** The command that uninstalls `packages`. */
+export const removeCommand = (manager, packages) => [manager, manager === 'npm' ? 'uninstall' : 'remove', ...packages];
+
 /** `<manager> run <script>`: the same for all four. */
 export const runScript = (manager, script) => [manager, 'run', script];
 

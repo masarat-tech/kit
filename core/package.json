@@ -88,15 +88,7 @@
   },
   "author": "Beshoy Morad",
   "license": "MIT",
-  "homepage": "https://github.com/masarat-tech/kit#readme",
-  "bugs": {
-    "url": "https://github.com/masarat-tech/kit/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/masarat-tech/kit.git",
-    "directory": "core"
-  },
+  "homepage": "https://masarat-tech.github.io/kit/",
   "engines": {
     "node": ">=20"
   },

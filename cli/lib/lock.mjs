@@ -61,7 +61,7 @@ export function findObsolete({ targetRoot, srcDir = 'src', registry }) {
   return found;
 }
 
-function removeEmptyFolders(from, stopAt) {
+export function removeEmptyFolders(from, stopAt) {
   for (let dir = dirname(from); dir.startsWith(stopAt) && dir !== stopAt; dir = dirname(dir)) {
     if (!existsSync(dir) || readdirSync(dir).length) return;
     rmdirSync(dir);

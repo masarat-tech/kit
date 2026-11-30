@@ -16,9 +16,7 @@ export default {
     meta: {
       author: 'Beshoy Morad',
       license: 'MIT',
-      homepage: 'https://github.com/masarat-tech/kit#readme',
-      bugs: 'https://github.com/masarat-tech/kit/issues',
-      repository: 'https://github.com/masarat-tech/kit.git',
+      homepage: 'https://masarat-tech.github.io/kit/',
     },
     items: [
       'lib/table',

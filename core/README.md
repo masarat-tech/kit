@@ -77,7 +77,7 @@ schema.isValidSync({ email: 'ann@example.com' }); // → true
 schema.isValidSync({ email: 'nope' }); // → false
 ```
 
-The messages are English. To translate them, call `setupYupLocale(t)` once with your translator; the keys are those of `defaultYupMessages`.
+The kit's rules have English messages. Call `setupYupLocale()` once at startup so yup's own checks (`required`, `email`...) use the same wording; pass your translator, `setupYupLocale(t)`, to translate them all (the keys are those of `defaultYupMessages`).
 
 ## What is in it
 
