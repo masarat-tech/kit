@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { checkCore } from '../lib/core.mjs';
 import { buildRegistry } from '../lib/buildRegistry.mjs';
-import { buildReview } from '../lib/review.mjs';
+import { findProblems } from '../lib/maintain.mjs';
 import { KitError, applyInstall, planInstall, resolveClosure } from '../lib/install.mjs';
 import config from '../kit.config.mjs';
+import descriptions from '../descriptions.mjs';
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cli = join(home, 'bin', 'kit.mjs');
@@ -92,9 +92,13 @@ test('packages keep the source version range, and tooling is reported once style
 
   const real = tmp();
   write(real, 'package.json', JSON.stringify({ dependencies: {} }));
+  write(real, 'pnpm-lock.yaml', '');
   const out = execFileSync('node', [cli, 'add', 'ui/button', '--to', real, '--dry-run'], { encoding: 'utf8' });
-  assert.match(out, /pnpm add .*clsx@\d/);
+  assert.match(out, /Would install the packages they need:\n  pnpm add .*clsx@\d/);
   assert.match(out, /pnpm add -D .*@tailwindcss\/vite@\d/);
+  rmSync(join(real, 'pnpm-lock.yaml'));
+  const npm = execFileSync('node', [cli, 'add', 'ui/button', '--to', real, '--dry-run'], { encoding: 'utf8', env: { ...process.env, npm_config_user_agent: '' } });
+  assert.match(npm, /npm install .*clsx@\d/, 'no lockfile: npm');
 });
 
 test('add: copies files, adds only the barrel lines it needs, reports missing packages', () => {
@@ -149,6 +153,22 @@ test('add: running twice changes nothing and does not duplicate barrel lines', (
   assert.equal(barrel.split('\n').filter((l) => l.includes('Icon')).length, 1);
 });
 
+test('add: writes a folder barrel nobody imports, with multi-line exports, only for what is installed', () => {
+  const src = tmp();
+  write(src, 'composables/useA.ts', 'export const useA = () => 1;\nexport const helperA = 2;\n');
+  write(src, 'composables/useB.ts', 'export const useB = () => 1;\n');
+  write(src, 'composables/index.ts', "export {\n  useA,\n  helperA,\n} from './useA';\nexport { useB } from './useB';\n");
+  const { registry } = buildRegistry({ sourceRoot: src, app: [] });
+  assert.deepEqual(registry.items.find((i) => i.name === 'composables/useA').barrels, ['composables/index.ts']);
+
+  const target = tmp();
+  applyInstall(planInstall({ registry, names: ['composables/useA'], sourceRoot: src, targetRoot: target }), { sourceRoot: src, targetRoot: target });
+  assert.equal(readFileSync(join(target, 'src/composables/index.ts'), 'utf8'), "export {\n  useA,\n  helperA,\n} from './useA';\n");
+
+  applyInstall(planInstall({ registry, names: ['composables/useA', 'composables/useB'], sourceRoot: src, targetRoot: target }), { sourceRoot: src, targetRoot: target });
+  assert.equal(readFileSync(join(target, 'src/composables/index.ts'), 'utf8'), "export {\n  useA,\n  helperA,\n} from './useA';\nexport { useB } from './useB';\n", 'the multi-line export is not added twice');
+});
+
 test('add: keeps the existing barrel content and its line endings', () => {
   const source = fixture();
   const { registry } = buildRegistry({ sourceRoot: source, ...fixtureConfig });
@@ -165,11 +185,11 @@ test('add: keeps the existing barrel content and its line endings', () => {
 
 test('cli: add into a project, then a missing target fails with a message', () => {
   const target = tmp();
-  const ok = execFileSync('node', [cli, 'add', 'lib/labels', '--to', target], { encoding: 'utf8' });
+  const ok = execFileSync('node', [cli, 'add', '--no-install', 'utils/labels', '--to', target], { encoding: 'utf8' });
   assert.match(ok, /Wrote 1 file/);
-  assert.ok(existsSync(join(target, 'src/lib/labels.ts')));
-  assert.throws(() => execFileSync('node', [cli, 'add', 'lib/labels', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Target project not found/);
-  assert.throws(() => execFileSync('node', [cli, 'add', 'nothing', '--to', target], { stdio: 'pipe' }), /Unknown item/);
+  assert.ok(existsSync(join(target, 'src/utils/labels.ts')));
+  assert.throws(() => execFileSync('node', [cli, 'add', '--no-install', 'utils/labels', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Project not found/);
+  assert.throws(() => execFileSync('node', [cli, 'add', '--no-install', 'nothing', '--to', target], { stdio: 'pipe' }), /Unknown item/);
 });
 
 // ── the real registry ─────────────────────────────────────────────────────────────────────────
@@ -177,18 +197,8 @@ test('cli: add into a project, then a missing target fails with a message', () =
 const sourceRoot = resolve(home, config.source);
 const registry = JSON.parse(readFileSync(join(home, 'registry.json'), 'utf8'));
 
-test('registry.json matches the source (run "kit build" after changing the starter)', () => {
-  const fresh = buildRegistry({ sourceRoot, app: config.app, appBound: config.appBound, ambient: config.ambient, tooling: config.tooling, registries: config.registries, core: config.core }).registry;
-  assert.deepEqual(registry, fresh);
-});
-
-test('the core package items are framework-free and need nothing outside the package', () => {
-  assert.deepEqual(checkCore(registry.items, registry.core), []);
-});
-
-test('the real source has no unexpected app imports', () => {
-  const { coupled } = buildRegistry({ sourceRoot, app: config.app, appBound: config.appBound, ambient: config.ambient });
-  assert.deepEqual(coupled, []);
+test('kit check finds no problems in the real starter (fresh registry, no app imports, framework-free core, every item described)', () => {
+  assert.deepEqual(findProblems({ config, descriptions, sourceRoot, registry }), []);
 });
 
 /** Names a file exports, following `export *` and re-exports through the installed files. */
@@ -256,14 +266,4 @@ test('every item installs on its own into an empty project with all its imports 
     rmSync(target, { recursive: true, force: true });
   }
   assert.deepEqual(failures, []);
-});
-
-test('review lists every item and every file, and the barrel lines', () => {
-  const review = buildReview({ registry, sourceRoot, generated: 'test' });
-  for (const item of registry.items) {
-    assert.ok(review.includes(`\`${item.name}\``), `item ${item.name}`);
-    for (const file of item.files) assert.ok(review.includes(`\`${file}\``), `file ${file}`);
-  }
-  assert.match(review, /`components\/index\.ts` \(\d+ lines\)/);
-  assert.match(review, new RegExp(`${registry.items.length} items`));
 });

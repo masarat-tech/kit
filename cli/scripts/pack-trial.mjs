@@ -1,5 +1,6 @@
 // Proves the published package works without the repository: packs the CLI, installs the tarball in
-// an empty folder, hides nothing (the starter is not reachable from there) and runs `kit add`.
+// an empty folder, hides nothing (the starter is not reachable from there) and runs `kit add` and
+// `kit init`.
 // Usage: node scripts/pack-trial.mjs
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -23,12 +24,17 @@ writeFileSync(join(consumer, 'package.json'), '{"name":"consumer","private":true
 run('npm', ['install', '--no-audit', '--no-fund', tarball], consumer);
 
 const installed = join(consumer, 'node_modules', '@masarat-tech', 'kit');
-const kit = join(installed, 'bin', 'kit.mjs');
+// The `kit` command npm links from `bin` (what npx runs): a bad bin entry is dropped at publish.
+const kit = join(consumer, 'node_modules', '.bin', 'kit');
+if (!existsSync(kit)) {
+  console.error('FAILED: the package has no kit command (check "bin" in package.json)');
+  process.exit(1);
+}
 const project = join(scratch, 'project');
 mkdirSync(project);
 writeFileSync(join(project, 'package.json'), '{}');
 
-const out = run('node', [kit, 'add', 'ui/button', 'utils/format', 'lib/table', '--to', project], consumer);
+const out = run(kit, ['add', '--no-install', 'ui/button', 'utils/format', 'lib/table', '--to', project], consumer);
 console.log(out.split('\n').slice(0, 3).join('\n'));
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
@@ -47,6 +53,23 @@ if (differs.length) {
   console.error(`FAILED: differs from the starter: ${differs.join(', ')}`);
   process.exit(1);
 }
+// init writes the lint files from the bundle; dotfiles must survive npm pack.
+run(kit, ['init', '--no-install', '--hooks', '--agent', 'claude,cursor,codex,copilot', '--to', project], consumer);
+const lintFiles = ['eslint.config.ts', '.prettierrc', '.prettierignore', '.husky/pre-commit'];
+const lintMissing = lintFiles.filter((file) => !existsSync(join(project, file)) || (existsSync(join(starter, '..', file)) && readFileSync(join(project, file), 'utf8') !== readFileSync(join(starter, '..', file), 'utf8')));
+if (lintMissing.length) {
+  console.error(`FAILED: init did not write the kit's ${lintMissing.join(', ')}`);
+  process.exit(1);
+}
+console.log(`init wrote ${lintFiles.join(', ')} from the tarball`);
+const agentFiles = ['.claude/rules/kit/overview.md', '.claude/rules/kit/tables.md', '.claude/skills/verify/SKILL.md', '.cursor/rules/kit-tables.mdc', '.agents/rules/kit/tables.md', '.agents/skills/verify/SKILL.md', '.github/instructions/kit-tables.instructions.md', '.github/skills/verify/SKILL.md', 'AGENTS.md'];
+const agentMissing = agentFiles.filter((file) => !existsSync(join(project, file)));
+if (agentMissing.length) {
+  console.error(`FAILED: init --agent did not write ${agentMissing.join(', ')}`);
+  process.exit(1);
+}
+console.log(`init --agent wrote the rules and skills for 4 agents (${agentFiles.length} checked)`);
+
 const leaked = walk(installed).filter((file) => /spec\.ts$|node_modules\/.*node_modules/.test(file));
 console.log(`installed ${written} file(s) from the tarball; no starter needed; ${leaked.length} spec file(s) in the package`);
 console.log('PACK TRIAL OK');

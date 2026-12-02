@@ -113,6 +113,17 @@ test('writeCorePackage writes relative imports, an exports map and peer dependen
   assert.equal(pkg.exports['./lib/table'].import, './dist/lib/table/index.js');
 });
 
+test('writeCorePackage peers accept the tested version and later minors, from an exact version or a range', () => {
+  const src = source();
+  write(src, 'utils/toast.ts', "import dayjs from 'dayjs';\nimport * as yup from 'yup';\nexport const toast = () => [dayjs, yup];\n");
+  const { registry } = buildRegistry({ sourceRoot: src, app: [], core });
+  const out = tmp();
+  // A starter without node_modules records its declared ranges instead of installed versions.
+  writeCorePackage({ registry: { ...registry, packages: { dayjs: '1.11.21', yup: '^1.7.1' } }, sourceRoot: src, outDir: out });
+  const peers = JSON.parse(readFileSync(join(out, 'package.json'), 'utf8')).peerDependencies;
+  assert.deepEqual(peers, { dayjs: '^1.11.21', yup: '^1.7.1' });
+});
+
 test('writeCorePackage refuses a core that is not closed', () => {
   const src = source();
   const { registry } = buildRegistry({ sourceRoot: src, app: [], core: { package: '@acme/core', items: ['lib/table'] } });

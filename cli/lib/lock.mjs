@@ -11,23 +11,32 @@ export const LOCK_FILE = 'kit.lock.json';
 export const hashText = (text) => createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex');
 const hashFile = (path) => hashText(readFileSync(path, 'utf8'));
 
+/**
+ * `files`: src files by path under src/. `project`: files outside src/ (agent rules, lint config) by
+ * path from the project root, each `{ hash, kind }`. `agents`: the agents `kit init --agent` set up.
+ */
 export function readLock(targetRoot) {
   const file = join(targetRoot, LOCK_FILE);
-  if (!existsSync(file)) return { version: 1, files: {} };
+  if (!existsSync(file)) return { version: 1, files: {}, project: {}, agents: [] };
   const lock = JSON.parse(readFileSync(file, 'utf8'));
-  return { version: 1, files: lock.files ?? {} };
+  return { version: 1, files: lock.files ?? {}, project: lock.project ?? {}, agents: lock.agents ?? [] };
 }
 
+const sorted = (object) => Object.fromEntries(Object.entries(object).sort(([a], [b]) => a.localeCompare(b)));
+
 export function writeLock(targetRoot, lock) {
-  const files = Object.fromEntries(Object.entries(lock.files).sort(([a], [b]) => a.localeCompare(b)));
-  writeFileSync(join(targetRoot, LOCK_FILE), JSON.stringify({ version: 1, files }, null, 2) + '\n');
+  const out = { version: 1, files: sorted(lock.files) };
+  if (lock.agents?.length) out.agents = [...lock.agents].sort();
+  if (Object.keys(lock.project ?? {}).length) out.project = sorted(lock.project);
+  writeFileSync(join(targetRoot, LOCK_FILE), JSON.stringify(out, null, 2) + '\n');
 }
 
 /** Records the files `add` wrote or found identical. A file you changed and kept is not recorded. */
 export function recordInstalled(targetRoot, entries, { overwrite }) {
+  const replaces = typeof overwrite === 'function' ? overwrite : () => overwrite;
   const lock = readLock(targetRoot);
   for (const entry of entries) {
-    if (entry.status === 'differs' && !overwrite) continue;
+    if (entry.status === 'differs' && !replaces(entry)) continue;
     lock.files[entry.file] = hashText(entry.text);
   }
   writeLock(targetRoot, lock);
@@ -52,7 +61,7 @@ export function findObsolete({ targetRoot, srcDir = 'src', registry }) {
   return found;
 }
 
-function removeEmptyFolders(from, stopAt) {
+export function removeEmptyFolders(from, stopAt) {
   for (let dir = dirname(from); dir.startsWith(stopAt) && dir !== stopAt; dir = dirname(dir)) {
     if (!existsSync(dir) || readdirSync(dir).length) return;
     rmdirSync(dir);

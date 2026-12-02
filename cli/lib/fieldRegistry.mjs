@@ -135,3 +135,35 @@ export function syncRegistry({ sourceRoot, targetSrc, file, present, dryRun = fa
   if (!dryRun) writeFileSync(target, out.join(eol));
   return { added: newEntries.map((e) => e.key), created: false };
 }
+
+/**
+ * Takes the entries of removed components out of the project's registry file (`Field.Text`...),
+ * with the imports and export lines only they used. An entry you changed stays. Returns the keys
+ * it removed.
+ */
+export function pruneRegistry({ sourceRoot, targetSrc, file, removed, dryRun = false }) {
+  const target = join(targetSrc, file);
+  if (!existsSync(target)) return { removed: [] };
+  const dir = posix.dirname(file);
+  const source = parseRegistry(readFileSync(join(sourceRoot, file), 'utf8'));
+  const gone = (path) => removed.has(path) || removed.has(`${path}.ts`) || removed.has(`${path}/index.ts`);
+
+  const existing = readFileSync(target, 'utf8');
+  const eol = existing.includes('\r\n') ? '\r\n' : '\n';
+  let text = existing.replace(/\r\n/g, '\n');
+  const keys = [];
+  for (const entry of source.entries.filter((e) => filesOf(e, source.imports, dir).some(gone))) {
+    const block = entry.lines.join('\n') + '\n';
+    if (!text.includes(block)) continue;
+    text = text.replace(block, '');
+    keys.push(entry.key);
+  }
+  const body = (t) => t.split('\n').filter((line) => !IMPORT.test(line)).join('\n');
+  for (const [name, imp] of source.imports) {
+    if (text.includes(imp.line + '\n') && !WORD(name).test(body(text))) text = text.replace(imp.line + '\n', '');
+  }
+  if (!/defineAsyncComponent\(/.test(body(text))) text = text.replace("import { defineAsyncComponent } from 'vue';\n", '');
+  for (const exp of source.exports.filter((e) => gone(posix.normalize(posix.join(dir, e.spec))))) text = text.replace(exp.line + '\n', '');
+  if (!dryRun && text !== existing.replace(/\r\n/g, '\n')) writeFileSync(target, text.replace(/\n/g, eol));
+  return { removed: keys };
+}

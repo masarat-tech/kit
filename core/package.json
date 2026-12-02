@@ -1,30 +1,10 @@
 {
   "name": "@masarat-tech/kit-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-free logic of the starter kit: table, upload, formatting, yup helpers, error reading.",
   "type": "module",
   "sideEffects": false,
   "exports": {
-    "./composables/mediaValue": {
-      "types": "./dist/composables/mediaValue.d.ts",
-      "import": "./dist/composables/mediaValue.js"
-    },
-    "./lib/defineEnv": {
-      "types": "./dist/lib/defineEnv.d.ts",
-      "import": "./dist/lib/defineEnv.js"
-    },
-    "./lib/errors": {
-      "types": "./dist/lib/errors/flattenErrors.d.ts",
-      "import": "./dist/lib/errors/flattenErrors.js"
-    },
-    "./lib/labels": {
-      "types": "./dist/lib/labels.d.ts",
-      "import": "./dist/lib/labels.js"
-    },
-    "./lib/navigation": {
-      "types": "./dist/lib/navigation.d.ts",
-      "import": "./dist/lib/navigation.js"
-    },
     "./lib/table": {
       "types": "./dist/lib/table/index.d.ts",
       "import": "./dist/lib/table/index.js"
@@ -61,9 +41,9 @@
       "types": "./dist/utils/countries.d.ts",
       "import": "./dist/utils/countries.js"
     },
-    "./utils/extractUrlDetails": {
-      "types": "./dist/utils/extractUrlDetails.d.ts",
-      "import": "./dist/utils/extractUrlDetails.js"
+    "./utils/defineEnv": {
+      "types": "./dist/utils/defineEnv.d.ts",
+      "import": "./dist/utils/defineEnv.js"
     },
     "./utils/format": {
       "types": "./dist/utils/format/index.d.ts",
@@ -73,13 +53,25 @@
       "types": "./dist/utils/format/*.d.ts",
       "import": "./dist/utils/format/*.js"
     },
+    "./utils/labels": {
+      "types": "./dist/utils/labels.d.ts",
+      "import": "./dist/utils/labels.js"
+    },
+    "./utils/media": {
+      "types": "./dist/utils/media.d.ts",
+      "import": "./dist/utils/media.js"
+    },
     "./utils/openExternalLink": {
       "types": "./dist/utils/openExternalLink.d.ts",
       "import": "./dist/utils/openExternalLink.js"
     },
-    "./utils/toast": {
-      "types": "./dist/utils/toast.d.ts",
-      "import": "./dist/utils/toast.js"
+    "./utils/permissions": {
+      "types": "./dist/utils/permissions.d.ts",
+      "import": "./dist/utils/permissions.js"
+    },
+    "./utils/routeBuilder": {
+      "types": "./dist/utils/routeBuilder.d.ts",
+      "import": "./dist/utils/routeBuilder.js"
     }
   },
   "files": [
@@ -96,15 +88,7 @@
   },
   "author": "Beshoy Morad",
   "license": "MIT",
-  "homepage": "https://github.com/masarat-tech/kit#readme",
-  "bugs": {
-    "url": "https://github.com/masarat-tech/kit/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/masarat-tech/kit.git",
-    "directory": "core"
-  },
+  "homepage": "https://masarat-tech.github.io/kit/",
   "engines": {
     "node": ">=20"
   },

@@ -15,7 +15,7 @@ const walk = (dir, out = []) => {
 const IMPORT = /import\s+(type\s+)?([\s\S]*?)\s+from\s+['"]([^'"]+)['"]|import\s+['"]([^'"]+)['"]/g;
 const EXPORT_FROM = /export\s+(type\s+)?(\*|\{[^}]*\})(?:\s+as\s+\w+)?\s+from\s+['"]([^'"]+)['"]/g;
 
-export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], tooling = [], registries = [], core = null }) {
+export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], tooling = [], registries = [], core = null, descriptions = {} }) {
   if (!existsSync(sourceRoot)) throw new Error(`Source not found: ${sourceRoot}`);
 
   const appPatterns = app.map((pattern) => new RegExp(pattern));
@@ -212,11 +212,21 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
     }
   }
 
+  // A folder barrel that is not an item (components/index.ts, composables/index.ts) comes with every
+  // item it re-exports, even when no item imports it: projects import from `@/composables`.
+  for (const r of kitFiles.filter((f) => /^[^/]+\/index\.ts$/.test(f) && !fileItem.has(f))) {
+    for (const m of read(r).matchAll(/export\s+(?:type\s+)?(?:\*|\{[^}]*\})\s+from\s+['"](\.[^'"]*)['"]/g)) {
+      const owner = fileItem.get(fromPath(r, m[1]) ?? '');
+      if (owner) items.get(owner).barrels.add(r);
+    }
+  }
+
   const out = [...items.values()]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((i) => ({
       name: i.name,
       type: i.type,
+      ...(descriptions[i.name] ? { description: descriptions[i.name] } : {}),
       files: i.files.sort(),
       dependencies: [...i.dependencies].sort(),
       registryDependencies: [...i.registryDependencies].sort(),

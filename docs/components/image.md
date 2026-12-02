@@ -1,0 +1,25 @@
+---
+title: Image
+---
+
+# Image
+
+An `<img>` that shows a placeholder while it loads and when the URL fails, instead of the browser's broken-image icon. The placeholder follows light and dark mode.
+
+<Example name="image/Demo" />
+
+## Installation
+
+<Install item="image" />
+
+## Usage
+
+```vue
+<Image :src="product.photoUrl" :alt="product.name" class="aspect-square w-full object-cover" />
+```
+
+`fallback` replaces the placeholder with your own image URL. Always pass `alt`: what the image shows, or `""` when it is decorative.
+
+## API
+
+<Props file="image/Image.vue" />
