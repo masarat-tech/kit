@@ -2,7 +2,7 @@
 layout: home
 hero:
   name: Masarat Kit
-  text: Vue components you own
+  text: Vue and React components you own
   tagline: "Form fields, tables, dialogs, formatters and the rest of the Masarat starter, copied into your project with one command. Change them freely; update them when the kit improves."
   actions:
     - theme: brand

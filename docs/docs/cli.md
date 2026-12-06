@@ -21,6 +21,7 @@ pnpm dlx @masarat-tech/kit <command> [options]
 | Option | Commands | What it does |
 | --- | --- | --- |
 | `--to <dir>` | all | The project folder (default: the current one). |
+| `--framework <name>` | all | `vue` or `react`. Needed only when the project does not say: no `react` or `vue` in `package.json`, and no `kit.lock.json` yet. |
 | `--dry-run` | add, update, remove | Shows what would happen, changes nothing. |
 | `--no-install` | add, init, update | Prints the install commands instead of running them. |
 | `--overwrite` | add | Replaces files that differ from the kit. |
@@ -28,13 +29,13 @@ pnpm dlx @masarat-tech/kit <command> [options]
 | `--hooks` | init | Adds a pre-commit hook (husky + lint-staged) that lints staged files. |
 | `--no-lint` | init | Skips ESLint and Prettier. |
 | `--src-dir <dir>` | all | Your source folder, if it is not `src`. |
-| `--type <type>` | list | `component`, `composable`, `lib`, `util`, `tokens`, `types`, `constants`. |
+| `--type <type>` | list | `component`, `composable` (Vue) or `hook` (React), `lib`, `util`, `tokens`, `types`, `constants`. |
 
 ## Files the kit writes
 
 | File | What it is |
 | --- | --- |
-| `kit.lock.json` | What the kit copied, with a fingerprint per file. Commit it. |
+| `kit.lock.json` | What the kit copied, with a fingerprint per file, and which kit (Vue or React) the project uses. Commit it. |
 | `src/**` | The pieces. Your code. |
 | `eslint.config.ts`, `.prettierrc`, `.prettierignore` | From `init`, unless you had your own. |
 | agent rules | From `init --agent`, see [AI agents](/docs/agents). |

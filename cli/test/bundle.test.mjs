@@ -7,7 +7,10 @@ import { fileURLToPath } from 'node:url';
 import { bundledFiles, writeBundle } from '../lib/bundle.mjs';
 import { buildRegistry } from '../lib/buildRegistry.mjs';
 import { applyInstall, planInstall } from '../lib/install.mjs';
-import config from '../kit.config.mjs';
+import rawConfig from '../kit.config.mjs';
+import { resolveConfig } from '../lib/frameworks.mjs';
+
+const config = resolveConfig(rawConfig, 'vue');
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = () => mkdtempSync(join(tmpdir(), 'kit-bundle-'));
@@ -56,7 +59,7 @@ test('writeBundle replaces an older bundle and refuses a source that lacks a lis
 
 test('installing from the bundle gives the same project as installing from the source', () => {
   const sourceRoot = resolve(home, config.source);
-  const registry = JSON.parse(readFileSync(join(home, 'registry.json'), 'utf8'));
+  const registry = JSON.parse(readFileSync(join(home, 'registry', 'vue.json'), 'utf8'));
   const bundle = tmp();
   writeBundle({ registry, sourceRoot, outDir: bundle });
   const names = registry.items.map((item) => item.name);

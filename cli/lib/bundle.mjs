@@ -1,6 +1,6 @@
 // A published CLI cannot read the starter, so it carries the files it copies. `kit bundle` writes
-// every file `add` can read (item files, barrels, registry files) into `files/` next to registry.json,
-// and the root files `init` writes into `files/_project/`.
+// every file `add` can read (item files, barrels, registry files) into `files/<framework>/` next to the
+// registries, and the root files `init` writes into `files/<framework>/_project/`.
 import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { agentTemplateFiles } from './agents.mjs';

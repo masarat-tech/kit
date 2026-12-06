@@ -1,11 +1,22 @@
 # Installation
 
-How to start a new project with the kit. For an existing Vite + Vue + TypeScript project, start at step 2.
+How to start a new project with the kit, with Vue or React. For an existing Vite + TypeScript project, start at step 2.
 
 ## 1. Create the app
 
-```sh
+::: code-group
+
+```sh [Vue]
 pnpm create vite my-app --template vue-ts
+```
+
+```sh [React]
+pnpm create vite my-app --template react-ts
+```
+
+:::
+
+```sh
 cd my-app
 git init
 pnpm install
@@ -33,18 +44,19 @@ pnpm dlx @masarat-tech/kit init --agent claude
 | --- | --- |
 | `vite.config.ts` | adds the Tailwind plugin and the `@` alias |
 | `tsconfig.app.json` | adds `"@/*": ["./src/*"]` |
-| `src/main.ts` | imports `./css/index.css` |
+| `src/main.ts` (Vue) or `src/main.tsx` (React) | imports `./css/index.css` |
 | `eslint.config.ts`, `.prettierrc`, `.prettierignore` | the kit's lint and format setup, plus the `lint`, `lint:fix`, `format` scripts |
 | `.claude/` (or `.cursor/`, `.agents/`, `.github/`) | rules for your AI agent, see [AI agents](/docs/agents) |
 
-Then remove the Vite template's `import './style.css'` from `src/main.ts`; it restyles the page.
+Then remove the Vite template's own stylesheet import from the entry file (`./style.css` in Vue, `./index.css` in React); it restyles the page.
 
 Options: `--agent claude,cursor,codex,copilot` (any of them), `--hooks` for a pre-commit hook that lints the staged files, `--no-lint` to skip ESLint and Prettier.
 
 ## 4. Wire the app once
 
-```ts
-// src/main.ts
+::: code-group
+
+```ts [Vue: src/main.ts]
 import { createApp } from 'vue';
 import { VueQueryPlugin } from '@tanstack/vue-query';
 import App from './App.vue';
@@ -57,13 +69,39 @@ setupYupLocale();
 createApp(App).use(VueQueryPlugin, { queryClient: createQueryClient() }).mount('#app');
 ```
 
-- `VueQueryPlugin` is needed by tables, infinite lists and uploads. `kit add` reminds you the first time it installs TanStack Query.
+```tsx [React: src/main.tsx]
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { QueryClientProvider } from '@tanstack/react-query';
+import App from './App';
+import './css/index.css';
+import { createQueryClient } from '@/lib/queryClient';
+import { setupYupLocale } from '@/lib/yup';
+
+setupYupLocale();
+
+const queryClient = createQueryClient();
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>
+  </StrictMode>
+);
+```
+
+:::
+
+- `VueQueryPlugin` (Vue) or `QueryClientProvider` (React) is needed by tables, infinite lists and uploads. `kit add` reminds you the first time it installs TanStack Query.
 - `setupYupLocale()` makes yup's own messages use the kit's wording. Pass your translator, `setupYupLocale(t)`, to translate them.
-- If you use toasts, add `<Toaster />` from `@/components` once in `App.vue` (`kit add ui/sonner utils/toast`).
+- If you use toasts, add `<Toaster />` once in `App.vue` (from `@/components`) or `App.tsx` (from `@/components/ui/sonner`), after `kit add ui/sonner utils/toast`.
 
 ## 5. Use a piece
 
-```vue
+::: code-group
+
+```vue [Vue]
 <script setup lang="ts">
   import { useForm } from 'vee-validate';
   import { toTypedSchema } from '@vee-validate/yup';
@@ -85,7 +123,32 @@ createApp(App).use(VueQueryPlugin, { queryClient: createQueryClient() }).mount('
 </template>
 ```
 
-This form uses `@vee-validate/yup`: `pnpm add @vee-validate/yup`.
+```tsx [React]
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as yup from 'yup';
+import { Field } from '@/components/form';
+import { Form } from '@/components/ui/form';
+import { rules } from '@/lib/yup';
+
+const schema = yup.object({ email: rules.email() });
+
+export function Subscribe() {
+  const form = useForm({ resolver: yupResolver(schema), defaultValues: { email: '' } });
+  return (
+    <Form
+      form={form}
+      onSubmit={(values) => fetch('/api/subscribe', { method: 'POST', body: JSON.stringify(values) })}
+    >
+      <Field.Text name="email" label="Email" testId="email" />
+    </Form>
+  );
+}
+```
+
+:::
+
+The Vue form uses `@vee-validate/yup` (`pnpm add @vee-validate/yup`), the React form `@hookform/resolvers` (`pnpm add @hookform/resolvers`).
 
 ```sh
 pnpm dev

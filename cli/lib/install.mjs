@@ -63,7 +63,7 @@ export function planInstall({ registry, names, sourceRoot, targetRoot, srcDir = 
         if (!existsSync(from)) throw new KitError(`Registry lists ${file} but it is missing from the source. Run "kit build".`);
         const to = join(targetSrc, file);
         const raw = readFileSync(from, 'utf8');
-        const text = core && /\.(ts|vue)$/.test(file) ? rewriteToPackage(raw, core, file) : raw;
+        const text = core && /\.(ts|tsx|vue)$/.test(file) ? rewriteToPackage(raw, core, file) : raw;
         const status = !existsSync(to) ? 'new' : sameContent(text, to) ? 'identical' : 'differs';
         return { item: item.name, file, from, to, status, text };
       })
@@ -80,6 +80,7 @@ export function planInstall({ registry, names, sourceRoot, targetRoot, srcDir = 
   const npm = [...new Set(items.flatMap((i) => i.dependencies))].sort();
 
   return {
+    framework: registry.framework ?? null,
     items,
     files,
     core,
@@ -116,7 +117,7 @@ export function barrelLines({ sourceRoot, barrel, installed }) {
   const dir = posix.dirname(barrel);
   const resolves = (spec) => {
     const base = posix.normalize(posix.join(dir, spec));
-    return [base, `${base}.ts`, `${base}.vue`, `${base}/index.ts`].some((candidate) => installed.has(candidate));
+    return [base, `${base}.ts`, `${base}.tsx`, `${base}.vue`, `${base}/index.ts`, `${base}/index.tsx`].some((candidate) => installed.has(candidate));
   };
   return [...text.matchAll(EXPORT_STATEMENT)].filter((match) => resolves(match[1])).map((match) => match[0].trim());
 }
@@ -141,7 +142,7 @@ export function applyInstall(plan, { sourceRoot, targetRoot, srcDir = 'src', ove
     writeFileSync(entry.to, entry.text);
   }
 
-  if (!dryRun) recordInstalled(targetRoot, plan.files, { overwrite: replaces });
+  if (!dryRun) recordInstalled(targetRoot, plan.files, { overwrite: replaces, framework: plan.framework });
 
   const installed = new Set(plan.files.map((f) => f.file));
   const targetSrc = join(targetRoot, srcDir);

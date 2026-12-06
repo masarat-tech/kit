@@ -26,7 +26,7 @@ Installing the packages they need with pnpm:
 ```
 
 1. **Files.** The button and what it uses (`icon`, `cn()` in `utils/index`) land in `src/`, at the same paths as in the kit.
-2. **Barrels.** Export lines go into `src/components/index.ts` (and `src/composables/index.ts` for composables), so you import from `@/components`. Form fields also get their entry in the `Field` object (`src/components/form/index.ts`).
+2. **Barrels.** Export lines go into `src/components/index.ts` (and `src/composables/index.ts` for Vue composables, `src/hooks/index.ts` for React hooks), so you import from `@/components`. Form fields also get their entry in the `Field` object (`src/components/form/index.ts`).
 3. **Packages.** Installed with your package manager (from `packageManager` in `package.json`, else your lockfile), at the versions the kit was tested with. With pnpm, the kit first approves the one install script its packages need (`vue-demi: true` under `allowBuilds` in `pnpm-workspace.yaml`), keeping the approvals you already have.
 4. **Lock.** Every file is recorded in `kit.lock.json`.
 
@@ -58,7 +58,7 @@ Most pieces work as soon as they are added. A few need one line at startup, and 
 
 | Piece | Setup |
 | --- | --- |
-| tables, infinite lists, uploads | `app.use(VueQueryPlugin, { queryClient: createQueryClient() })` |
-| `useDataTable`, `useDataInfiniteScroll` | `configureTable({ fetcher })` from `@/lib/table`: how to fetch a page from your backend |
+| tables, infinite lists, uploads | Vue: `app.use(VueQueryPlugin, { queryClient: createQueryClient() })`. React: `<QueryClientProvider client={createQueryClient()}>` around the app |
+| `useDataTable`, `useDataInfiniteScroll` (the same in Vue and React) | `configureTable({ fetcher })` from `@/lib/table`: how to fetch a page from your backend |
 | `Field.ImageUpload`, `Field.FileUpload` | `configureUpload({ uploader })` from `@/lib/upload`: where files go |
-| `utils/toast` | `<Toaster />` once in `App.vue` |
+| `utils/toast` | `<Toaster />` once in `App.vue` or `App.tsx` |

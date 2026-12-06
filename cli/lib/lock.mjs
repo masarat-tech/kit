@@ -12,29 +12,31 @@ export const hashText = (text) => createHash('sha256').update(text.replace(/\r\n
 const hashFile = (path) => hashText(readFileSync(path, 'utf8'));
 
 /**
- * `files`: src files by path under src/. `project`: files outside src/ (agent rules, lint config) by
- * path from the project root, each `{ hash, kind }`. `agents`: the agents `kit init --agent` set up.
+ * `framework`: the kit (vue or react) the project uses, once `kit init` or `kit add` ran.
+ * `files`: src files by path under src/. `project`: files outside src/ (agent rules, lint config)
+ * by path from the project root, each `{ hash, kind }`. `agents`: the agents `kit init --agent` set up.
  */
 export function readLock(targetRoot) {
   const file = join(targetRoot, LOCK_FILE);
-  if (!existsSync(file)) return { version: 1, files: {}, project: {}, agents: [] };
+  if (!existsSync(file)) return { version: 1, framework: null, files: {}, project: {}, agents: [] };
   const lock = JSON.parse(readFileSync(file, 'utf8'));
-  return { version: 1, files: lock.files ?? {}, project: lock.project ?? {}, agents: lock.agents ?? [] };
+  return { version: 1, framework: lock.framework ?? null, files: lock.files ?? {}, project: lock.project ?? {}, agents: lock.agents ?? [] };
 }
 
 const sorted = (object) => Object.fromEntries(Object.entries(object).sort(([a], [b]) => a.localeCompare(b)));
 
 export function writeLock(targetRoot, lock) {
-  const out = { version: 1, files: sorted(lock.files) };
+  const out = { version: 1, ...(lock.framework ? { framework: lock.framework } : {}), files: sorted(lock.files) };
   if (lock.agents?.length) out.agents = [...lock.agents].sort();
   if (Object.keys(lock.project ?? {}).length) out.project = sorted(lock.project);
   writeFileSync(join(targetRoot, LOCK_FILE), JSON.stringify(out, null, 2) + '\n');
 }
 
 /** Records the files `add` wrote or found identical. A file you changed and kept is not recorded. */
-export function recordInstalled(targetRoot, entries, { overwrite }) {
+export function recordInstalled(targetRoot, entries, { overwrite, framework = null }) {
   const replaces = typeof overwrite === 'function' ? overwrite : () => overwrite;
   const lock = readLock(targetRoot);
+  if (framework) lock.framework = framework;
   for (const entry of entries) {
     if (entry.status === 'differs' && !replaces(entry)) continue;
     lock.files[entry.file] = hashText(entry.text);

@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import config from '../kit.config.mjs';
+import rawConfig from '../kit.config.mjs';
+import { resolveConfig } from '../lib/frameworks.mjs';
+
+const config = resolveConfig(rawConfig, 'vue');
 
 // Tailwind drops a colour class whose token does not exist, silently: the element just loses its
 // colour. This fails instead, for every colour class in the components the kit ships.
@@ -11,7 +14,7 @@ import config from '../kit.config.mjs';
 // Read from the starter, the files the registry ships (what `kit build` would bundle).
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = resolve(home, config.source);
-const registry = JSON.parse(readFileSync(join(home, 'registry.json'), 'utf8'));
+const registry = JSON.parse(readFileSync(join(home, 'registry', 'vue.json'), 'utf8'));
 const shipped = registry.items.flatMap((item) => item.files);
 const read = (file) => readFileSync(join(source, file), 'utf8');
 

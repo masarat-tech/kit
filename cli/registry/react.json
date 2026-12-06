@@ -1,37 +1,36 @@
 {
   "version": 1,
   "packages": {
-    "@formkit/auto-animate": "0.9.0",
-    "@iconify-json/hugeicons": "1.2.28",
+    "@formkit/auto-animate": "0.11.0",
+    "@hookform/resolvers": "7.0.10",
+    "@iconify-json/hugeicons": "1.2.36",
     "@iconify/tailwind4": "1.2.3",
-    "@internationalized/date": "3.12.2",
-    "@tailwindcss/vite": "4.3.0",
-    "@tanstack/vue-query": "5.100.14",
-    "@tanstack/vue-table": "8.21.3",
-    "@tiptap/extension-link": "3.30.1",
-    "@tiptap/extension-placeholder": "3.30.1",
-    "@tiptap/extension-underline": "3.30.1",
-    "@tiptap/starter-kit": "3.30.1",
-    "@tiptap/vue-3": "3.30.1",
-    "@unovis/ts": "1.7.1",
-    "@unovis/vue": "1.7.1",
-    "@vee-validate/yup": "4.15.1",
-    "@vueuse/core": "14.3.0",
-    "axios": "1.16.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-table": "8.21.3",
+    "@tiptap/extension-placeholder": "3.35.1",
+    "@tiptap/react": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "@unovis/react": "1.8.1",
+    "@unovis/ts": "1.8.1",
+    "axios": "1.21.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
-    "dayjs": "1.11.21",
-    "libphonenumber-js": "1.13.7",
-    "reka-ui": "2.9.8",
-    "tailwind-merge": "3.6.0",
-    "tailwindcss": "4.3.0",
+    "cmdk": "1.1.1",
+    "dayjs": "1.11.23",
+    "input-otp": "1.5.0",
+    "libphonenumber-js": "1.13.17",
+    "radix-ui": "1.8.1",
+    "react": "19.3.1",
+    "react-advanced-cropper": "0.20.1",
+    "react-day-picker": "10.0.2",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.92.0",
+    "react-router": "8.5.3",
+    "sonner": "2.0.8",
+    "tailwind-merge": "3.7.3",
+    "tailwindcss": "4.3.5",
     "tw-animate-css": "1.4.0",
-    "vee-validate": "4.15.1",
-    "vue": "3.5.35",
-    "vue-advanced-cropper": "2.8.9",
-    "vue-input-otp": "0.3.2",
-    "vue-router": "5.1.0",
-    "vue-sonner": "2.0.9",
     "yup": "1.7.1"
   },
   "tooling": [
@@ -68,219 +67,18 @@
   },
   "items": [
     {
-      "name": "composables/tableHelpers",
-      "type": "composable",
-      "description": "Which table state to show (loading, error, rows, empty) and page navigation helpers.",
-      "files": [
-        "composables/tableHelpers.ts"
-      ],
-      "dependencies": [
-        "vue"
-      ],
-      "registryDependencies": [
-        "composables/types",
-        "lib/table"
-      ],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/types",
-      "type": "composable",
-      "description": "Types of the table and infinite-scroll composables.",
-      "files": [
-        "composables/types.ts"
-      ],
-      "dependencies": [
-        "@tanstack/vue-query",
-        "vue"
-      ],
-      "registryDependencies": [
-        "lib/table"
-      ],
-      "barrels": [
-        "composables/index.ts"
-      ],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/useDarkTheme",
-      "type": "composable",
-      "description": "The light/dark choice, saved, following the device until the user picks one.",
-      "files": [
-        "composables/useDarkTheme.ts"
-      ],
-      "dependencies": [
-        "@vueuse/core",
-        "vue"
-      ],
-      "registryDependencies": [],
-      "barrels": [
-        "composables/index.ts"
-      ],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/useDataInfiniteScroll",
-      "type": "composable",
-      "description": "An infinite-scroll list over TanStack Query, for any backend pagination.",
-      "files": [
-        "composables/useDataInfiniteScroll.ts"
-      ],
-      "dependencies": [
-        "@tanstack/vue-query",
-        "vue"
-      ],
-      "registryDependencies": [
-        "composables/tableHelpers",
-        "composables/types",
-        "composables/useTableState",
-        "lib/table"
-      ],
-      "barrels": [
-        "composables/index.ts"
-      ],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/useDataTable",
-      "type": "composable",
-      "description": "A paginated table over TanStack Query, for any backend pagination.",
-      "files": [
-        "composables/useDataTable.ts"
-      ],
-      "dependencies": [
-        "@tanstack/vue-query",
-        "vue"
-      ],
-      "registryDependencies": [
-        "composables/tableHelpers",
-        "composables/types",
-        "composables/useTableState",
-        "lib/table"
-      ],
-      "barrels": [
-        "composables/index.ts"
-      ],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/useDialog",
-      "type": "composable",
-      "description": "Open/close state for a dialog.",
-      "files": [
-        "composables/useDialog.ts"
-      ],
-      "dependencies": [
-        "vue"
-      ],
-      "registryDependencies": [],
-      "barrels": [
-        "composables/index.ts"
-      ],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/useFormMedia",
-      "type": "composable",
-      "description": "Turns media field values into what the API expects on submit.",
-      "files": [
-        "composables/useFormMedia.ts"
-      ],
-      "dependencies": [
-        "vue"
-      ],
-      "registryDependencies": [
-        "composables/useUploadImage",
-        "types/media",
-        "utils/media"
-      ],
-      "barrels": [
-        "composables/index.ts"
-      ],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/useNetwork",
-      "type": "composable",
-      "description": "Online/offline state, with a callback when the connection drops.",
-      "files": [
-        "composables/useNetwork.ts"
-      ],
-      "dependencies": [
-        "vue"
-      ],
-      "registryDependencies": [],
-      "barrels": [
-        "composables/index.ts"
-      ],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/useTableState",
-      "type": "composable",
-      "description": "Page, limit, sort, search and filters of a table, kept in one place.",
-      "files": [
-        "composables/useTableState.ts"
-      ],
-      "dependencies": [
-        "@vueuse/core",
-        "vue"
-      ],
-      "registryDependencies": [
-        "composables/types",
-        "lib/table"
-      ],
-      "barrels": [],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/useUploadImage",
-      "type": "composable",
-      "description": "A mutation that uploads files with the project uploader.",
-      "files": [
-        "composables/useUploadImage.ts"
-      ],
-      "dependencies": [
-        "@tanstack/vue-query"
-      ],
-      "registryDependencies": [
-        "lib/upload",
-        "utils/apiError",
-        "utils/toast"
-      ],
-      "barrels": [
-        "composables/index.ts"
-      ],
-      "appDependencies": []
-    },
-    {
-      "name": "composables/useVirtualScroll",
-      "type": "composable",
-      "description": "Renders only the visible rows of a long list.",
-      "files": [
-        "composables/useVirtualScroll.ts"
-      ],
-      "dependencies": [
-        "vue"
-      ],
-      "registryDependencies": [],
-      "barrels": [
-        "composables/index.ts"
-      ],
-      "appDependencies": []
-    },
-    {
       "name": "confirm-dialog",
       "type": "component",
       "description": "A yes/no dialog for destructive or important actions, with a loading state while it runs.",
       "files": [
-        "components/confirm-dialog/ConfirmDialog.vue"
+        "components/confirm-dialog/ConfirmDialog.tsx",
+        "components/confirm-dialog/index.ts"
       ],
       "dependencies": [
-        "vue"
+        "react"
       ],
       "registryDependencies": [
+        "hooks/useControllableState",
         "icon",
         "ui/button",
         "ui/dialog",
@@ -308,14 +106,15 @@
       "type": "component",
       "description": "Text with a copy button that shows a tick only when the copy worked.",
       "files": [
-        "components/CopyText.vue"
+        "components/CopyText.tsx"
       ],
       "dependencies": [
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "icon",
-        "utils/clipboard"
+        "utils/clipboard",
+        "utils/index"
       ],
       "barrels": [
         "components/index.ts"
@@ -395,23 +194,26 @@
       "type": "component",
       "description": "Paginated and infinite-scroll tables over TanStack Table, with sorting, row clicks and a pagination footer.",
       "files": [
-        "components/data-table/InfiniteScrollTable.vue",
-        "components/data-table/Table.vue",
-        "components/data-table/TableHead.vue",
-        "components/data-table/TablePagination.vue",
-        "components/data-table/TableRow.vue",
+        "components/data-table/DataTableBody.tsx",
+        "components/data-table/InfiniteScrollTable.tsx",
+        "components/data-table/Table.tsx",
+        "components/data-table/TableHead.tsx",
+        "components/data-table/TablePagination.tsx",
+        "components/data-table/TableRow.tsx",
         "components/data-table/columnMeta.ts",
+        "components/data-table/index.ts",
         "components/data-table/labels.ts",
         "components/data-table/useDataTableState.ts",
         "components/data-table/useTableRowClick.ts"
       ],
       "dependencies": [
-        "@tanstack/vue-table",
-        "@vueuse/core",
-        "vue"
+        "@tanstack/react-table",
+        "react"
       ],
       "registryDependencies": [
         "constants/testIds",
+        "hooks/types",
+        "hooks/useInfiniteScroll",
         "icon",
         "lib/table",
         "placeholders",
@@ -433,11 +235,12 @@
       "type": "component",
       "description": "A name with its logo, or the first two letters of the name when there is no logo.",
       "files": [
-        "components/EntityAvatar.vue"
+        "components/EntityAvatar.tsx"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "ui/avatar"
+        "ui/avatar",
+        "utils/index"
       ],
       "barrels": [
         "components/index.ts"
@@ -449,10 +252,10 @@
       "type": "component",
       "description": "Catches a render error in its children and shows a fallback instead of a blank page.",
       "files": [
-        "components/ErrorBoundary.vue"
+        "components/ErrorBoundary.tsx"
       ],
       "dependencies": [
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "placeholders"
@@ -467,15 +270,19 @@
       "type": "component",
       "description": "A dialog that hosts a form: submit, cancel, and a loading state while it saves.",
       "files": [
-        "components/form-dialog/FormDialog.vue"
+        "components/form-dialog/FormDialog.tsx",
+        "components/form-dialog/index.ts"
       ],
       "dependencies": [
         "@formkit/auto-animate",
-        "vue"
+        "react",
+        "react-hook-form"
       ],
       "registryDependencies": [
+        "hooks/useControllableState",
         "ui/button",
         "ui/dialog",
+        "ui/form",
         "utils/index"
       ],
       "barrels": [
@@ -486,16 +293,15 @@
     {
       "name": "form/checkbox",
       "type": "component",
-      "description": "A checkbox field with label, hint and validation message (vee-validate name or v-model).",
+      "description": "A checkbox field with label, hint and validation message (react-hook-form name or value).",
       "files": [
-        "components/form/checkbox/BaseCheckbox.vue",
-        "components/form/checkbox/Checkbox.vue",
+        "components/form/checkbox/BaseCheckbox.tsx",
+        "components/form/checkbox/Checkbox.tsx",
         "components/form/checkbox/types.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
         "class-variance-authority",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "form/shared",
@@ -511,20 +317,19 @@
       "type": "component",
       "description": "A group of checkboxes whose value is the array of checked options.",
       "files": [
-        "components/form/checkbox-group/BaseCheckboxGroup.vue",
-        "components/form/checkbox-group/CheckboxGroup.vue",
-        "components/form/checkbox-group/index.ts",
-        "components/form/checkbox-group/types.ts"
+        "components/form/checkbox-group/BaseCheckboxGroup.tsx",
+        "components/form/checkbox-group/CheckboxGroup.tsx",
+        "components/form/checkbox-group/types.ts",
+        "components/form/checkbox-group/variants.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "class-variance-authority",
-        "vue"
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "form/checkbox",
         "form/shared",
-        "form/types"
+        "form/types",
+        "utils/index"
       ],
       "barrels": [],
       "appDependencies": []
@@ -534,15 +339,14 @@
       "type": "component",
       "description": "A date field with a calendar popover.",
       "files": [
-        "components/form/date-picker/BaseDatePicker.vue",
-        "components/form/date-picker/DatePicker.vue",
+        "components/form/date-picker/BaseDatePicker.tsx",
+        "components/form/date-picker/DatePicker.tsx",
+        "components/form/date-picker/toLocalDate.ts",
         "components/form/date-picker/types.ts"
       ],
       "dependencies": [
-        "@internationalized/date",
-        "@vueuse/core",
         "dayjs",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "form/shared",
@@ -554,9 +358,7 @@
         "ui/popover",
         "utils/index"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -564,23 +366,20 @@
       "type": "component",
       "description": "A rich text field (Tiptap) with a toolbar.",
       "files": [
-        "components/form/editor/BaseEditor.vue",
-        "components/form/editor/Editor.vue",
-        "components/form/editor/EditorSkeleton.vue",
-        "components/form/editor/EditorToolbar.vue",
+        "components/form/editor/BaseEditor.tsx",
+        "components/form/editor/Editor.tsx",
+        "components/form/editor/EditorSkeleton.tsx",
+        "components/form/editor/EditorToolbar.tsx",
         "components/form/editor/editor.css",
-        "components/form/editor/index.ts",
         "components/form/editor/labels.ts",
         "components/form/editor/toolbarItems.ts",
         "components/form/editor/types.ts"
       ],
       "dependencies": [
-        "@tiptap/extension-link",
         "@tiptap/extension-placeholder",
-        "@tiptap/extension-underline",
+        "@tiptap/react",
         "@tiptap/starter-kit",
-        "@tiptap/vue-3",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "form/shared",
@@ -594,9 +393,7 @@
         "utils/index",
         "utils/labels"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -604,15 +401,16 @@
       "type": "component",
       "description": "A file field that uploads through the project uploader and holds the uploaded media.",
       "files": [
-        "components/form/file-upload/BaseFileUpload.vue",
-        "components/form/file-upload/FileUpload.vue",
-        "components/form/file-upload/FileUploadItem.vue",
-        "components/form/file-upload/FileUploadSkeleton.vue",
+        "components/form/file-upload/BaseFileUpload.tsx",
+        "components/form/file-upload/FileUpload.tsx",
+        "components/form/file-upload/FileUploadItem.tsx",
+        "components/form/file-upload/FileUploadSkeleton.tsx",
         "components/form/file-upload/labels.ts",
-        "components/form/file-upload/types.ts"
+        "components/form/file-upload/types.ts",
+        "components/form/file-upload/useFileList.ts"
       ],
       "dependencies": [
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "form/shared",
@@ -624,12 +422,9 @@
         "utils/format",
         "utils/index",
         "utils/labels",
-        "utils/media",
         "utils/toast"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -637,18 +432,19 @@
       "type": "component",
       "description": "An image field with cropping and upload, holding the uploaded media.",
       "files": [
-        "components/form/image-upload/BaseImageUpload.vue",
-        "components/form/image-upload/ImageCropperDialog.vue",
-        "components/form/image-upload/ImageUpload.vue",
-        "components/form/image-upload/ImageUploadBlock.vue",
-        "components/form/image-upload/ImageUploadHorizontal.vue",
-        "components/form/image-upload/ImageUploadSkeleton.vue",
+        "components/form/image-upload/BaseImageUpload.tsx",
+        "components/form/image-upload/ImageCropperDialog.tsx",
+        "components/form/image-upload/ImageUpload.tsx",
+        "components/form/image-upload/ImageUploadBlock.tsx",
+        "components/form/image-upload/ImageUploadHorizontal.tsx",
+        "components/form/image-upload/ImageUploadSkeleton.tsx",
         "components/form/image-upload/labels.ts",
-        "components/form/image-upload/types.ts"
+        "components/form/image-upload/types.ts",
+        "components/form/image-upload/useImageMedia.ts"
       ],
       "dependencies": [
-        "vue",
-        "vue-advanced-cropper"
+        "react",
+        "react-advanced-cropper"
       ],
       "registryDependencies": [
         "constants/testIds",
@@ -664,9 +460,7 @@
         "utils/media",
         "utils/toast"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -674,28 +468,26 @@
       "type": "component",
       "description": "A select that loads its options page by page as the list scrolls.",
       "files": [
-        "components/form/infinite-scroll-select/BaseInfiniteScrollSelect.vue",
-        "components/form/infinite-scroll-select/InfiniteScrollSelect.vue",
-        "components/form/infinite-scroll-select/InfiniteScrollSelectSkeleton.vue",
+        "components/form/infinite-scroll-select/BaseInfiniteScrollSelect.tsx",
+        "components/form/infinite-scroll-select/InfiniteScrollSelect.tsx",
+        "components/form/infinite-scroll-select/InfiniteScrollSelectSkeleton.tsx",
         "components/form/infinite-scroll-select/types.ts"
       ],
       "dependencies": [
-        "@tanstack/vue-query",
-        "reka-ui",
-        "vue"
+        "@tanstack/react-query",
+        "react"
       ],
       "registryDependencies": [
-        "composables/useDataInfiniteScroll",
         "form/shared",
         "form/types",
+        "hooks/useDataInfiniteScroll",
         "icon",
         "infinite-scroll",
         "ui/combobox",
-        "ui/skeleton"
+        "ui/skeleton",
+        "utils/index"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -703,26 +495,29 @@
       "type": "component",
       "description": "A colour field with a picker and a copyable hex value.",
       "files": [
-        "components/form/input-color/BaseInputColor.vue",
-        "components/form/input-color/ColorDefaultVariant.vue",
-        "components/form/input-color/ColorPalettePopover.vue",
-        "components/form/input-color/ColorPopoverContent.vue",
-        "components/form/input-color/ColorSwatchVariant.vue",
-        "components/form/input-color/ColorWheelVariant.vue",
-        "components/form/input-color/CustomColorPicker.vue",
-        "components/form/input-color/InputColor.vue",
-        "components/form/input-color/colorFieldContext.ts",
+        "components/form/input-color/BaseInputColor.tsx",
+        "components/form/input-color/ColorDefaultVariant.tsx",
+        "components/form/input-color/ColorPalettePopover.tsx",
+        "components/form/input-color/ColorPopoverContent.tsx",
+        "components/form/input-color/ColorSwatchVariant.tsx",
+        "components/form/input-color/ColorWheelVariant.tsx",
+        "components/form/input-color/CustomColorPicker.tsx",
+        "components/form/input-color/EyeDropperOverlay.tsx",
+        "components/form/input-color/HexInput.tsx",
+        "components/form/input-color/InputColor.tsx",
+        "components/form/input-color/colorFieldState.ts",
+        "components/form/input-color/colorFieldView.ts",
         "components/form/input-color/colorUtils.ts",
         "components/form/input-color/constants.ts",
         "components/form/input-color/index.ts",
         "components/form/input-color/labels.ts",
         "components/form/input-color/types.ts",
-        "components/form/input-color/useColorField.ts",
-        "components/form/input-color/useInPageEyeDropper.ts"
+        "components/form/input-color/useInPageEyeDropper.ts",
+        "components/form/input-color/usePointerDrag.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "vue"
+        "react",
+        "react-dom"
       ],
       "registryDependencies": [
         "form/shared",
@@ -734,9 +529,7 @@
         "utils/index",
         "utils/labels"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -744,14 +537,11 @@
       "type": "component",
       "description": "A number field with steppers and locale formatting.",
       "files": [
-        "components/form/input-number/BaseInputNumber.vue",
-        "components/form/input-number/InputNumber.vue",
+        "components/form/input-number/BaseInputNumber.tsx",
+        "components/form/input-number/InputNumber.tsx",
         "components/form/input-number/types.ts"
       ],
-      "dependencies": [
-        "@vueuse/core",
-        "vue"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "form/shared",
         "form/types",
@@ -759,9 +549,7 @@
         "ui/number-field",
         "utils/index"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -769,14 +557,12 @@
       "type": "component",
       "description": "A one-time-code field, one box per digit.",
       "files": [
-        "components/form/input-otp/BaseInputOtp.vue",
-        "components/form/input-otp/InputOtp.vue",
+        "components/form/input-otp/BaseInputOtp.tsx",
+        "components/form/input-otp/InputOtp.tsx",
         "components/form/input-otp/types.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "vue",
-        "vue-input-otp"
+        "input-otp"
       ],
       "registryDependencies": [
         "form/shared",
@@ -791,23 +577,19 @@
       "type": "component",
       "description": "A password field with a show/hide toggle.",
       "files": [
-        "components/form/input-password/BaseInputPassword.vue",
-        "components/form/input-password/InputPassword.vue",
+        "components/form/input-password/BaseInputPassword.tsx",
+        "components/form/input-password/InputPassword.tsx",
         "components/form/input-password/types.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "form/input-text",
         "form/shared",
-        "form/types",
         "icon"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -815,13 +597,12 @@
       "type": "component",
       "description": "A text field with label, hint, icons and validation message.",
       "files": [
-        "components/form/input-text/BaseInputText.vue",
-        "components/form/input-text/InputText.vue",
+        "components/form/input-text/BaseInputText.tsx",
+        "components/form/input-text/InputText.tsx",
         "components/form/input-text/types.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "form/shared",
@@ -830,9 +611,7 @@
         "ui/input",
         "utils/index"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -840,8 +619,8 @@
       "type": "component",
       "description": "A form split into steps, with per-step validation and optional saved progress.",
       "files": [
-        "components/form/multi-step-form/MultiStepForm.vue",
-        "components/form/multi-step-form/StepIndicator.vue",
+        "components/form/multi-step-form/MultiStepForm.tsx",
+        "components/form/multi-step-form/StepIndicator.tsx",
         "components/form/multi-step-form/index.ts",
         "components/form/multi-step-form/persistence.ts",
         "components/form/multi-step-form/types.ts",
@@ -849,9 +628,9 @@
       ],
       "dependencies": [
         "@formkit/auto-animate",
-        "@vee-validate/yup",
-        "vee-validate",
-        "vue",
+        "@hookform/resolvers",
+        "react",
+        "react-hook-form",
         "yup"
       ],
       "registryDependencies": [
@@ -862,9 +641,7 @@
         "utils/labels",
         "utils/media"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -872,14 +649,16 @@
       "type": "component",
       "description": "A phone field with a country picker, validated with libphonenumber.",
       "files": [
-        "components/form/phone/BasePhoneInput.vue",
-        "components/form/phone/PhoneInput.vue",
+        "components/form/phone/BasePhoneInput.tsx",
+        "components/form/phone/CountryPicker.tsx",
+        "components/form/phone/PhoneInput.tsx",
+        "components/form/phone/countryMatch.ts",
         "components/form/phone/labels.ts",
         "components/form/phone/types.ts"
       ],
       "dependencies": [
         "libphonenumber-js",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "form/shared",
@@ -891,9 +670,7 @@
         "utils/index",
         "utils/labels"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -901,17 +678,15 @@
       "type": "component",
       "description": "A single radio option field.",
       "files": [
-        "components/form/radio/BaseRadio.vue",
-        "components/form/radio/Radio.vue",
+        "components/form/radio/Radio.tsx",
         "components/form/radio/types.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
+        "form/radio-group",
         "form/shared",
-        "form/types",
         "ui/radio-group",
         "utils/index"
       ],
@@ -923,15 +698,14 @@
       "type": "component",
       "description": "A group of radio options whose value is the chosen option.",
       "files": [
-        "components/form/radio-group/BaseRadioGroup.vue",
-        "components/form/radio-group/RadioGroup.vue",
-        "components/form/radio-group/index.ts",
-        "components/form/radio-group/types.ts"
+        "components/form/radio-group/BaseRadioGroup.tsx",
+        "components/form/radio-group/RadioGroup.tsx",
+        "components/form/radio-group/types.ts",
+        "components/form/radio-group/variants.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
         "class-variance-authority",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "form/shared",
@@ -947,13 +721,10 @@
       "type": "component",
       "description": "A select field over a static list of options.",
       "files": [
-        "components/form/select/Select.vue",
+        "components/form/select/Select.tsx",
         "components/form/select/types.ts"
       ],
-      "dependencies": [
-        "reka-ui",
-        "vue"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "form/shared",
         "form/types",
@@ -967,27 +738,24 @@
       "type": "component",
       "description": "What every field is built on: the field shell, the value model and the field id.",
       "files": [
-        "components/form/shared/FieldShell.vue",
+        "components/form/shared/FieldShell.tsx",
         "components/form/shared/allowedTypesLabel.ts",
         "components/form/shared/fileTypes.ts",
         "components/form/shared/fileValidation.ts",
         "components/form/shared/index.ts",
+        "components/form/shared/lazyField.tsx",
         "components/form/shared/mediaDisplay.ts",
-        "components/form/shared/types.ts",
-        "components/form/shared/useBaseSlots.ts",
-        "components/form/shared/useFieldId.ts",
+        "components/form/shared/sameValue.ts",
         "components/form/shared/useFieldModel.ts",
         "components/form/shared/useObjectUrls.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "vee-validate",
-        "vue"
+        "react",
+        "react-hook-form"
       ],
       "registryDependencies": [
         "form/types",
         "types/media",
-        "ui/form",
         "ui/label",
         "utils/index",
         "utils/labels"
@@ -1000,18 +768,17 @@
       "type": "component",
       "description": "A switch (toggle) field.",
       "files": [
-        "components/form/switch/BaseSwitch.vue",
-        "components/form/switch/Switch.vue",
+        "components/form/switch/BaseSwitch.tsx",
+        "components/form/switch/Switch.tsx",
         "components/form/switch/types.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
         "class-variance-authority",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
+        "form/checkbox",
         "form/shared",
-        "form/types",
         "ui/switch",
         "utils/index"
       ],
@@ -1023,14 +790,10 @@
       "type": "component",
       "description": "A field that holds a list of free-text tags.",
       "files": [
-        "components/form/tags-input/BaseTagsInput.vue",
-        "components/form/tags-input/TagsInput.vue",
+        "components/form/tags-input/TagsInput.tsx",
         "components/form/tags-input/types.ts"
       ],
-      "dependencies": [
-        "@vueuse/core",
-        "vue"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "form/shared",
         "form/types",
@@ -1044,13 +807,12 @@
       "type": "component",
       "description": "A multi-line text field.",
       "files": [
-        "components/form/textarea/TextAreaWithMedia.vue",
-        "components/form/textarea/Textarea.vue",
+        "components/form/textarea/TextAreaWithMedia.tsx",
+        "components/form/textarea/Textarea.tsx",
         "components/form/textarea/types.ts"
       ],
       "dependencies": [
-        "vee-validate",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "form/file-upload",
@@ -1063,13 +825,9 @@
         "ui/textarea",
         "utils/format",
         "utils/index",
-        "utils/labels",
-        "utils/media",
-        "utils/toast"
+        "utils/labels"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -1080,10 +838,242 @@
         "components/form/types.ts"
       ],
       "dependencies": [
-        "vue"
+        "react"
       ],
       "registryDependencies": [],
       "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/tableHelpers",
+      "type": "hook",
+      "description": "Which table state to show (loading, error, rows, empty) and page navigation helpers.",
+      "files": [
+        "hooks/tableHelpers.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "hooks/types",
+        "lib/table"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/types",
+      "type": "hook",
+      "description": "Types of the table and infinite-scroll hooks.",
+      "files": [
+        "hooks/types.ts"
+      ],
+      "dependencies": [
+        "@tanstack/react-query"
+      ],
+      "registryDependencies": [
+        "lib/table"
+      ],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useControllableState",
+      "type": "hook",
+      "description": "State a parent may own (value + onChange) or leave to the component (defaultValue).",
+      "files": [
+        "hooks/useControllableState.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useDarkTheme",
+      "type": "hook",
+      "description": "The light/dark choice, saved, following the device until the user picks one.",
+      "files": [
+        "hooks/useDarkTheme.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useDataInfiniteScroll",
+      "type": "hook",
+      "description": "An infinite-scroll list over TanStack Query, for any backend pagination.",
+      "files": [
+        "hooks/useDataInfiniteScroll.ts"
+      ],
+      "dependencies": [
+        "@tanstack/react-query",
+        "react"
+      ],
+      "registryDependencies": [
+        "hooks/tableHelpers",
+        "hooks/types",
+        "hooks/useTableState",
+        "lib/table"
+      ],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useDataTable",
+      "type": "hook",
+      "description": "A paginated table over TanStack Query, for any backend pagination.",
+      "files": [
+        "hooks/useDataTable.ts"
+      ],
+      "dependencies": [
+        "@tanstack/react-query",
+        "react"
+      ],
+      "registryDependencies": [
+        "hooks/tableHelpers",
+        "hooks/types",
+        "hooks/useTableState",
+        "lib/table"
+      ],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useDialog",
+      "type": "hook",
+      "description": "Open/close state for a dialog.",
+      "files": [
+        "hooks/useDialog.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useFormMedia",
+      "type": "hook",
+      "description": "Turns media field values into what the API expects on submit.",
+      "files": [
+        "hooks/useFormMedia.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "hooks/useUploadImage",
+        "types/media",
+        "utils/media"
+      ],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useInfiniteScroll",
+      "type": "hook",
+      "description": "Calls back when an element scrolls near its end, to load the next page.",
+      "files": [
+        "hooks/useInfiniteScroll.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useNetwork",
+      "type": "hook",
+      "description": "Online/offline state, with a callback when the connection drops.",
+      "files": [
+        "hooks/useNetwork.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useTableState",
+      "type": "hook",
+      "description": "Page, limit, sort, search and filters of a table, kept in one place.",
+      "files": [
+        "hooks/useTableState.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "hooks/types",
+        "lib/table"
+      ],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useUploadImage",
+      "type": "hook",
+      "description": "A mutation that uploads files with the project uploader.",
+      "files": [
+        "hooks/useUploadImage.ts"
+      ],
+      "dependencies": [
+        "@tanstack/react-query"
+      ],
+      "registryDependencies": [
+        "lib/upload",
+        "utils/apiError",
+        "utils/toast"
+      ],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useVirtualScroll",
+      "type": "hook",
+      "description": "Renders only the visible rows of a long list.",
+      "files": [
+        "hooks/useVirtualScroll.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [],
+      "barrels": [
+        "hooks/index.ts"
+      ],
       "appDependencies": []
     },
     {
@@ -1091,12 +1081,13 @@
       "type": "component",
       "description": "An icon from the bundled icon set, by name.",
       "files": [
-        "components/icon/Icon.vue",
-        "components/icon/index.ts"
+        "components/icon/Icon.tsx",
+        "components/icon/index.ts",
+        "components/icon/variants.ts"
       ],
       "dependencies": [
         "class-variance-authority",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "utils/index"
@@ -1111,14 +1102,15 @@
       "type": "component",
       "description": "An image with a placeholder while it loads and when it fails.",
       "files": [
-        "components/image/Image.vue",
+        "components/image/Image.tsx",
+        "components/image/index.ts",
         "components/image/placeholder.ts"
       ],
       "dependencies": [
-        "vue"
+        "react"
       ],
       "registryDependencies": [
-        "composables/useDarkTheme"
+        "hooks/useDarkTheme"
       ],
       "barrels": [
         "components/index.ts"
@@ -1130,14 +1122,15 @@
       "type": "component",
       "description": "Calls a load function when its end scrolls into view.",
       "files": [
-        "components/infinite-scroll/InfiniteScroll.vue"
+        "components/infinite-scroll/InfiniteScroll.tsx",
+        "components/infinite-scroll/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
-        "composables/useVirtualScroll",
+        "hooks/useInfiniteScroll",
+        "hooks/useVirtualScroll",
         "icon",
         "utils/index"
       ],
@@ -1175,7 +1168,7 @@
         "lib/queryClient.ts"
       ],
       "dependencies": [
-        "@tanstack/vue-query"
+        "@tanstack/react-query"
       ],
       "registryDependencies": [],
       "barrels": [],
@@ -1235,10 +1228,14 @@
       "type": "component",
       "description": "The page frame: title, subtitle and content area.",
       "files": [
-        "components/PageWrapper.vue"
+        "components/PageWrapper.tsx"
       ],
-      "dependencies": [],
-      "registryDependencies": [],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
       "barrels": [
         "components/index.ts"
       ],
@@ -1249,12 +1246,13 @@
       "type": "component",
       "description": "Empty, error (inline or full page) and coming-soon states.",
       "files": [
-        "components/placeholders/ComingSoonPlaceholder.vue",
-        "components/placeholders/EmptyPlaceholder.vue",
-        "components/placeholders/ErrorPlaceholder.vue"
+        "components/placeholders/ComingSoonPlaceholder.tsx",
+        "components/placeholders/EmptyPlaceholder.tsx",
+        "components/placeholders/ErrorPlaceholder.tsx",
+        "components/placeholders/index.ts"
       ],
       "dependencies": [
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "constants/testIds",
@@ -1273,10 +1271,14 @@
       "type": "component",
       "description": "A coloured badge for a status.",
       "files": [
-        "components/StatusBadge.vue"
+        "components/StatusBadge.tsx"
       ],
-      "dependencies": [],
-      "registryDependencies": [],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
       "barrels": [
         "components/index.ts"
       ],
@@ -1285,15 +1287,16 @@
     {
       "name": "Tabs",
       "type": "component",
-      "description": "Tabs driven by a v-model or by the route.",
+      "description": "Tabs driven by a value or by the route.",
       "files": [
-        "components/Tabs.vue"
+        "components/Tabs.tsx"
       ],
       "dependencies": [
-        "vue",
-        "vue-router"
+        "react-router"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "utils/index"
+      ],
       "barrels": [
         "components/index.ts"
       ],
@@ -1304,9 +1307,12 @@
       "type": "component",
       "description": "A tooltip around any element.",
       "files": [
-        "components/tooltip/Tooltip.vue"
+        "components/tooltip/Tooltip.tsx",
+        "components/tooltip/index.ts"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "react"
+      ],
       "registryDependencies": [
         "ui/tooltip"
       ],
@@ -1346,16 +1352,12 @@
       "type": "component",
       "description": "Accordion primitive.",
       "files": [
-        "components/ui/accordion/Accordion.vue",
-        "components/ui/accordion/AccordionContent.vue",
-        "components/ui/accordion/AccordionItem.vue",
-        "components/ui/accordion/AccordionTrigger.vue",
+        "components/ui/accordion/Accordion.tsx",
         "components/ui/accordion/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
         "icon",
@@ -1371,15 +1373,12 @@
       "type": "component",
       "description": "Avatar primitive with image and fallback.",
       "files": [
-        "components/ui/avatar/Avatar.vue",
-        "components/ui/avatar/AvatarFallback.vue",
-        "components/ui/avatar/AvatarImage.vue",
+        "components/ui/avatar/Avatar.tsx",
         "components/ui/avatar/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
         "utils/index"
@@ -1394,13 +1393,14 @@
       "type": "component",
       "description": "Button with variants and sizes.",
       "files": [
-        "components/ui/button/Button.vue",
-        "components/ui/button/index.ts"
+        "components/ui/button/Button.tsx",
+        "components/ui/button/index.ts",
+        "components/ui/button/variants.ts"
       ],
       "dependencies": [
         "class-variance-authority",
-        "reka-ui",
-        "vue"
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
         "icon",
@@ -1416,25 +1416,12 @@
       "type": "component",
       "description": "Calendar primitive.",
       "files": [
-        "components/ui/calendar/Calendar.vue",
-        "components/ui/calendar/CalendarCell.vue",
-        "components/ui/calendar/CalendarCellTrigger.vue",
-        "components/ui/calendar/CalendarGrid.vue",
-        "components/ui/calendar/CalendarGridBody.vue",
-        "components/ui/calendar/CalendarGridHead.vue",
-        "components/ui/calendar/CalendarGridRow.vue",
-        "components/ui/calendar/CalendarHeadCell.vue",
-        "components/ui/calendar/CalendarHeader.vue",
-        "components/ui/calendar/CalendarHeading.vue",
-        "components/ui/calendar/CalendarNextButton.vue",
-        "components/ui/calendar/CalendarPrevButton.vue",
+        "components/ui/calendar/Calendar.tsx",
         "components/ui/calendar/index.ts"
       ],
       "dependencies": [
-        "@internationalized/date",
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "react",
+        "react-day-picker"
       ],
       "registryDependencies": [
         "icon",
@@ -1442,9 +1429,7 @@
         "ui/native-select",
         "utils/index"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -1452,17 +1437,11 @@
       "type": "component",
       "description": "Card container with header, content and footer parts.",
       "files": [
-        "components/ui/card/Card.vue",
-        "components/ui/card/CardAction.vue",
-        "components/ui/card/CardContent.vue",
-        "components/ui/card/CardDescription.vue",
-        "components/ui/card/CardFooter.vue",
-        "components/ui/card/CardHeader.vue",
-        "components/ui/card/CardTitle.vue",
+        "components/ui/card/Card.tsx",
         "components/ui/card/index.ts"
       ],
       "dependencies": [
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "utils/index"
@@ -1475,24 +1454,27 @@
       "type": "component",
       "description": "Shared chart parts (container, tooltip, legend) for the chart items.",
       "files": [
-        "components/ui/chart/ChartContainer.vue",
-        "components/ui/chart/ChartCrosshair.vue",
-        "components/ui/chart/ChartLegend.vue",
-        "components/ui/chart/ChartLegendContent.vue",
-        "components/ui/chart/ChartSingleTooltip.vue",
-        "components/ui/chart/ChartStyle.vue",
-        "components/ui/chart/ChartTooltip.vue",
-        "components/ui/chart/ChartTooltipContent.vue",
+        "components/ui/chart/ChartContainer.tsx",
+        "components/ui/chart/ChartCrosshair.tsx",
+        "components/ui/chart/ChartLegend.tsx",
+        "components/ui/chart/ChartLegendContent.tsx",
+        "components/ui/chart/ChartSingleTooltip.tsx",
+        "components/ui/chart/ChartTooltip.tsx",
+        "components/ui/chart/ChartTooltipContent.tsx",
+        "components/ui/chart/XYChartFrame.tsx",
+        "components/ui/chart/context.ts",
         "components/ui/chart/index.ts",
         "components/ui/chart/interface.ts",
-        "components/ui/chart/utils.ts"
+        "components/ui/chart/legend.ts",
+        "components/ui/chart/tooltipData.ts",
+        "components/ui/chart/useLegendItems.ts",
+        "components/ui/chart/utils.tsx"
       ],
       "dependencies": [
+        "@unovis/react",
         "@unovis/ts",
-        "@unovis/vue",
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "react",
+        "react-dom"
       ],
       "registryDependencies": [
         "ui/button",
@@ -1508,19 +1490,16 @@
       "type": "component",
       "description": "Area chart.",
       "files": [
-        "components/ui/chart-area/AreaChart.vue",
+        "components/ui/chart-area/AreaChart.tsx",
         "components/ui/chart-area/index.ts"
       ],
       "dependencies": [
+        "@unovis/react",
         "@unovis/ts",
-        "@unovis/vue",
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
-        "ui/chart",
-        "utils/index"
+        "ui/chart"
       ],
       "barrels": [],
       "appDependencies": []
@@ -1530,18 +1509,15 @@
       "type": "component",
       "description": "Bar chart.",
       "files": [
-        "components/ui/chart-bar/BarChart.vue",
+        "components/ui/chart-bar/BarChart.tsx",
         "components/ui/chart-bar/index.ts"
       ],
       "dependencies": [
-        "@unovis/ts",
-        "@unovis/vue",
-        "@vueuse/core",
-        "vue"
+        "@unovis/react",
+        "@unovis/ts"
       ],
       "registryDependencies": [
-        "ui/chart",
-        "utils/index"
+        "ui/chart"
       ],
       "barrels": [],
       "appDependencies": []
@@ -1551,14 +1527,13 @@
       "type": "component",
       "description": "Donut chart.",
       "files": [
-        "components/ui/chart-donut/DonutChart.vue",
+        "components/ui/chart-donut/DonutChart.tsx",
         "components/ui/chart-donut/index.ts"
       ],
       "dependencies": [
+        "@unovis/react",
         "@unovis/ts",
-        "@unovis/vue",
-        "@vueuse/core",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "ui/chart",
@@ -1572,18 +1547,15 @@
       "type": "component",
       "description": "Line chart.",
       "files": [
-        "components/ui/chart-line/LineChart.vue",
+        "components/ui/chart-line/LineChart.tsx",
         "components/ui/chart-line/index.ts"
       ],
       "dependencies": [
-        "@unovis/ts",
-        "@unovis/vue",
-        "@vueuse/core",
-        "vue"
+        "@unovis/react",
+        "@unovis/ts"
       ],
       "registryDependencies": [
-        "ui/chart",
-        "utils/index"
+        "ui/chart"
       ],
       "barrels": [],
       "appDependencies": []
@@ -1593,22 +1565,19 @@
       "type": "component",
       "description": "Checkbox primitive.",
       "files": [
-        "components/ui/checkbox/Checkbox.vue",
+        "components/ui/checkbox/Checkbox.tsx",
         "components/ui/checkbox/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
         "class-variance-authority",
-        "reka-ui",
-        "vue"
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
         "icon",
         "utils/index"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -1616,35 +1585,27 @@
       "type": "component",
       "description": "Combobox (searchable select) primitive.",
       "files": [
-        "components/ui/combobox/Combobox.vue",
-        "components/ui/combobox/ComboboxAnchor.vue",
-        "components/ui/combobox/ComboboxCancel.vue",
-        "components/ui/combobox/ComboboxContent.vue",
-        "components/ui/combobox/ComboboxEmpty.vue",
-        "components/ui/combobox/ComboboxInput.vue",
-        "components/ui/combobox/ComboboxItem.vue",
-        "components/ui/combobox/ComboboxItemIndicator.vue",
-        "components/ui/combobox/ComboboxPortal.vue",
-        "components/ui/combobox/ComboboxRoot.vue",
-        "components/ui/combobox/ComboboxTrigger.vue",
-        "components/ui/combobox/ComboboxViewport.vue",
+        "components/ui/combobox/Combobox.tsx",
+        "components/ui/combobox/ComboboxItem.tsx",
+        "components/ui/combobox/ComboboxList.tsx",
+        "components/ui/combobox/ComboboxValue.tsx",
         "components/ui/combobox/comboboxStyles.ts",
+        "components/ui/combobox/context.ts",
         "components/ui/combobox/index.ts",
         "components/ui/combobox/useComboboxSelection.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "cmdk",
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
+        "hooks/useControllableState",
         "icon",
         "utils/index",
         "utils/labels"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -1652,23 +1613,13 @@
       "type": "component",
       "description": "Dialog primitive.",
       "files": [
-        "components/ui/dialog/Dialog.vue",
-        "components/ui/dialog/DialogClose.vue",
-        "components/ui/dialog/DialogContent.vue",
-        "components/ui/dialog/DialogDescription.vue",
-        "components/ui/dialog/DialogFooter.vue",
-        "components/ui/dialog/DialogHeader.vue",
-        "components/ui/dialog/DialogOverlay.vue",
-        "components/ui/dialog/DialogRoot.vue",
-        "components/ui/dialog/DialogScrollContent.vue",
-        "components/ui/dialog/DialogTitle.vue",
-        "components/ui/dialog/DialogTrigger.vue",
+        "components/ui/dialog/Dialog.tsx",
+        "components/ui/dialog/DialogParts.tsx",
         "components/ui/dialog/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
         "icon",
@@ -1685,26 +1636,12 @@
       "type": "component",
       "description": "Dropdown menu primitive.",
       "files": [
-        "components/ui/dropdown-menu/DropdownMenu.vue",
-        "components/ui/dropdown-menu/DropdownMenuCheckboxItem.vue",
-        "components/ui/dropdown-menu/DropdownMenuContent.vue",
-        "components/ui/dropdown-menu/DropdownMenuGroup.vue",
-        "components/ui/dropdown-menu/DropdownMenuItem.vue",
-        "components/ui/dropdown-menu/DropdownMenuLabel.vue",
-        "components/ui/dropdown-menu/DropdownMenuRadioGroup.vue",
-        "components/ui/dropdown-menu/DropdownMenuRadioItem.vue",
-        "components/ui/dropdown-menu/DropdownMenuSeparator.vue",
-        "components/ui/dropdown-menu/DropdownMenuShortcut.vue",
-        "components/ui/dropdown-menu/DropdownMenuSub.vue",
-        "components/ui/dropdown-menu/DropdownMenuSubContent.vue",
-        "components/ui/dropdown-menu/DropdownMenuSubTrigger.vue",
-        "components/ui/dropdown-menu/DropdownMenuTrigger.vue",
+        "components/ui/dropdown-menu/DropdownMenu.tsx",
         "components/ui/dropdown-menu/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
         "icon",
@@ -1718,21 +1655,16 @@
     {
       "name": "ui/form",
       "type": "component",
-      "description": "Form item, label, description and message parts bound to vee-validate.",
+      "description": "Form item, label, description and message parts bound to react-hook-form.",
       "files": [
-        "components/ui/form/FormControl.vue",
-        "components/ui/form/FormDescription.vue",
-        "components/ui/form/FormItem.vue",
-        "components/ui/form/FormLabel.vue",
-        "components/ui/form/FormMessage.vue",
+        "components/ui/form/Form.tsx",
         "components/ui/form/index.ts",
-        "components/ui/form/injectionKeys.ts",
         "components/ui/form/useFormField.ts"
       ],
       "dependencies": [
-        "reka-ui",
-        "vee-validate",
-        "vue"
+        "radix-ui",
+        "react",
+        "react-hook-form"
       ],
       "registryDependencies": [
         "ui/label",
@@ -1746,13 +1678,13 @@
       "type": "component",
       "description": "Text input primitive.",
       "files": [
-        "components/ui/input/Input.vue",
-        "components/ui/input/index.ts"
+        "components/ui/input/Input.tsx",
+        "components/ui/input/index.ts",
+        "components/ui/input/variants.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
         "class-variance-authority",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "utils/index"
@@ -1765,25 +1697,18 @@
       "type": "component",
       "description": "One-time-code input primitive.",
       "files": [
-        "components/ui/input-otp/InputOTP.vue",
-        "components/ui/input-otp/InputOTPGroup.vue",
-        "components/ui/input-otp/InputOTPSeparator.vue",
-        "components/ui/input-otp/InputOTPSlot.vue",
+        "components/ui/input-otp/InputOTP.tsx",
         "components/ui/input-otp/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue",
-        "vue-input-otp"
+        "input-otp",
+        "react"
       ],
       "registryDependencies": [
         "icon",
         "utils/index"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -1791,13 +1716,12 @@
       "type": "component",
       "description": "Label primitive.",
       "files": [
-        "components/ui/label/Label.vue",
+        "components/ui/label/Label.tsx",
         "components/ui/label/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
         "utils/index"
@@ -1810,23 +1734,17 @@
       "type": "component",
       "description": "Native select primitive.",
       "files": [
-        "components/ui/native-select/NativeSelect.vue",
-        "components/ui/native-select/NativeSelectOptGroup.vue",
-        "components/ui/native-select/NativeSelectOption.vue",
+        "components/ui/native-select/NativeSelect.tsx",
         "components/ui/native-select/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "icon",
         "utils/index"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -1834,26 +1752,19 @@
       "type": "component",
       "description": "Number field primitive with steppers.",
       "files": [
-        "components/ui/number-field/NumberField.vue",
-        "components/ui/number-field/NumberFieldContent.vue",
-        "components/ui/number-field/NumberFieldDecrement.vue",
-        "components/ui/number-field/NumberFieldIncrement.vue",
-        "components/ui/number-field/NumberFieldInput.vue",
-        "components/ui/number-field/index.ts"
+        "components/ui/number-field/NumberField.tsx",
+        "components/ui/number-field/index.ts",
+        "components/ui/number-field/parse.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "icon",
         "ui/input",
         "utils/index"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -1861,20 +1772,12 @@
       "type": "component",
       "description": "Pagination primitive.",
       "files": [
-        "components/ui/pagination/Pagination.vue",
-        "components/ui/pagination/PaginationContent.vue",
-        "components/ui/pagination/PaginationEllipsis.vue",
-        "components/ui/pagination/PaginationFirst.vue",
-        "components/ui/pagination/PaginationItem.vue",
-        "components/ui/pagination/PaginationLast.vue",
-        "components/ui/pagination/PaginationNext.vue",
-        "components/ui/pagination/PaginationPrevious.vue",
-        "components/ui/pagination/index.ts"
+        "components/ui/pagination/Pagination.tsx",
+        "components/ui/pagination/index.ts",
+        "components/ui/pagination/range.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "icon",
@@ -1891,17 +1794,12 @@
       "type": "component",
       "description": "Popover primitive.",
       "files": [
-        "components/ui/popover/Popover.vue",
-        "components/ui/popover/PopoverAnchor.vue",
-        "components/ui/popover/PopoverContent.vue",
-        "components/ui/popover/PopoverRoot.vue",
-        "components/ui/popover/PopoverTrigger.vue",
+        "components/ui/popover/Popover.tsx",
         "components/ui/popover/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
         "utils/index"
@@ -1916,14 +1814,12 @@
       "type": "component",
       "description": "Radio group primitive.",
       "files": [
-        "components/ui/radio-group/RadioGroup.vue",
-        "components/ui/radio-group/RadioGroupItem.vue",
+        "components/ui/radio-group/RadioGroup.tsx",
         "components/ui/radio-group/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
         "utils/index"
@@ -1936,11 +1832,11 @@
       "type": "component",
       "description": "Loading skeleton block.",
       "files": [
-        "components/ui/skeleton/Skeleton.vue",
+        "components/ui/skeleton/Skeleton.tsx",
         "components/ui/skeleton/index.ts"
       ],
       "dependencies": [
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "utils/index"
@@ -1955,13 +1851,14 @@
       "type": "component",
       "description": "The toaster that shows the toasts of utils/toast.",
       "files": [
-        "components/ui/sonner/CustomToast.vue",
-        "components/ui/sonner/Sonner.vue",
-        "components/ui/sonner/index.ts"
+        "components/ui/sonner/CustomToast.tsx",
+        "components/ui/sonner/Sonner.tsx",
+        "components/ui/sonner/index.ts",
+        "components/ui/sonner/toast.css"
       ],
       "dependencies": [
-        "vue",
-        "vue-sonner"
+        "react",
+        "sonner"
       ],
       "registryDependencies": [
         "constants/testIds",
@@ -1977,14 +1874,13 @@
       "type": "component",
       "description": "Switch primitive.",
       "files": [
-        "components/ui/switch/Switch.vue",
+        "components/ui/switch/Switch.tsx",
         "components/ui/switch/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
         "class-variance-authority",
-        "reka-ui",
-        "vue"
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
         "utils/index"
@@ -1997,22 +1893,11 @@
       "type": "component",
       "description": "Table markup primitives.",
       "files": [
-        "components/ui/table/Table.vue",
-        "components/ui/table/TableBody.vue",
-        "components/ui/table/TableCaption.vue",
-        "components/ui/table/TableCell.vue",
-        "components/ui/table/TableEmpty.vue",
-        "components/ui/table/TableFooter.vue",
-        "components/ui/table/TableHead.vue",
-        "components/ui/table/TableHeader.vue",
-        "components/ui/table/TableRow.vue",
-        "components/ui/table/index.ts",
-        "components/ui/table/utils.ts"
+        "components/ui/table/Table.tsx",
+        "components/ui/table/index.ts"
       ],
       "dependencies": [
-        "@tanstack/vue-table",
-        "@vueuse/core",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "utils/index"
@@ -2025,26 +1910,18 @@
       "type": "component",
       "description": "Tags input primitive.",
       "files": [
-        "components/ui/tags-input/TagsInput.vue",
-        "components/ui/tags-input/TagsInputInput.vue",
-        "components/ui/tags-input/TagsInputItem.vue",
-        "components/ui/tags-input/TagsInputItemDelete.vue",
-        "components/ui/tags-input/TagsInputItemText.vue",
+        "components/ui/tags-input/TagsInput.tsx",
         "components/ui/tags-input/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "icon",
         "ui/input",
         "utils/index"
       ],
-      "barrels": [
-        "components/index.ts"
-      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -2052,12 +1929,11 @@
       "type": "component",
       "description": "Textarea primitive.",
       "files": [
-        "components/ui/textarea/Textarea.vue",
+        "components/ui/textarea/Textarea.tsx",
         "components/ui/textarea/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "vue"
+        "react"
       ],
       "registryDependencies": [
         "ui/input",
@@ -2071,16 +1947,12 @@
       "type": "component",
       "description": "Tooltip primitive.",
       "files": [
-        "components/ui/tooltip/Tooltip.vue",
-        "components/ui/tooltip/TooltipContent.vue",
-        "components/ui/tooltip/TooltipProvider.vue",
-        "components/ui/tooltip/TooltipTrigger.vue",
+        "components/ui/tooltip/Tooltip.tsx",
         "components/ui/tooltip/index.ts"
       ],
       "dependencies": [
-        "@vueuse/core",
-        "reka-ui",
-        "vue"
+        "radix-ui",
+        "react"
       ],
       "registryDependencies": [
         "utils/index"
@@ -2147,9 +2019,7 @@
       "files": [
         "utils/device.ts"
       ],
-      "dependencies": [
-        "@vueuse/core"
-      ],
+      "dependencies": [],
       "registryDependencies": [],
       "barrels": [],
       "appDependencies": []
@@ -2175,6 +2045,20 @@
       "dependencies": [
         "dayjs",
         "libphonenumber-js"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "utils/formErrors",
+      "type": "util",
+      "description": "Puts API field errors on a react-hook-form form (setFormErrors).",
+      "files": [
+        "utils/formErrors.ts"
+      ],
+      "dependencies": [
+        "react-hook-form"
       ],
       "registryDependencies": [],
       "barrels": [],
@@ -2263,8 +2147,8 @@
         "utils/toast.ts"
       ],
       "dependencies": [
-        "vue",
-        "vue-sonner"
+        "react",
+        "sonner"
       ],
       "registryDependencies": [
         "icon",
@@ -2274,13 +2158,15 @@
       "appDependencies": []
     }
   ],
+  "framework": "react",
   "lint": {
     "files": {
       "eslint.config.ts": [
         "eslint",
         "@eslint/js",
         "typescript-eslint",
-        "eslint-plugin-vue",
+        "eslint-plugin-react-hooks",
+        "eslint-plugin-react-refresh",
         "eslint-config-prettier",
         "globals",
         "jiti"
@@ -2294,7 +2180,7 @@
     "scripts": {
       "lint": "eslint .",
       "lint:fix": "eslint . --fix",
-      "format": "prettier --write \"src/**/*.{js,ts,vue,json,css}\""
+      "format": "prettier --write \"src/**/*.{js,ts,tsx,json,css}\""
     },
     "hooks": {
       "files": {
@@ -2308,7 +2194,7 @@
       },
       "keys": {
         "lint-staged": {
-          "*.{js,ts,vue}": [
+          "*.{js,ts,tsx}": [
             "eslint --fix",
             "prettier --write"
           ],
@@ -2320,16 +2206,17 @@
     },
     "packages": {
       "@eslint/js": "10.0.1",
-      "eslint": "10.4.1",
-      "eslint-config-prettier": "10.1.8",
-      "eslint-plugin-vue": "10.9.1",
-      "globals": "17.6.0",
+      "eslint": "10.16.0",
+      "eslint-config-prettier": "10.1.9",
+      "eslint-plugin-react-hooks": "7.1.1",
+      "eslint-plugin-react-refresh": "0.5.8",
+      "globals": "17.15.0",
       "husky": "9.1.7",
       "jiti": "2.7.0",
-      "lint-staged": "17.0.7",
-      "prettier": "3.8.3",
-      "prettier-plugin-tailwindcss": "0.8.0",
-      "typescript-eslint": "8.60.0"
+      "lint-staged": "17.6.3",
+      "prettier": "3.10.1",
+      "prettier-plugin-tailwindcss": "0.8.1",
+      "typescript-eslint": "8.74.0"
     }
   },
   "agents": {
@@ -2347,7 +2234,7 @@
         "title": "TypeScript and lint limits",
         "paths": [
           "**/*.ts",
-          "**/*.vue"
+          "**/*.tsx"
         ],
         "items": []
       },
@@ -2356,7 +2243,7 @@
         "name": "security",
         "title": "Security",
         "paths": [
-          "**/*.vue",
+          "**/*.tsx",
           "**/*.ts"
         ],
         "items": []
@@ -2366,7 +2253,7 @@
         "name": "components",
         "title": "Kit components",
         "paths": [
-          "**/*.vue"
+          "**/*.tsx"
         ],
         "items": [
           "type:component"
@@ -2377,7 +2264,7 @@
         "name": "accessibility-and-ux",
         "title": "Accessibility and UX",
         "paths": [
-          "**/*.vue",
+          "**/*.tsx",
           "src/css/**"
         ],
         "items": [
@@ -2390,7 +2277,7 @@
         "title": "Kit styling",
         "paths": [
           "src/css/**",
-          "**/*.vue"
+          "**/*.tsx"
         ],
         "items": [
           "css/index"
@@ -2401,7 +2288,7 @@
         "name": "forms",
         "title": "Kit forms",
         "paths": [
-          "**/*.vue",
+          "**/*.tsx",
           "**/schemas/**/*.ts",
           "src/components/form/**"
         ],
@@ -2414,15 +2301,15 @@
         "name": "uploads",
         "title": "Kit uploads",
         "paths": [
-          "**/*.vue",
-          "src/composables/**",
+          "**/*.tsx",
+          "src/hooks/**",
           "src/components/form/**",
           "**/schemas/**/*.ts"
         ],
         "items": [
           "form/file-upload",
           "form/image-upload",
-          "composables/useFormMedia"
+          "hooks/useFormMedia"
         ]
       },
       {
@@ -2430,8 +2317,8 @@
         "name": "tables",
         "title": "Kit tables and lists",
         "paths": [
-          "**/*.vue",
-          "**/composables/**/*.ts",
+          "**/*.tsx",
+          "**/hooks/**/*.ts",
           "**/api/**/*.ts"
         ],
         "items": [
@@ -2445,7 +2332,7 @@
         "title": "Kit API helpers",
         "paths": [
           "**/*.ts",
-          "**/*.vue"
+          "**/*.tsx"
         ],
         "items": [
           "utils/routeBuilder",
@@ -2458,7 +2345,7 @@
         "name": "formatting",
         "title": "Kit formatting",
         "paths": [
-          "**/*.vue",
+          "**/*.tsx",
           "**/*.ts"
         ],
         "items": [
@@ -2470,7 +2357,7 @@
         "name": "permissions",
         "title": "Kit permissions",
         "paths": [
-          "**/*.vue",
+          "**/*.tsx",
           "**/*.ts"
         ],
         "items": [
@@ -2489,10 +2376,7 @@
       }
     ]
   },
-  "allowBuilds": [
-    "vue-demi"
-  ],
   "setupNotes": {
-    "@tanstack/vue-query": "Tables, infinite lists and uploads run on TanStack Query. In main.ts, before mount:\n    app.use(VueQueryPlugin, { queryClient: createQueryClient() })\n  with VueQueryPlugin from '@tanstack/vue-query' and createQueryClient from '@/lib/queryClient' (kit add lib/queryClient)."
+    "@tanstack/react-query": "Tables, infinite lists and uploads run on TanStack Query. Wrap the app once, in main.tsx:\n    <QueryClientProvider client={createQueryClient()}><App /></QueryClientProvider>\n  with QueryClientProvider from '@tanstack/react-query' and createQueryClient from '@/lib/queryClient' (kit add lib/queryClient)."
   }
 }

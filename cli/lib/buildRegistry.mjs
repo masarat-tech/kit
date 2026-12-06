@@ -15,14 +15,20 @@ const walk = (dir, out = []) => {
 const IMPORT = /import\s+(type\s+)?([\s\S]*?)\s+from\s+['"]([^'"]+)['"]|import\s+['"]([^'"]+)['"]/g;
 const EXPORT_FROM = /export\s+(type\s+)?(\*|\{[^}]*\})(?:\s+as\s+\w+)?\s+from\s+['"]([^'"]+)['"]/g;
 
-export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], tooling = [], registries = [], core = null, descriptions = {} }) {
+// The kinds of source file a kit item can have: Vue single-file components, TypeScript, React
+// components and the stylesheet. Specs are never shipped.
+const SOURCE = /\.(vue|ts|tsx|css)$/;
+const SPEC = /\.spec\.tsx?$/;
+const COMPONENT_EXT = /\.(vue|tsx)$/;
+
+export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], tooling = [], registries = [], core = null, descriptions = {}, hooks = { dir: 'composables', type: 'composable' } }) {
   if (!existsSync(sourceRoot)) throw new Error(`Source not found: ${sourceRoot}`);
 
   const appPatterns = app.map((pattern) => new RegExp(pattern));
   const isApp = (r) => appPatterns.some((re) => re.test(r));
   const rel = (p) => relative(sourceRoot, p).split(sep).join('/');
 
-  const files = walk(sourceRoot).filter((f) => /\.(vue|ts|css)$/.test(f) && !/\.spec\.ts$/.test(f));
+  const files = walk(sourceRoot).filter((f) => SOURCE.test(f) && !SPEC.test(f));
   const ambientFiles = new Set(ambient);
   const byRel = new Map(files.map((f) => [rel(f), f]));
   // `.d.ts` files are app typings, except the ambient ones the config lists (nothing imports them).
@@ -35,19 +41,19 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
     const [top, second] = parts;
     if (top === 'components') {
       if (parts.length === 2) {
-        return r === 'components/index.ts' ? null : { name: parts[1].replace(/\.vue$/, ''), type: 'component' };
+        return r === 'components/index.ts' ? null : { name: parts[1].replace(COMPONENT_EXT, ''), type: 'component' };
       }
       if (['ui', 'form'].includes(second) && parts.length > 3) return { name: `${second}/${parts[2]}`, type: 'component' };
       if (['ui', 'form'].includes(second)) {
         // components/form/index.ts is a barrel (the installer syncs it); other files are items
-        return parts[2] === 'index.ts' ? null : { name: `${second}/${parts[2].replace(/\.(ts|vue)$/, '')}`, type: 'component' };
+        return parts[2] === 'index.ts' ? null : { name: `${second}/${parts[2].replace(/\.(ts|tsx|vue)$/, '')}`, type: 'component' };
       }
       return { name: second, type: 'component' };
     }
     if (top === 'lib' && parts.length > 2) return { name: `lib/${second}`, type: 'lib' };
     if (top === 'lib') return { name: r.replace(/\.ts$/, ''), type: 'lib' };
-    if (top === 'composables') {
-      return r === 'composables/index.ts' ? null : { name: r.replace(/\.ts$/, ''), type: 'composable' };
+    if (top === hooks.dir) {
+      return r === `${hooks.dir}/index.ts` ? null : { name: r.replace(/\.ts$/, ''), type: hooks.type };
     }
     // A folder (utils/format) is one item: its barrel ships with it.
     if (top === 'utils' && parts.length > 2) return { name: `utils/${second}`, type: 'util' };
@@ -59,19 +65,20 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
     }
     if (top === 'constants') return { name: r.replace(/\.ts$/, ''), type: 'constants' };
     if (top === 'css') return { name: r.replace(/\.css$/, ''), type: 'tokens' };
-    return { name: r.replace(/\.(ts|vue)$/, ''), type: 'other' };
+    return { name: r.replace(/\.(ts|tsx|vue)$/, ''), type: 'other' };
   }
 
-  // A helper beside a composable belongs to it (useX + useXSomething).
-  const composableNames = kitFiles
-    .filter((f) => /^composables\/use[^/]+\.ts$/.test(f))
-    .map((f) => f.replace(/^composables\//, '').replace(/\.ts$/, ''));
+  // A helper beside a hook belongs to it (useX + useXSomething).
+  const hookFile = new RegExp(`^${hooks.dir}/[^/]+\\.ts$`);
+  const hookNames = kitFiles
+    .filter((f) => new RegExp(`^${hooks.dir}/use[^/]+\\.ts$`).test(f))
+    .map((f) => f.slice(hooks.dir.length + 1).replace(/\.ts$/, ''));
   const ownerOf = (r) => {
-    const base = r.replace(/^composables\//, '').replace(/\.ts$/, '');
-    const owner = composableNames
+    const base = r.slice(hooks.dir.length + 1).replace(/\.ts$/, '');
+    const owner = hookNames
       .filter((n) => n !== base && base.toLowerCase().startsWith(n.toLowerCase()))
       .sort((a, b) => b.length - a.length)[0];
-    return `composables/${owner ?? base}`;
+    return `${hooks.dir}/${owner ?? base}`;
   };
 
   const items = new Map();
@@ -79,7 +86,7 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
   for (const r of kitFiles) {
     const meta = itemOf(r);
     if (!meta) continue;
-    const name = /^composables\/[^/]+\.ts$/.test(r) ? ownerOf(r) : meta.name;
+    const name = hookFile.test(r) ? ownerOf(r) : meta.name;
     if (!items.has(name)) {
       items.set(name, {
         name,
@@ -97,7 +104,7 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
 
   // ── import resolution (through barrels) ────────────────────────────────────────────────────
   const tryFile = (base) => {
-    for (const c of [base, `${base}.ts`, `${base}.vue`, `${base}.css`, `${base}/index.ts`]) if (byRel.has(c)) return c;
+    for (const c of [base, `${base}.ts`, `${base}.tsx`, `${base}.vue`, `${base}.css`, `${base}/index.ts`, `${base}/index.tsx`]) if (byRel.has(c)) return c;
     return null;
   };
   const fromPath = (fromRel, spec) => {
@@ -212,7 +219,7 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
     }
   }
 
-  // A folder barrel that is not an item (components/index.ts, composables/index.ts) comes with every
+  // A folder barrel that is not an item (components/index.ts, hooks/index.ts) comes with every
   // item it re-exports, even when no item imports it: projects import from `@/composables`.
   for (const r of kitFiles.filter((f) => /^[^/]+\/index\.ts$/.test(f) && !fileItem.has(f))) {
     for (const m of read(r).matchAll(/export\s+(?:type\s+)?(?:\*|\{[^}]*\})\s+from\s+['"](\.[^'"]*)['"]/g)) {

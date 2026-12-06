@@ -58,7 +58,7 @@ function pruneBarrel(path, barrel, deleted) {
   let count = 0;
   const text = original.replace(/\r\n/g, '\n').replace(EXPORT_STATEMENT, (statement, spec) => {
     const base = posix.normalize(posix.join(dir, spec));
-    const hit = [base, `${base}.ts`, `${base}.vue`, `${base}/index.ts`].some((candidate) => deleted.has(candidate));
+    const hit = [base, `${base}.ts`, `${base}.tsx`, `${base}.vue`, `${base}/index.ts`, `${base}/index.tsx`].some((candidate) => deleted.has(candidate));
     if (hit) count++;
     return hit ? '' : statement;
   });

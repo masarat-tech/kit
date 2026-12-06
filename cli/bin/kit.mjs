@@ -9,11 +9,18 @@ import { TEMPLATE_DIR } from '../lib/lint.mjs';
 import { maintainCommands } from '../lib/commands/maintain.mjs';
 import { projectCommands } from '../lib/commands/project.mjs';
 import { KitError } from '../lib/install.mjs';
+import { descriptionsFor, detectFramework, resolveConfig } from '../lib/frameworks.mjs';
+import { maintained } from '../lib/maintain.mjs';
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const paths = { home, registry: join(home, 'registry.json'), bundle: join(home, BUNDLE_DIR) };
+// One registry and one bundle of copied files per framework.
+const paths = {
+  home,
+  registryOf: (framework) => join(home, 'registry', `${framework}.json`),
+  bundleOf: (framework) => join(home, BUNDLE_DIR, framework),
+};
 const commands = { ...projectCommands, ...maintainCommands };
-const VALUE_FLAGS = ['to', 'source', 'src-dir', 'type', 'agent'];
+const VALUE_FLAGS = ['to', 'source', 'src-dir', 'type', 'agent', 'framework'];
 
 function parse(argv) {
   const positional = [];
@@ -47,34 +54,44 @@ function help() {
   );
 }
 
-const loadRegistry = () => {
-  if (!existsSync(paths.registry)) throw new KitError('registry.json not found. Run "kit build" first.');
-  return JSON.parse(readFileSync(paths.registry, 'utf8'));
+const loadRegistry = (framework) => {
+  const file = paths.registryOf(framework);
+  if (!existsSync(file)) throw new KitError(`${file} not found. Run "kit build" first.`);
+  return JSON.parse(readFileSync(file, 'utf8'));
 };
 
 /**
- * What a command reads. The files come from `--source`, else the starter next to the kit
- * (development), else the files/ folder a published package carries. build and check read the
- * starter itself, so the bundle does not count for them.
+ * What a command reads. A project command works for one framework: `--framework`, else the one the
+ * project records or depends on. Its files come from `--source`, else the starter next to the kit
+ * (development), else the files/<framework>/ folder a published package carries. build and check
+ * work for every framework (or the one `--framework` names) and read the starters themselves, so
+ * the bundle does not count for them.
  */
 async function contextFor(name, flags) {
-  const config = (await import('../kit.config.mjs')).default;
+  const rawConfig = (await import('../kit.config.mjs')).default;
   const descriptions = (await import('../descriptions.mjs')).default;
-  const maintaining = name in maintainCommands;
-  const starter = resolve(home, config.source);
-  const sourceRoot = flags.source
-    ? resolve(flags.source)
-    : existsSync(starter)
-      ? starter
-      : !maintaining && existsSync(paths.bundle)
-        ? paths.bundle
-        : null;
-  if (!sourceRoot) {
-    throw new KitError(maintaining ? `"kit ${name}" needs the starter (${starter}). Pass --source <dir>.` : `No kit files found (${paths.bundle}). Reinstall the kit, or pass --source <dir>.`);
+
+  if (name in maintainCommands) {
+    if (flags.source && !flags.framework) throw new KitError('--source is one starter: say which with --framework vue|react.');
+    const targets = maintained({ rawConfig, descriptions, home, only: flags.framework ?? null, source: flags.source ?? null });
+    for (const target of targets) {
+      if (!existsSync(target.sourceRoot)) throw new KitError(`"kit ${name}" needs the ${target.framework} starter (${target.sourceRoot}). Pass --source <dir> with --framework ${target.framework}.`);
+    }
+    const registries = name === 'check' ? Object.fromEntries(targets.map((t) => [t.framework, loadRegistry(t.framework)])) : null;
+    return { targets, registries, paths };
   }
+
+  const targetRoot = resolve(flags.to ?? process.cwd());
+  if (!existsSync(targetRoot)) throw new KitError(`Project not found: ${targetRoot}`);
+  const framework = detectFramework(targetRoot, flags.framework);
+  const config = resolveConfig(rawConfig, framework);
+  const starter = resolve(home, config.source);
+  const bundle = paths.bundleOf(framework);
+  const sourceRoot = flags.source ? resolve(flags.source) : existsSync(starter) ? starter : existsSync(bundle) ? bundle : null;
+  if (!sourceRoot) throw new KitError(`No kit files found (${bundle}). Reinstall the kit, or pass --source <dir>.`);
   // The root files init writes: next to src/ in a starter, in their own folder in the bundle.
-  const templateRoot = sourceRoot === paths.bundle ? join(paths.bundle, TEMPLATE_DIR) : join(sourceRoot, '..');
-  return { config, descriptions, sourceRoot, templateRoot, paths, registry: name === 'build' ? null : loadRegistry() };
+  const templateRoot = sourceRoot === bundle ? join(bundle, TEMPLATE_DIR) : join(sourceRoot, '..');
+  return { config, framework, descriptions: descriptionsFor(descriptions, framework), sourceRoot, templateRoot, paths, registry: loadRegistry(framework) };
 }
 
 const [name, ...rest] = process.argv.slice(2);

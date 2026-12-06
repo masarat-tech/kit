@@ -9,14 +9,15 @@ import { createChecker } from 'vue-component-meta';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cli = resolve(root, '../cli/bin/kit.mjs');
-const registry = JSON.parse(readFileSync(resolve(root, '../cli/registry.json'), 'utf8'));
+// The docs show the Vue kit; the React kit has the same pieces and is documented in the text.
+const registry = JSON.parse(readFileSync(resolve(root, '../cli/registry/vue.json'), 'utf8'));
 const kitDir = '.vitepress/kit';
 const generated = join(root, '.vitepress/generated');
 
 // 1. Every item, as a project would get it. lib/api is copied for its page but never imported here
 //    (it reads the app's env).
 const items = registry.items.filter((item) => !item.ambient).map((item) => item.name);
-execFileSync('node', [cli, 'add', ...items, '--to', '.', '--src-dir', kitDir, '--overwrite'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] });
+execFileSync('node', [cli, 'add', ...items, '--to', '.', '--framework', 'vue', '--src-dir', kitDir, '--overwrite'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] });
 
 // 2. The kit stylesheet as an app gets it, with Tailwind's base reset (preflight) scoped to the
 //    previews and to what kit components open on <body> (dialogs, dropdowns), so VitePress keeps its own.
