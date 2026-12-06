@@ -96,18 +96,17 @@ function printSynced(result, srcDir) {
 
 export const projectCommands = {
   init: {
-    usage: 'kit init [--to <project>] [--agent claude,cursor,codex,copilot] [--hooks] [--no-lint] [--no-install] [--src-dir src]',
-    summary: 'Prepare a Vite + Vue project: @ alias, Tailwind, tsconfig paths, the kit stylesheet, ESLint, Prettier and agent rules.',
-    run({ flags }, { registry, templateRoot }) {
+    usage: 'kit init [--to <project>] [--framework vue|react] [--agent claude,cursor,codex,copilot] [--hooks] [--no-lint] [--no-install] [--src-dir src]',
+    summary: 'Prepare a Vite + Vue or Vite + React project: @ alias, Tailwind, tsconfig paths, the kit stylesheet, ESLint, Prettier and agent rules.',
+    run({ flags }, { registry, templateRoot, framework }) {
       const { targetRoot, srcDir } = projectOf(flags);
       if (!existsSync(join(targetRoot, 'package.json'))) throw new KitError(`${targetRoot} has no package.json. Run it in your project, or pass --to.`);
       const agents = flags.agent ? agentsOf(flags.agent) : [];
-      const steps = initProject({ targetRoot, srcDir });
+      const steps = initProject({ targetRoot, srcDir, framework });
       const lint = flags['no-lint'] || !registry.lint ? null : initLint({ targetRoot, lint: registry.lint, templateRoot, hooks: Boolean(flags.hooks) });
-      if (agents.length) {
-        const lock = readLock(targetRoot);
-        writeLock(targetRoot, { ...lock, agents: [...new Set([...lock.agents, ...agents])] });
-      }
+      // The lock remembers the framework, so later commands need no --framework.
+      const lock = readLock(targetRoot);
+      writeLock(targetRoot, { ...lock, framework, agents: [...new Set([...lock.agents, ...agents])] });
       printSteps([...steps, ...(lint?.steps ?? []), ...syncAgents({ targetRoot, registry, templateRoot })]);
       console.log('\n+ added, ~ changed, = already set up, ! yours is kept or do it by hand.');
       provide({ targetRoot, devDeps: lint?.missing ?? [], allowBuilds: registry.allowBuilds, flags, what: 'the lint and format tools' });
@@ -118,7 +117,7 @@ export const projectCommands = {
   },
 
   add: {
-    usage: 'kit add <item...> [--to <project>] [--dry-run] [--overwrite] [--no-install]',
+    usage: 'kit add <item...> [--to <project>] [--framework vue|react] [--dry-run] [--overwrite] [--no-install]',
     summary: 'Copy items and everything they need into the project and install their packages. Files you changed are kept.',
     run({ positional, flags }, { registry, sourceRoot, templateRoot }) {
       if (!positional.length) throw new KitError('Name at least one item: kit add form/input-text data-table   (see kit list)');
@@ -245,8 +244,8 @@ export const projectCommands = {
   },
 
   list: {
-    usage: 'kit list [--type component|composable|lib|util|tokens|types]',
-    summary: 'Every item you can add, with what it is for.',
+    usage: 'kit list [--framework vue|react] [--type component|composable|hook|lib|util|tokens|types]',
+    summary: 'Every item you can add for your framework, with what it is for.',
     run({ flags }, { registry }) {
       const types = [...new Set(registry.items.map((i) => i.type))].sort();
       if (flags.type && !types.includes(flags.type)) throw new KitError(`No items of type "${flags.type}". Types: ${types.join(', ')}`);

@@ -1,8 +1,8 @@
 {
   "name": "@masarat-tech/kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
-  "description": "Installs shared Vue components, composables and logic from the Masarat starter into your project, then you own them.",
+  "description": "Installs shared Vue or React components, hooks and logic from the Masarat starters into your project, then you own them.",
   "bin": {
     "kit": "bin/kit.mjs"
   },
@@ -20,11 +20,12 @@
   "files": [
     "bin",
     "lib",
-    "registry.json",
+    "registry",
     "kit.config.mjs",
     "descriptions.mjs",
     "files",
-    "CATALOG.md",
+    "CATALOG.vue.md",
+    "CATALOG.react.md",
     "README.md",
     "LICENSE"
   ],
@@ -34,6 +35,7 @@
   "license": "MIT",
   "keywords": [
     "vue",
+    "react",
     "starter",
     "components",
     "cli",

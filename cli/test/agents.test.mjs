@@ -8,7 +8,10 @@ import { execFileSync } from 'node:child_process';
 import { BLOCK_END, BLOCK_START, describeAgents, parseRule, renderAgentFiles } from '../lib/agents.mjs';
 import { readLock, writeLock } from '../lib/lock.mjs';
 import { syncAgentsBlock, syncProjectFiles } from '../lib/projectFiles.mjs';
-import config from '../kit.config.mjs';
+import rawConfig from '../kit.config.mjs';
+import { resolveConfig } from '../lib/frameworks.mjs';
+
+const config = resolveConfig(rawConfig, 'vue');
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cli = join(home, 'bin', 'kit.mjs');
@@ -124,23 +127,25 @@ test('the AGENTS.md block: created, added after your text, replaced while unedit
 test('the lock keeps src files, project files and agents apart', () => {
   const root = tmp();
   writeLock(root, { files: { 'utils/a.ts': 'h1' }, project: { 'x.md': { hash: 'h2', kind: 'agents' } }, agents: ['cursor', 'claude'] });
-  assert.deepEqual(readLock(root), { version: 1, files: { 'utils/a.ts': 'h1' }, project: { 'x.md': { hash: 'h2', kind: 'agents' } }, agents: ['claude', 'cursor'] });
+  assert.deepEqual(readLock(root), { version: 1, framework: null, files: { 'utils/a.ts': 'h1' }, project: { 'x.md': { hash: 'h2', kind: 'agents' } }, agents: ['claude', 'cursor'] });
   writeLock(root, { files: {} });
   assert.deepEqual(JSON.parse(read(root, 'kit.lock.json')), { version: 1, files: {} }, 'empty parts are left out');
+  writeLock(root, { framework: 'react', files: {} });
+  assert.equal(readLock(root).framework, 'react', 'the framework is remembered');
 });
 
 test('cli: init --agent writes the base rules, add brings the rules of its items, an unknown agent fails', () => {
   const root = tmp();
   write(root, 'package.json', '{}');
-  execFileSync('node', [cli, 'init', '--no-install', '--agent', 'cursor', '--no-lint', '--to', root], { encoding: 'utf8' });
+  execFileSync('node', [cli, 'init', '--framework', 'vue', '--no-install', '--agent', 'cursor', '--no-lint', '--to', root], { encoding: 'utf8' });
   assert.ok(existsSync(join(root, '.cursor/rules/kit-overview.mdc')));
   assert.equal(existsSync(join(root, '.cursor/rules/kit-forms.mdc')), false);
 
-  const added = execFileSync('node', [cli, 'add', '--no-install', 'form/input-text', '--to', root], { encoding: 'utf8' });
+  const added = execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'form/input-text', '--to', root], { encoding: 'utf8' });
   assert.match(added, /\+ \.cursor\/rules\/kit-forms\.mdc/);
   assert.deepEqual(readLock(root).agents, ['cursor']);
 
-  assert.throws(() => execFileSync('node', [cli, 'init', '--no-install', '--agent', 'vim', '--to', root], { stdio: 'pipe' }), /Unknown agent "vim"/);
+  assert.throws(() => execFileSync('node', [cli, 'init', '--framework', 'vue', '--no-install', '--agent', 'vim', '--to', root], { stdio: 'pipe' }), /Unknown agent "vim"/);
 });
 
 test('the real kit config: every rule exists in the starter, and only the overview applies everywhere', () => {

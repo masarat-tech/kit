@@ -1,6 +1,7 @@
 # Builds the docs site and publishes it to GitHub Pages (https://masarat-tech.github.io/kit/).
-# The site installs the real kit, whose files come from the starter, so both repos are checked out
-# side by side, as kit.config.mjs expects (../vue-starter-project next to this repo).
+# The site installs the real kit, whose files come from the starters, so the repos are checked out
+# side by side, as kit.config.mjs expects (../vue-starter-project and ../react-starter-project next
+# to this repo).
 name: Docs
 
 on:
@@ -28,6 +29,10 @@ jobs:
         with:
           repository: BeshoyMorad/vue-starter-project
           path: vue-starter-project
+      - uses: actions/checkout@v4
+        with:
+          repository: BeshoyMorad/react-starter-project
+          path: react-starter-project
       - uses: pnpm/action-setup@v4
         with:
           version: 11
@@ -38,11 +43,15 @@ jobs:
           cache-dependency-path: |
             kit/docs/pnpm-lock.yaml
             vue-starter-project/pnpm-lock.yaml
-      # The registry pins the versions the starter has installed, so install them (no scripts needed).
-      - name: Install the starter's packages
+            react-starter-project/pnpm-lock.yaml
+      # The registries pin the versions the starters have installed, so install them (no scripts needed).
+      - name: Install the Vue starter's packages
         working-directory: vue-starter-project
         run: pnpm install --frozen-lockfile --ignore-scripts
-      # registry.json is committed; this checks it still matches the starter.
+      - name: Install the React starter's packages
+        working-directory: react-starter-project
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      # registry/*.json are committed; this checks they still match the starters.
       - name: Check the kit against the starter
         working-directory: kit/cli
         run: node bin/kit.mjs check

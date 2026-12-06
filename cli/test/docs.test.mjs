@@ -6,7 +6,10 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { EXPORTS_END, EXPORTS_START, exportsOf, renderCatalog, withExports } from '../lib/docs.mjs';
-import config from '../kit.config.mjs';
+import rawConfig from '../kit.config.mjs';
+import { resolveConfig } from '../lib/frameworks.mjs';
+
+const config = resolveConfig(rawConfig, 'vue');
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const coreDir = resolve(home, config.core.dir);
@@ -26,7 +29,7 @@ test('exportsOf follows export * and export { } from, and tells values from type
 });
 
 test('the catalog lists every item once, marks backend bindings and core items', () => {
-  const registry = JSON.parse(readFileSync(join(home, 'registry.json'), 'utf8'));
+  const registry = JSON.parse(readFileSync(join(home, 'registry', 'vue.json'), 'utf8'));
   const catalog = renderCatalog(registry);
   for (const item of registry.items) assert.equal(catalog.split(`\n| \`${item.name}\``).length - 1, 1, item.name);
   assert.match(catalog, /\| `lib\/api` \* \|/);

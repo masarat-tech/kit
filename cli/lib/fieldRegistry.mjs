@@ -5,7 +5,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 
-const IMPORT = /^import\s+(\w+)\s+from\s+'(\.[^']+)';\s*$/;
+// `import Name from './x'` (Vue) and `import { Name } from './x'` (React).
+const IMPORT = /^import\s+(?:(\w+)|\{\s*(\w+)\s*\})\s+from\s+'(\.[^']+)';\s*$/;
 const EXPORT_ALL = /^export\s+\*\s+from\s+'(\.[^']+)';\s*$/;
 const ENTRY_START = /^ {2}(\w+):/;
 const OBJECT_START = /^export const (\w+) = \{\s*$/;
@@ -44,12 +45,15 @@ export function parseRegistry(text) {
       continue;
     }
     const imported = IMPORT.exec(line);
-    if (imported) imports.set(imported[1], { line, spec: imported[2] });
+    if (imported) imports.set(imported[1] ?? imported[2], { line, spec: imported[3] });
     const exported = EXPORT_ALL.exec(line);
     if (exported) exports.push({ line, spec: exported[1] });
   }
   return { imports, exports, entries, objectName };
 }
+
+// A spec names a file without its extension (React) or with `.vue`; the file may be any of these.
+const withExtensions = (path) => [path, `${path}.ts`, `${path}.tsx`, `${path}/index.ts`, `${path}/index.tsx`];
 
 const filesOf = (entry, imports, dir) => {
   const text = entry.lines.join('\n');
@@ -62,7 +66,7 @@ const filesOf = (entry, imports, dir) => {
 export function selectRegistry(text, file, present) {
   const dir = posix.dirname(file);
   const parsed = parseRegistry(text);
-  const has = (path) => present.has(path) || present.has(`${path}.ts`) || present.has(`${path}/index.ts`);
+  const has = (path) => withExtensions(path).some((candidate) => present.has(candidate));
 
   const entries = parsed.entries.filter((entry) => filesOf(entry, parsed.imports, dir).every(has));
   const usedText = entries.map((entry) => entry.lines.join('\n')).join('\n');
@@ -146,7 +150,7 @@ export function pruneRegistry({ sourceRoot, targetSrc, file, removed, dryRun = f
   if (!existsSync(target)) return { removed: [] };
   const dir = posix.dirname(file);
   const source = parseRegistry(readFileSync(join(sourceRoot, file), 'utf8'));
-  const gone = (path) => removed.has(path) || removed.has(`${path}.ts`) || removed.has(`${path}/index.ts`);
+  const gone = (path) => withExtensions(path).some((candidate) => removed.has(candidate));
 
   const existing = readFileSync(target, 'utf8');
   const eol = existing.includes('\r\n') ? '\r\n' : '\n';

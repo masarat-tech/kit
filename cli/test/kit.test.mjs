@@ -6,10 +6,13 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { buildRegistry } from '../lib/buildRegistry.mjs';
-import { findProblems } from '../lib/maintain.mjs';
+import { findProblems, maintained } from '../lib/maintain.mjs';
 import { KitError, applyInstall, planInstall, resolveClosure } from '../lib/install.mjs';
-import config from '../kit.config.mjs';
+import rawConfig from '../kit.config.mjs';
+import { resolveConfig } from '../lib/frameworks.mjs';
 import descriptions from '../descriptions.mjs';
+
+const config = resolveConfig(rawConfig, 'vue');
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cli = join(home, 'bin', 'kit.mjs');
@@ -93,11 +96,11 @@ test('packages keep the source version range, and tooling is reported once style
   const real = tmp();
   write(real, 'package.json', JSON.stringify({ dependencies: {} }));
   write(real, 'pnpm-lock.yaml', '');
-  const out = execFileSync('node', [cli, 'add', 'ui/button', '--to', real, '--dry-run'], { encoding: 'utf8' });
+  const out = execFileSync('node', [cli, 'add', '--framework', 'vue', 'ui/button', '--to', real, '--dry-run'], { encoding: 'utf8' });
   assert.match(out, /Would install the packages they need:\n  pnpm add .*clsx@\d/);
   assert.match(out, /pnpm add -D .*@tailwindcss\/vite@\d/);
   rmSync(join(real, 'pnpm-lock.yaml'));
-  const npm = execFileSync('node', [cli, 'add', 'ui/button', '--to', real, '--dry-run'], { encoding: 'utf8', env: { ...process.env, npm_config_user_agent: '' } });
+  const npm = execFileSync('node', [cli, 'add', '--framework', 'vue', 'ui/button', '--to', real, '--dry-run'], { encoding: 'utf8', env: { ...process.env, npm_config_user_agent: '' } });
   assert.match(npm, /npm install .*clsx@\d/, 'no lockfile: npm');
 });
 
@@ -185,20 +188,22 @@ test('add: keeps the existing barrel content and its line endings', () => {
 
 test('cli: add into a project, then a missing target fails with a message', () => {
   const target = tmp();
-  const ok = execFileSync('node', [cli, 'add', '--no-install', 'utils/labels', '--to', target], { encoding: 'utf8' });
+  const ok = execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/labels', '--to', target], { encoding: 'utf8' });
   assert.match(ok, /Wrote 1 file/);
   assert.ok(existsSync(join(target, 'src/utils/labels.ts')));
-  assert.throws(() => execFileSync('node', [cli, 'add', '--no-install', 'utils/labels', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Project not found/);
-  assert.throws(() => execFileSync('node', [cli, 'add', '--no-install', 'nothing', '--to', target], { stdio: 'pipe' }), /Unknown item/);
+  assert.throws(() => execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/labels', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Project not found/);
+  assert.throws(() => execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'nothing', '--to', target], { stdio: 'pipe' }), /Unknown item/);
 });
 
 // ── the real registry ─────────────────────────────────────────────────────────────────────────
 
 const sourceRoot = resolve(home, config.source);
-const registry = JSON.parse(readFileSync(join(home, 'registry.json'), 'utf8'));
+const registry = JSON.parse(readFileSync(join(home, 'registry', 'vue.json'), 'utf8'));
 
-test('kit check finds no problems in the real starter (fresh registry, no app imports, framework-free core, every item described)', () => {
-  assert.deepEqual(findProblems({ config, descriptions, sourceRoot, registry }), []);
+test('kit check finds no problems in the real starters (fresh registries, no app imports, framework-free core that matches in both, every item described)', () => {
+  const targets = maintained({ rawConfig, descriptions, home });
+  const registries = Object.fromEntries(targets.map((t) => [t.framework, JSON.parse(readFileSync(join(home, 'registry', `${t.framework}.json`), 'utf8'))]));
+  assert.deepEqual(findProblems({ targets, registries, home }), []);
 });
 
 /** Names a file exports, following `export *` and re-exports through the installed files. */

@@ -21,7 +21,45 @@ export function checkCore(items, core) {
     for (const dep of item.registryDependencies.filter((d) => !inCore.has(d))) problems.push(`${name} needs ${dep}, which is not in core`);
     for (const dep of item.appDependencies) problems.push(`${name} imports app code (${dep})`);
     for (const dep of item.dependencies.filter((d) => FRAMEWORK.test(d))) problems.push(`${name} imports ${dep}, a framework package`);
-    if (item.files.some((f) => f.endsWith('.vue'))) problems.push(`${name} has a .vue file`);
+    if (item.files.some((f) => /\.(vue|tsx)$/.test(f))) problems.push(`${name} has a component file (.vue or .tsx)`);
+  }
+  return problems;
+}
+
+/**
+ * The text without formatting: the starters have their own Prettier versions, the code is what must
+ * match. A union that breaks over lines starts with `|`, one that fits on a line does not.
+ */
+const squash = (text) => text.replace(/\s+/g, '').replace(/=\|/g, '=');
+
+/**
+ * Core is one package for every framework, built from one starter, so the other starters must
+ * carry the same files for those items. `sources` is `[{ framework, registry, sourceRoot }]`; the
+ * first is the one the package is built from. Returns the differences.
+ */
+export function checkCoreParity(sources) {
+  const [base, ...others] = sources;
+  if (!base?.registry.core) return [];
+  const problems = [];
+  for (const other of others) {
+    for (const name of base.registry.core.items) {
+      const a = base.registry.items.find((i) => i.name === name);
+      const b = other.registry.items.find((i) => i.name === name);
+      if (!a || !b) {
+        problems.push(`core: ${name} is not an item of the ${other.framework} kit`);
+        continue;
+      }
+      const same = a.files.length === b.files.length && a.files.every((f, i) => f === b.files[i]);
+      if (!same) {
+        problems.push(`core: ${name} has other files in ${other.framework} (${a.files.join(', ')} vs ${b.files.join(', ')})`);
+        continue;
+      }
+      for (const file of a.files) {
+        const mine = readFileSync(join(base.sourceRoot, file), 'utf8');
+        const theirs = readFileSync(join(other.sourceRoot, file), 'utf8');
+        if (squash(mine) !== squash(theirs)) problems.push(`core: ${file} differs between ${base.framework} and ${other.framework}`);
+      }
+    }
   }
   return problems;
 }

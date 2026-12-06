@@ -1,5 +1,5 @@
 // `kit init`: the project setup the kit's components rely on and `add` does not touch. Each step
-// patches a file of the Vite + Vue scaffold when it has the expected shape, leaves it alone when
+// patches a file of the Vite + Vue or Vite + React scaffold when it has the expected shape, leaves it alone when
 // the step is already done, and otherwise returns the snippet to paste (never a guess).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,13 +11,19 @@ const result = (file, status, note, snippet) => ({ file, status, note, ...(snipp
 /** The line end style of a text: `;` after statements or not. */
 const usesSemicolons = (text) => /^import .*;\s*$/m.test(text);
 
-function patchViteConfig(root) {
+// What differs per framework: the Vite plugin, the entry files and the scaffold's own stylesheet.
+const SETUP = {
+  vue: { plugin: 'vue()', entries: ['main.ts', 'main.js'], entry: 'main.ts', scaffoldCss: /import\s+['"]\.\/style\.css['"]/, scaffoldName: './style.css' },
+  react: { plugin: 'react()', entries: ['main.tsx', 'main.jsx'], entry: 'main.tsx', scaffoldCss: /import\s+['"]\.\/index\.css['"]/, scaffoldName: './index.css' },
+};
+
+function patchViteConfig(root, { plugin }) {
   const name = ['vite.config.ts', 'vite.config.mts', 'vite.config.js'].find((file) => existsSync(join(root, file)));
   const snippet = [
     "import tailwindcss from '@tailwindcss/vite'",
     "import { fileURLToPath, URL } from 'node:url'",
     '',
-    'plugins: [vue(), tailwindcss()],',
+    `plugins: [${plugin}, tailwindcss()],`,
     "resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },",
   ].join('\n');
   if (!name) return result('vite.config.ts', 'manual', 'not found. In your Vite config add:', snippet);
@@ -79,15 +85,15 @@ function patchTsconfig(root) {
   return result(name, 'patched', 'paths for @/* added');
 }
 
-function patchMain(root, srcDir) {
-  const name = ['main.ts', 'main.js'].map((file) => join(srcDir, file)).find((file) => existsSync(join(root, file)));
+function patchMain(root, srcDir, setup) {
+  const name = setup.entries.map((file) => join(srcDir, file)).find((file) => existsSync(join(root, file)));
   const line = "import './css/index.css'";
-  if (!name) return result(`${srcDir}/main.ts`, 'manual', 'not found. In your entry file add:', `${line};`);
+  if (!name) return result(`${srcDir}/${setup.entry}`, 'manual', 'not found. In your entry file add:', `${line};`);
 
   const path = join(root, name);
   const original = read(path);
-  const template = /import\s+['"]\.\/style\.css['"]/.test(original)
-    ? " (the Vite template's own import './style.css' is still there and restyles the page: remove it)"
+  const template = setup.scaffoldCss.test(original)
+    ? ` (the Vite template's own import '${setup.scaffoldName}' is still there and restyles the page: remove it)`
     : '';
   if (/css\/index\.css/.test(original)) return result(name, 'done', `already imports css/index.css${template}`);
   if (!existsSync(join(root, srcDir, 'css/index.css'))) {
@@ -105,6 +111,7 @@ function patchMain(root, srcDir) {
 }
 
 /** Runs every step. Idempotent: a second run reports `done` everywhere. */
-export function initProject({ targetRoot, srcDir = 'src' }) {
-  return [patchViteConfig(targetRoot), patchTsconfig(targetRoot), patchMain(targetRoot, srcDir)];
+export function initProject({ targetRoot, srcDir = 'src', framework = 'vue' }) {
+  const setup = SETUP[framework];
+  return [patchViteConfig(targetRoot, setup), patchTsconfig(targetRoot), patchMain(targetRoot, srcDir, setup)];
 }
