@@ -117,6 +117,23 @@ const expandExamples = (src: string) =>
     .replace(EXAMPLE, (_, name, attrs) => `<Preview name="${name}"${attrs}>\n<template #code>\n\n<<< @/examples/${name}.vue\n\n</template>\n</Preview>`)
     .replace(INSTALL, (_, item) => `<Install item="${item}">\n<template #manual>\n\n${readFileSync(new URL(`./generated/files/${item.replace(/\//g, '__')}.md`, import.meta.url), 'utf8')}\n\n</template>\n</Install>`);
 
+// The pages every reader gets, whichever kit they use.
+const gettingStarted = {
+  text: 'Getting started',
+  items: [
+    { text: 'Introduction', link: '/docs/introduction' },
+    { text: 'Installation', link: '/docs/installation' },
+    { text: 'Adding pieces', link: '/docs/adding' },
+    { text: 'Updating', link: '/docs/updating' },
+    { text: 'Removing', link: '/docs/removing' },
+    { text: 'Theming and variants', link: '/docs/theming' },
+    { text: 'AI agents', link: '/docs/agents' },
+    { text: 'MCP server', link: '/docs/mcp' },
+    { text: 'CLI reference', link: '/docs/cli' },
+  ],
+};
+
+const reactSidebar = JSON.parse(readFileSync(new URL('./generated/react-sidebar.json', import.meta.url), 'utf8'));
 const fonts: string[] = JSON.parse(readFileSync(new URL('./generated/fonts.json', import.meta.url), 'utf8'));
 
 export default defineConfig({
@@ -146,25 +163,14 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: 'Docs', link: '/docs/introduction' },
-      { text: 'Components', link: '/forms/overview' },
+      { text: 'Vue', link: '/forms/overview', activeMatch: '^/(forms|components|composables|lib|utils)/' },
+      { text: 'React', link: '/react/', activeMatch: '^/react/' },
       { text: 'npm', link: 'https://www.npmjs.com/package/@masarat-tech/kit' },
     ],
-    sidebar: [
-      {
-        text: 'Getting started',
-        items: [
-          { text: 'Introduction', link: '/docs/introduction' },
-          { text: 'Installation', link: '/docs/installation' },
-          { text: 'Adding pieces', link: '/docs/adding' },
-          { text: 'Updating', link: '/docs/updating' },
-          { text: 'Removing', link: '/docs/removing' },
-          { text: 'Theming and variants', link: '/docs/theming' },
-          { text: 'AI agents', link: '/docs/agents' },
-          { text: 'CLI reference', link: '/docs/cli' },
-        ],
-      },
-      ...sections.map(([text, pages]) => ({ text, collapsed: false, items: pages.map(([page, link]) => ({ text: page, link })) })),
-    ],
+    sidebar: {
+      '/react/': [gettingStarted, ...reactSidebar],
+      '/': [gettingStarted, ...sections.map(([text, pages]) => ({ text, collapsed: false, items: pages.map(([page, link]) => ({ text: page, link })) }))],
+    },
     search: { provider: 'local' },
     outline: { level: [2, 3], label: 'On this page' },
   },

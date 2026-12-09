@@ -30,3 +30,5 @@ Each rule applies to the files it is about (forms to `.vue` and schema files...)
 Your own text in `AGENTS.md` is never touched: the kit writes only between its `kit:start` and `kit:end` markers.
 
 The `verify` skill tells the agent how to check its work: lint the changed files, type-check, run the nearest test.
+
+An agent can also look the kit up while it works, through the [MCP server](/docs/mcp).

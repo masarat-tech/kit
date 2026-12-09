@@ -1,6 +1,6 @@
 {
   "name": "@masarat-tech/kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "description": "Installs shared Vue or React components, hooks and logic from the Masarat starters into your project, then you own them.",
   "bin": {
@@ -24,6 +24,7 @@
     "kit.config.mjs",
     "descriptions.mjs",
     "files",
+    "guides",
     "CATALOG.vue.md",
     "CATALOG.react.md",
     "README.md",

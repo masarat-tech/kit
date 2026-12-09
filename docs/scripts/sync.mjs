@@ -61,3 +61,6 @@ for (const file of vueFiles(components)) {
 }
 writeFileSync(join(generated, 'api.json'), JSON.stringify(api));
 console.log(`docs: ${items.length} kit items installed, ${Object.keys(api).length} component APIs read`);
+
+// 5. The React pages, written from the React starter (code only, no live previews).
+await import('./react-pages.mjs');
