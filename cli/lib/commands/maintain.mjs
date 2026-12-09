@@ -40,6 +40,7 @@ export const maintainCommands = {
         console.log(`${from.registry.core.package}: ${core.items.length} items, ${core.files} files in ${dir} (then pnpm build there)`);
       }
       for (const [path, text] of renderDocs({ targets: built, home: paths.home })) {
+        mkdirSync(dirname(path), { recursive: true });
         writeFileSync(path, text);
         console.log(`docs: ${path}`);
       }

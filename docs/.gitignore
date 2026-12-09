@@ -5,3 +5,9 @@ node_modules
 .vitepress/kit
 .vitepress/generated
 kit.lock.json
+# Written by scripts/react-pages.mjs (react/index.md is by hand).
+react/components
+react/hooks
+react/utils
+react/other
+react/guides

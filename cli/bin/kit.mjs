@@ -9,7 +9,7 @@ import { TEMPLATE_DIR } from '../lib/lint.mjs';
 import { maintainCommands } from '../lib/commands/maintain.mjs';
 import { projectCommands } from '../lib/commands/project.mjs';
 import { KitError } from '../lib/install.mjs';
-import { descriptionsFor, detectFramework, resolveConfig } from '../lib/frameworks.mjs';
+import { FRAMEWORKS, descriptionsFor, detectFramework, resolveConfig } from '../lib/frameworks.mjs';
 import { maintained } from '../lib/maintain.mjs';
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -79,6 +79,20 @@ async function contextFor(name, flags) {
     }
     const registries = name === 'check' ? Object.fromEntries(targets.map((t) => [t.framework, loadRegistry(t.framework)])) : null;
     return { targets, registries, paths };
+  }
+
+  // The MCP server serves both kits; the framework only picks the default of a tool call.
+  if (name === 'mcp') {
+    const registries = Object.fromEntries(FRAMEWORKS.map((framework) => [framework, loadRegistry(framework)]));
+    let defaultFramework = flags.framework ?? null;
+    if (!defaultFramework) {
+      try {
+        defaultFramework = detectFramework(resolve(flags.to ?? process.cwd()));
+      } catch {
+        // not in a project: every tool call names its framework
+      }
+    }
+    return { registries, defaultFramework, guidesDir: join(home, 'guides'), paths, version: JSON.parse(readFileSync(join(home, 'package.json'), 'utf8')).version };
   }
 
   const targetRoot = resolve(flags.to ?? process.cwd());

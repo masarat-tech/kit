@@ -15,6 +15,7 @@ pnpm dlx @masarat-tech/kit <command> [options]
 | `remove <piece...>` | Deletes a piece's files you did not edit, and its exports. |
 | `list [--type component]` | Every piece, with what it is for. |
 | `info <piece>` | One piece: files, packages, what it brings. |
+| `mcp` | Runs the kit as an MCP server for AI assistants, see [MCP server](/docs/mcp). |
 
 ## Options
 

@@ -8,7 +8,7 @@ It is not a component library you install and import from `node_modules`. The `k
 
 There is one kit per framework, built from one starter each, with the same pieces under the same names: a `Field.Text` is a `Field.Text` in both. The CLI picks the kit from your `package.json` (`react` or `vue`) and remembers it in `kit.lock.json`; `--framework vue|react` overrides it.
 
-What the framework changes: Vue forms use vee-validate and fields are bound by `name` or `v-model`; React forms use react-hook-form and fields are bound by `name` inside a `Form`, or by `value` and `onValueChange` on their own. Vue has `composables/`, React has `hooks/`. The component pages of this site show the Vue components (live); the React ones take the same props, with callbacks (`onValueChange`, `onSort`...) where Vue has events.
+What the framework changes: Vue forms use vee-validate and fields are bound by `name` or `v-model`; React forms use react-hook-form and fields are bound by `name` inside a `Form`, or by `value` and `onValueChange` on their own. Vue has `composables/`, React has `hooks/`. The Vue pages of this site have live previews. The [React pages](/react/) are written from the React starter's code (props, exports, source), without previews; React components take the same props, with callbacks (`onValueChange`, `onSort`...) where Vue has events.
 
 ## Why copy
 

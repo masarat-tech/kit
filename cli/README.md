@@ -80,6 +80,7 @@ The two kits have the same pieces under the same names, apart from the framework
 | `kit diff [item...]` | Before updating: lists which installed files the kit changed, added or dropped, and which you edited. With an item, prints the changes as a diff. |
 | `kit list [--type component]` | Every item of your framework's kit with a one-line description. |
 | `kit info <item>` | One item: its files, packages and the items it brings. |
+| `kit mcp` | Runs the kit as an MCP server (stdio) so an AI assistant can look up items, source, guides and rules. Read-only. Setup: the docs, "MCP server". |
 
 ### What init changes
 

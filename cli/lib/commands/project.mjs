@@ -11,6 +11,7 @@ import { LOCK_FILE, findObsolete, hashText, readLock, writeLock } from '../lock.
 import { applyUpdate, installedItems, planUpdate } from '../update.mjs';
 import { applyRemove, planRemove } from '../remove.mjs';
 import { unifiedDiff } from '../diff.mjs';
+import { createKitTools, serve } from '../mcp.mjs';
 import { defaultRun, detectPackageManager, installCommand, installPackages, removeCommand, runScript } from '../packageManager.mjs';
 
 const projectOf = (flags) => {
@@ -275,6 +276,17 @@ export const projectCommands = {
       if (item.dependencies.length) console.log(`\nPackages: ${item.dependencies.join(', ')}`);
       if (registry.core?.items.includes(item.name)) console.log(`\nAlso in ${registry.core.package}: a project that depends on it gets this item from there.`);
       console.log(others.length ? `\nAdding it also adds ${others.length} item(s): ${others.join(', ')}` : '\nIt needs no other item.');
+    },
+  },
+
+  mcp: {
+    usage: 'kit mcp [--framework vue|react]',
+    summary: 'Run the kit as an MCP server (stdio): an AI assistant looks up items, their source, the guides and the rules. Read-only.',
+    run({ flags }, { registries, defaultFramework, guidesDir, paths, version }) {
+      const tools = createKitTools({ registries, bundleOf: paths.bundleOf, guidesDir, defaultFramework });
+      // stdout carries the protocol: anything else goes to stderr.
+      console.error(`kit mcp ${version}: ${defaultFramework ?? 'no'} default framework; waiting for an MCP client on stdin.`);
+      return serve({ tools, serverInfo: { name: 'masarat-kit', version }, input: process.stdin, output: process.stdout });
     },
   },
 };

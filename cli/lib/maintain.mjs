@@ -1,6 +1,6 @@
 // What `kit build` and `kit check` share: the registry built from each starter with the kit's config,
 // and the list of problems that must stop a release.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { buildRegistry } from './buildRegistry.mjs';
 import { checkCore, checkCoreParity } from './core.mjs';
@@ -55,6 +55,11 @@ export function renderDocs({ targets, home }) {
   const from = targets.find((t) => t.framework === t.config.core?.from);
   const readme = from?.config.core.dir ? join(resolve(home, from.config.core.dir), 'README.md') : null;
   if (readme && existsSync(readme)) docs.set(readme, withExports(readFileSync(readme, 'utf8'), renderCoreExports(from.registry, from.sourceRoot)));
+  // The guides the MCP server serves: the docs site's pages about the kit itself, packed with the CLI.
+  const guides = resolve(home, '../docs/docs');
+  if (existsSync(guides)) for (const file of readdirSync(guides).filter((f) => f.endsWith('.md'))) docs.set(join(home, 'guides', file), readFileSync(join(guides, file), 'utf8'));
+  const react = resolve(home, '../docs/react/index.md');
+  if (existsSync(react)) docs.set(join(home, 'guides', 'react.md'), readFileSync(react, 'utf8'));
   return docs;
 }
 
