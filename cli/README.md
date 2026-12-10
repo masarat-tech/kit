@@ -73,7 +73,7 @@ The two kits have the same pieces under the same names, apart from the framework
 
 | Command | What it does |
 | --- | --- |
-| `kit init` | Prepares the project (Vue or React): `@/` alias and Tailwind in the Vite config, `paths` in tsconfig, the kit stylesheet in `main.ts`, ESLint and Prettier (and installs them). `--agent <names>` adds agent rules, `--hooks` a pre-commit hook (husky + lint-staged), `--no-lint` skips ESLint and Prettier, `--no-install` prints the install command. |
+| `kit init` | Prepares the project (Vue or React): `@/` alias and Tailwind in the Vite config, `paths` in tsconfig, the kit stylesheet in `main.ts`, ESLint and Prettier (and installs them). `--agent <names>` adds agent rules, `--hooks` git hooks (husky): `pre-commit` and `pre-push`, `--no-lint` skips ESLint and Prettier, `--no-install` prints the install command. |
 | `kit add <item...>` | Copies the items and every item they need, and installs their packages. A file you changed is kept (`--overwrite` replaces it); `--dry-run` shows what would change; `--no-install` prints the install commands instead of running them. |
 | `kit update` | Brings everything installed to this kit version: replaces the files you did not edit, adds new ones, removes the ones the kit dropped, lists the files you edited so you can merge by hand, and installs packages a new version needs. Lint and agent files too. `--dry-run` first. |
 | `kit remove <item...>` | Takes items out: deletes their files you did not edit, removes their barrel lines and `Field` entries, keeps and lists the files you edited. Refuses an item another installed item needs. Lists the packages nothing uses any more (it does not uninstall them). |
@@ -87,7 +87,9 @@ The two kits have the same pieces under the same names, apart from the framework
 Nothing is overwritten. For each step it either makes the change, says it is already done, or prints the snippet to add yourself.
 
 - `vite.config.*`: the Tailwind plugin and the `@` alias. `tsconfig`: `"@/*": ["./src/*"]`. `src/main.ts` (Vue) or `src/main.tsx` (React): `import './css/index.css'` (after `kit add css/index`; remove the Vite template's `style.css` / `index.css` import).
-- ESLint and Prettier: `eslint.config.ts`, `.prettierrc`, `.prettierignore` and the `lint`, `lint:fix`, `format` scripts. If you already have a config in any form (`.eslintrc.*`, a `prettier` key, a script of the same name), yours stays and init tells you where the kit's copy is to compare. With `--hooks`: `.husky/pre-commit`, the `prepare` script and a `lint-staged` block.
+- ESLint and Prettier: `eslint.config.ts`, `.prettierrc`, `.prettierignore` and the `lint`, `lint:fix`, `format` scripts. If you already have a config in any form (`.eslintrc.*`, a `prettier` key, a script of the same name), yours stays and init tells you where the kit's copy is to compare.
+- `pnpm verify`: `scripts/verify.mjs` and the scripts `verify`, `format:check`, `audit:deps`, `scan` and `scan:secrets`. `verify` runs the Prettier check, ESLint, the `type-check` script, the build, `pnpm audit --audit-level high` and a trivy scan (HIGH and CRITICAL, vulnerabilities and secrets), then prints one line per step and exits 1 if any failed. It never rewrites files unless you pass `--fix`; `--fast` skips build, audit and scan, `--only lint,build` picks steps. A step is skipped, and listed as skipped, when its script does not exist, when trivy is not installed (`brew install trivy`) or when you are offline. A finding always fails. The agent rules tell the agent to run it before it reports a task done. It uses pnpm for now.
+- With `--hooks`: `.husky/pre-commit` (lint-staged on the staged files, then `type-check` and a trivy secret scan), `.husky/pre-push` (`verify`, then `test:unit --run`), the `prepare` script and a `lint-staged` block. Each hook step runs only when the project has its script.
 
 ### Agent rules
 

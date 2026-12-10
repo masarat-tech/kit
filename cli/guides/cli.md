@@ -27,7 +27,7 @@ pnpm dlx @masarat-tech/kit <command> [options]
 | `--no-install` | add, init, update | Prints the install commands instead of running them. |
 | `--overwrite` | add | Replaces files that differ from the kit. |
 | `--agent <names>` | init | `claude`, `cursor`, `codex`, `copilot`, comma-separated. |
-| `--hooks` | init | Adds a pre-commit hook (husky + lint-staged) that lints staged files. |
+| `--hooks` | init | Adds git hooks (husky): `pre-commit` lints the staged files, type-checks and scans for secrets; `pre-push` runs `pnpm verify` and the tests. |
 | `--no-lint` | init | Skips ESLint and Prettier. |
 | `--src-dir <dir>` | all | Your source folder, if it is not `src`. |
 | `--type <type>` | list | `component`, `composable` (Vue) or `hook` (React), `lib`, `util`, `tokens`, `types`, `constants`. |

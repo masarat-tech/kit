@@ -36,7 +36,9 @@ const core = {
 // What both frameworks share: the Tailwind plugins the styles need at build time, the lint scripts
 // and the agent rules that do not depend on the UI library.
 const tooling = ['@tailwindcss/vite', '@iconify/tailwind4', '@iconify-json/hugeicons', 'tw-animate-css'];
-const lintScripts = ['lint', 'lint:fix', 'format'];
+// `verify` runs the rest: lint, format check, types, build, audit and the trivy scan. Its steps skip
+// themselves when the project lacks the script, so a project that only has `lint` still works.
+const lintScripts = ['lint', 'lint:fix', 'format', 'format:check', 'audit:deps', 'scan', 'scan:secrets', 'verify'];
 
 // Files that are app code in both starters: never shipped, and a shared item importing them is flagged.
 const sharedApp = [
@@ -76,16 +78,18 @@ export default {
 
       // Lint and format setup `kit init` writes into a project: the starter's own files (paths from
       // the starter root), each with the packages it needs, and the package.json scripts that run
-      // them. `hooks` is what `kit init --hooks` adds on top: a pre-commit hook running lint-staged.
+      // them. `hooks` is what `kit init --hooks` adds on top: pre-commit (lint-staged, types, secret scan)
+      // and pre-push (verify, tests) hooks.
       lint: {
         files: {
           'eslint.config.ts': ['eslint', '@eslint/js', 'typescript-eslint', 'eslint-plugin-vue', 'eslint-config-prettier', 'globals', 'jiti'],
           '.prettierrc': ['prettier', 'prettier-plugin-tailwindcss'],
           '.prettierignore': [],
+          'scripts/verify.mjs': [],
         },
         scripts: lintScripts,
         hooks: {
-          files: { '.husky/pre-commit': ['husky', 'lint-staged'] },
+          files: { '.husky/pre-commit': ['husky', 'lint-staged'], '.husky/pre-push': ['husky'] },
           scripts: ['prepare'],
           // package.json keys copied as they are in the starter.
           keys: ['lint-staged'],
@@ -165,10 +169,11 @@ export default {
           ],
           '.prettierrc': ['prettier', 'prettier-plugin-tailwindcss'],
           '.prettierignore': [],
+          'scripts/verify.mjs': [],
         },
         scripts: lintScripts,
         hooks: {
-          files: { '.husky/pre-commit': ['husky', 'lint-staged'] },
+          files: { '.husky/pre-commit': ['husky', 'lint-staged'], '.husky/pre-push': ['husky'] },
           scripts: ['prepare'],
           keys: ['lint-staged'],
         },
