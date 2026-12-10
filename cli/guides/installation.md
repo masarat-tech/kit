@@ -50,7 +50,7 @@ pnpm dlx @masarat-tech/kit init --agent claude
 
 Then remove the Vite template's own stylesheet import from the entry file (`./style.css` in Vue, `./index.css` in React); it restyles the page.
 
-Options: `--agent claude,cursor,codex,copilot` (any of them), `--hooks` for a pre-commit hook that lints the staged files, `--no-lint` to skip ESLint and Prettier.
+Options: `--agent claude,cursor,codex,copilot` (any of them), `--hooks` for git hooks (pre-commit: lint the staged files, type-check, scan for secrets; pre-push: `pnpm verify` and the tests), `--no-lint` to skip ESLint and Prettier.
 
 ## 4. Wire the app once
 

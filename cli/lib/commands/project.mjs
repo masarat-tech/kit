@@ -112,6 +112,9 @@ export const projectCommands = {
       console.log('\n+ added, ~ changed, = already set up, ! yours is kept or do it by hand.');
       provide({ targetRoot, devDeps: lint?.missing ?? [], allowBuilds: registry.allowBuilds, flags, what: 'the lint and format tools' });
       if (flags.hooks) setUpHooks({ targetRoot, flags });
+      if (lint?.steps.some((step) => step.file === 'package.json scripts.verify' && step.status === 'added')) {
+        console.log('\n`pnpm verify` runs lint, format check, types, build, `pnpm audit` and a trivy scan, and skips any step it cannot run.\nThe scan needs trivy (brew install trivy). verify, audit:deps and the hooks use pnpm for now.');
+      }
       if (agents.length) console.log(`\nAgent rules for ${agents.join(', ')}: kit add and kit update keep them in step with your items.`);
       console.log('\nNext: kit add <item...>   (see kit list)');
     },
