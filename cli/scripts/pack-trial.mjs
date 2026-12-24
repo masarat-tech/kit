@@ -41,12 +41,12 @@ const KITS = {
   vue: {
     dep: { vue: '^3.5.0' },
     starter: resolve(home, '..', '..', 'vue-starter-project', 'src'),
-    mustExist: ['src/components/ui/button/Button.vue', 'src/utils/format/index.ts', 'src/lib/table/index.ts', 'src/components/index.ts'],
+    mustExist: ['src/components/ui/button/Button.vue', 'src/components/index.ts'],
   },
   react: {
     dep: { react: '^19.0.0' },
     starter: resolve(home, '..', '..', 'react-starter-project', 'src'),
-    mustExist: ['src/components/ui/button/Button.tsx', 'src/utils/format/index.ts', 'src/lib/table/index.ts', 'src/components/index.ts'],
+    mustExist: ['src/components/ui/button/Button.tsx', 'src/components/index.ts'],
   },
 };
 
@@ -61,11 +61,14 @@ for (const [framework, kitSpec] of Object.entries(KITS)) {
   const written = walk(join(project, 'src')).length;
   const missing = kitSpec.mustExist.filter((file) => !existsSync(join(project, file)));
   if (missing.length || !written) fail(`${framework}: missing ${missing.join(', ')}`);
+  // Core items (utils/format, lib/table) come from the kit-core package and are never copied.
+  const copiedCore = ['src/utils/format/index.ts', 'src/lib/table/index.ts'].filter((file) => existsSync(join(project, file)));
+  if (copiedCore.length) fail(`${framework}: core files were copied: ${copiedCore.join(', ')}`);
   if (JSON.parse(readFileSync(join(project, 'kit.lock.json'), 'utf8')).framework !== framework) fail(`${framework}: the lock does not record the framework`);
 
   // What the package installs must be byte-identical to what the starter would install.
   const starter = kitSpec.starter;
-  const differs = existsSync(starter) ? kitSpec.mustExist.slice(0, 3).filter((file) => readFileSync(join(project, file), 'utf8') !== readFileSync(join(starter, file.replace(/^src\//, '')), 'utf8')) : [];
+  const differs = existsSync(starter) ? kitSpec.mustExist.slice(0, 1).filter((file) => readFileSync(join(project, file), 'utf8') !== readFileSync(join(starter, file.replace(/^src\//, '')), 'utf8')) : [];
   if (differs.length) fail(`${framework}: differs from the starter: ${differs.join(', ')}`);
 
   // init writes the lint files from the bundle; dotfiles must survive npm pack.

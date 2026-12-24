@@ -100,7 +100,7 @@ export function syncAgentsBlock({ targetRoot, text, dryRun = false }) {
 export function syncAgents({ targetRoot, registry, templateRoot, dryRun = false }) {
   const lock = readLock(targetRoot);
   if (!registry.agents || !lock.agents.length) return [];
-  const installed = registry.items.filter((item) => item.files.some((file) => lock.files[file]));
+  const installed = registry.items.filter((item) => item.files.some((file) => lock.files[file]) || lock.core?.includes(item.name));
   const { files, block } = renderAgentFiles({ spec: registry.agents, templateRoot, agents: lock.agents, installed, core: registry.core });
   const steps = syncProjectFiles({ targetRoot, kind: 'agents', wanted: files, dryRun });
   const blockStep = syncAgentsBlock({ targetRoot, text: block, dryRun });

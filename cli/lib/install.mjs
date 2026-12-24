@@ -155,7 +155,7 @@ export function applyInstall(plan, { sourceRoot, targetRoot, srcDir = 'src', ove
     writeFileSync(entry.to, entry.text);
   }
 
-  if (!dryRun) recordInstalled(targetRoot, plan.files, { overwrite: replaces, framework: plan.framework, layout: plan.layout });
+  if (!dryRun) recordInstalled(targetRoot, plan.files, { overwrite: replaces, framework: plan.framework, layout: plan.layout, core: plan.viaPackage });
 
   const installed = new Set(plan.files.map((f) => f.file));
   const targetSrc = join(targetRoot, srcDir);

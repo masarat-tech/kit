@@ -21,24 +21,27 @@ export function readLock(targetRoot) {
   const file = join(targetRoot, LOCK_FILE);
   if (!existsSync(file)) return { version: 1, framework: null, files: {}, project: {}, agents: [] };
   const lock = JSON.parse(readFileSync(file, 'utf8'));
-  return { version: 1, framework: lock.framework ?? null, ...(lock.layout ? { layout: lock.layout } : {}), files: lock.files ?? {}, project: lock.project ?? {}, agents: lock.agents ?? [] };
+  return { version: 1, framework: lock.framework ?? null, ...(lock.layout ? { layout: lock.layout } : {}), ...(lock.core?.length ? { core: lock.core } : {}), files: lock.files ?? {}, project: lock.project ?? {}, agents: lock.agents ?? [] };
 }
 
 const sorted = (object) => Object.fromEntries(Object.entries(object).sort(([a], [b]) => a.localeCompare(b)));
 
 export function writeLock(targetRoot, lock) {
   const out = { version: 1, ...(lock.framework ? { framework: lock.framework } : {}), ...(lock.layout && lock.layout !== 'standard' ? { layout: lock.layout } : {}), files: sorted(lock.files) };
+  if (lock.core?.length) out.core = [...new Set(lock.core)].sort();
   if (lock.agents?.length) out.agents = [...lock.agents].sort();
   if (Object.keys(lock.project ?? {}).length) out.project = sorted(lock.project);
   writeFileSync(join(targetRoot, LOCK_FILE), JSON.stringify(out, null, 2) + '\n');
 }
 
 /** Records the files `add` wrote or found identical. A file you changed and kept is not recorded. */
-export function recordInstalled(targetRoot, entries, { overwrite, framework = null, layout = null }) {
+export function recordInstalled(targetRoot, entries, { overwrite, framework = null, layout = null, core = [] }) {
   const replaces = typeof overwrite === 'function' ? overwrite : () => overwrite;
   const lock = readLock(targetRoot);
   if (framework) lock.framework = framework;
   if (layout) lock.layout = layout;
+  // Core items are never copied; the lock remembers them so their agent rules still follow.
+  if (core.length) lock.core = [...new Set([...(lock.core ?? []), ...core])];
   for (const entry of entries) {
     if (entry.status === 'differs' && !replaces(entry)) continue;
     lock.files[entry.file] = hashText(entry.text);
