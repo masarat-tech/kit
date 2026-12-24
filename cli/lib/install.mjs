@@ -166,7 +166,7 @@ export function applyInstall(plan, { sourceRoot, targetRoot, srcDir = 'src', ove
   const registriesSynced = [];
   for (const file of plan.registries) {
     const result = syncRegistry({ sourceRoot, targetSrc, file, targetFile: place(file), present, dryRun });
-    if (result.added.length || result.unmergeable) registriesSynced.push({ file, ...result });
+    if (result.added.length || result.unmergeable) registriesSynced.push({ file, rel: place(file), ...result });
     if (result.added.length || existsSync(join(targetSrc, place(file)))) installed.add(file);
   }
 
@@ -178,7 +178,7 @@ export function applyInstall(plan, { sourceRoot, targetRoot, srcDir = 'src', ove
     const known = new Set([...existing.replace(/\r\n/g, '\n').matchAll(EXPORT_STATEMENT)].map((match) => flat(match[0])));
     const missing = lines.filter((line) => !known.has(flat(line)));
     if (!missing.length) continue;
-    barrelsAdded.push({ barrel, lines: missing });
+    barrelsAdded.push({ barrel, rel: place(barrel), lines: missing });
     if (dryRun) continue;
     mkdirSync(dirname(target), { recursive: true });
     const eol = existing.includes('\r\n') ? '\r\n' : '\n';

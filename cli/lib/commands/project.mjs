@@ -87,12 +87,13 @@ function agentsOf(flag) {
 }
 
 function printSynced(result, srcDir) {
-  for (const { file, added, created, unmergeable } of result.registriesSynced) {
+  for (const { file: registryFile, rel, added, created, unmergeable } of result.registriesSynced) {
+    const file = rel ?? registryFile;
     if (unmergeable) console.log(`\n${srcDir}/${file} has no object to merge into; add these by hand: ${added.join(', ')}`);
     else console.log(`\n${created ? 'Created' : 'Updated'} ${srcDir}/${file}: ${added.join(', ')}`);
   }
-  for (const { barrel, lines } of result.barrelsAdded) {
-    console.log(`\n${result.dryRun ? 'Would add' : 'Added'} ${lines.length} export(s) to ${srcDir}/${barrel}`);
+  for (const { barrel, rel, lines } of result.barrelsAdded) {
+    console.log(`\n${result.dryRun ? 'Would add' : 'Added'} ${lines.length} export(s) to ${srcDir}/${rel ?? barrel}`);
   }
 }
 
