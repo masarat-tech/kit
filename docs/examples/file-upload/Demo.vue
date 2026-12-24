@@ -2,7 +2,7 @@
   import { ref } from 'vue';
   import { Field } from '@/components/form';
   import { DOCUMENT_TYPES } from '@/components/form/shared/fileTypes';
-  import type { MediaValue } from '@/utils/media';
+  import type { MediaValue } from '@masarat-tech/kit-core/utils/media';
 
   const files = ref<MediaValue[]>([]);
 </script>

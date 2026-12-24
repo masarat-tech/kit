@@ -23,7 +23,7 @@ cn('px-4 py-2', isActive && 'bg-bg-primary-default', props.class); // 'px-2' in 
 <Install item="utils/clipboard" />
 
 ```ts
-import { copyToClipboard, readClipboardText } from '@/utils/clipboard';
+import { copyToClipboard, readClipboardText } from '@masarat-tech/kit-core/utils/clipboard';
 
 if (await copyToClipboard(invoice.number)) success('Copied');
 await copyToClipboard({ text: 'Plain fallback', html: '<b>Rich</b> version' });
@@ -37,7 +37,7 @@ They answer `true`/`false` (or `null`) instead of throwing when the browser bloc
 <Install item="utils/countries" />
 
 ```ts
-import { allCountries, countryCodeToFlag } from '@/utils/countries';
+import { allCountries, countryCodeToFlag } from '@masarat-tech/kit-core/utils/countries';
 
 allCountries; // [{ code: 'EG', name: 'Egypt', dialCode: '+20', flag: '🇪🇬' }, …] sorted by name
 countryCodeToFlag('SA'); // '🇸🇦'
@@ -50,7 +50,7 @@ countryCodeToFlag('SA'); // '🇸🇦'
 How components take their text: English defaults, any of which you replace.
 
 ```ts
-import { fillLabel, mergeLabels } from '@/utils/labels';
+import { fillLabel, mergeLabels } from '@masarat-tech/kit-core/utils/labels';
 
 const text = mergeLabels({ remove: 'Remove', maxFiles: 'Up to {max} files' }, props.labels);
 fillLabel(text.maxFiles, { max: 3 }); // 'Up to 3 files'
@@ -63,7 +63,7 @@ Use the same pattern in your own components that take user-facing text.
 <Install item="utils/openExternalLink" />
 
 ```ts
-import { isSafeUrl, openExternalLink } from '@/utils/openExternalLink';
+import { isSafeUrl, openExternalLink } from '@masarat-tech/kit-core/utils/openExternalLink';
 
 openExternalLink('example.com/docs'); // opens https://example.com/docs in a new tab, with noopener
 isSafeUrl('javascript:alert(1)');     // false: only http(s) is allowed

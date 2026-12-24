@@ -62,7 +62,8 @@ function trial(framework) {
       ...setup.tsconfig,
       compilerOptions: {
         ...setup.tsconfig.compilerOptions,
-        paths: { '@/*': ['./src/*'] },
+        // kit-core is a package in real projects (the CLI never copies it); here it resolves to its sources.
+        paths: { '@/*': ['./src/*'], '@masarat-tech/kit-core/*': [resolve(home, config.core.dir, 'src', '*')] },
         strict: true,
         noUnusedLocals: true,
         noUnusedParameters: true,

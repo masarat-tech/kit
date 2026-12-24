@@ -8,7 +8,7 @@
 
 <template>
   <div class="flex w-full max-w-lg flex-col items-center gap-4">
-    <Button variant="danger" outline test-id="break" @click="broken = true">Break the widget</Button>
+    <Button kind="outline" variant="danger" test-id="break" @click="broken = true">Break the widget</Button>
     <ErrorBoundary @reset="broken = false">
       <Fragile :broken="broken" />
       <!-- Without this slot the fallback is a full-page error placeholder. -->

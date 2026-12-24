@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { Button } from '@/components';
   import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-  import { formatCurrency } from '@/utils/format';
+  import { formatCurrency } from '@masarat-tech/kit-core/utils/format';
 </script>
 
 <template>
@@ -10,7 +10,7 @@
       <CardTitle>Monthly revenue</CardTitle>
       <CardDescription>March 2026, all stores</CardDescription>
       <CardAction>
-        <Button size="icon-sm" variant="ghost" icon="hugeicons--more-horizontal" aria-label="More" test-id="more" />
+        <Button size="icon-sm" kind="ghost" icon="hugeicons--more-horizontal" aria-label="More" test-id="more" />
       </CardAction>
     </CardHeader>
     <CardContent>
@@ -18,7 +18,7 @@
       <p class="text-text-success text-sm">+12% from February</p>
     </CardContent>
     <CardFooter>
-      <Button outline size="sm" class="w-full" test-id="report">View report</Button>
+      <Button kind="outline" size="sm" class="w-full" test-id="report">View report</Button>
     </CardFooter>
   </Card>
 </template>

@@ -61,18 +61,24 @@ const SKILL_DIRS = { claude: '.claude/skills', cursor: '.agents/skills', codex: 
  * The files the chosen agents get for the installed items (path -> text), and the AGENTS.md block
  * for Codex, which has no path-scoped rules: it lists each rule with the globs it covers.
  */
-export function renderAgentFiles({ spec, templateRoot, agents, installed }) {
+export function renderAgentFiles({ spec, templateRoot, agents, installed, core = null }) {
   const files = new Map();
+  // The starter's rules name core items by their `@/` path; a project imports them from the package.
+  const viaPackage = (text) => {
+    if (!core) return text;
+    const names = [...core.items].sort((a, b) => b.length - a.length).map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return text.replace(new RegExp(`@/(${names.join('|')})(?![\\w-])`, 'g'), `${core.package}/$1`);
+  };
   const rules = spec.rules.filter((rule) => wanted(rule.items, installed));
   const skills = spec.skills.filter((skill) => wanted(skill.items, installed));
   for (const agent of agents) {
     for (const rule of rules) {
-      const text = readFileSync(join(templateRoot, rule.file), 'utf8').replace(/\r\n/g, '\n');
+      const text = viaPackage(readFileSync(join(templateRoot, rule.file), 'utf8').replace(/\r\n/g, '\n'));
       const out = RULE_FILES[agent](rule, text, parseRule(text).body, agents);
       if (out) files.set(out[0], out[1]);
     }
     for (const skill of skills) {
-      for (const file of skill.files) files.set(`${SKILL_DIRS[agent]}/${skill.name}/${file}`, readFileSync(join(templateRoot, skill.dir, file), 'utf8'));
+      for (const file of skill.files) files.set(`${SKILL_DIRS[agent]}/${skill.name}/${file}`, viaPackage(readFileSync(join(templateRoot, skill.dir, file), 'utf8')));
     }
   }
 

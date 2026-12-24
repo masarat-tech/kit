@@ -22,6 +22,10 @@ It installs `vue-advanced-cropper` for cropping. To upload on submit, add [`useF
 
 The value is one `MediaValue`, or `null`. `allowed-types` defaults to the usual image types; `max-size-mb` limits the size.
 
+## Drag and drop
+
+Every preset (block, horizontal, avatar, small logo) accepts a dropped image, with a dashed overlay while dragging (`data-drop-state` is `active` or `reject`). A dropped image goes through the same checks and the cropper as a picked one. One image is taken per drop; `labels.dropHere` and `labels.dropRejected` set the texts.
+
 ## Examples
 
 ### Presets and cropping

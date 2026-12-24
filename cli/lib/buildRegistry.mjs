@@ -13,6 +13,8 @@ const walk = (dir, out = []) => {
 };
 
 const IMPORT = /import\s+(type\s+)?([\s\S]*?)\s+from\s+['"]([^'"]+)['"]|import\s+['"]([^'"]+)['"]/g;
+// `import('pkg')` of a package (not of `@/...` or a relative file).
+const DYNAMIC_PACKAGE_IMPORT = /import\s*\(\s*['"]((?!\.|@\/)[^'"]+)['"]\s*\)/g;
 const EXPORT_FROM = /export\s+(type\s+)?(\*|\{[^}]*\})(?:\s+as\s+\w+)?\s+from\s+['"]([^'"]+)['"]/g;
 
 // The kinds of source file a kit item can have: Vue single-file components, TypeScript, React
@@ -118,7 +120,9 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
   function importsOf(r) {
     const out = [];
     const text = read(r);
-    const code = r.endsWith('.vue') ? (text.match(/<script[\s\S]*?<\/script>/g) ?? []).join('\n') : text;
+    const source = r.endsWith('.vue') ? (text.match(/<script[\s\S]*?<\/script>/g) ?? []).join('\n') : text;
+    // Commented-out code (a line that starts with `//` or a block comment) is not an import.
+    const code = source.replace(/^\s*\/\*[\s\S]*?\*\//gm, '').replace(/^\s*\/\/.*$/gm, '');
     for (const m of code.matchAll(IMPORT)) {
       // `import type` counts: it is erased at build time, but the project cannot type-check without it
       const spec = m[3] ?? m[4];
@@ -135,6 +139,11 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
     // `export ... from` is a dependency too: the item cannot work without the file it re-exports.
     for (const m of code.matchAll(EXPORT_FROM)) {
       out.push({ spec: m[3], names: [] });
+    }
+    // A lazy `import('pkg')` is a dependency too (the emoji lists), but a lazy import of the
+    // project's own files is left to the field registry.
+    for (const m of code.matchAll(DYNAMIC_PACKAGE_IMPORT)) {
+      out.push({ spec: m[1], names: [] });
     }
     return out;
   }
@@ -266,7 +275,7 @@ export function buildRegistry({ sourceRoot, app, appBound = {}, ambient = [], to
   );
 
   return {
-    registry: { version: 1, packages, tooling: [...tooling], registries: [...registries], ...(core ? { core: { package: core.package, items: [...core.items].sort(), ...(core.meta ? { meta: core.meta } : {}) } } : {}), items: out },
+    registry: { version: 1, packages, tooling: [...tooling], registries: [...registries], ...(core ? { core: { package: core.package, ...(core.version ? { version: core.version } : {}), items: [...core.items].sort(), ...(core.meta ? { meta: core.meta } : {}) } } : {}), items: out },
     coupled,
     kitFileCount: kitFiles.length,
   };

@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { Field } from '@/components/form';
-  import { allCountries } from '@/utils/countries';
+  import { allCountries } from '@masarat-tech/kit-core/utils/countries';
 </script>
 
 <template>

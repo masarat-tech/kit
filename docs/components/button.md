@@ -4,7 +4,7 @@ title: Button
 
 # Button
 
-A button with variants, sizes, an icon and a loading state.
+A button with a colour (`variant`), a shape (`kind`), sizes, an icon and a loading state.
 
 <Example name="button/Demo" />
 
@@ -32,13 +32,15 @@ It also brings `icon` and `utils/index` (the `cn()` helper), which it uses.
 
 ### Variants
 
+`variant` is the colour: `default`, `danger`, `success` or `warning`.
+
 <Example name="button/Variants" />
 
-### Outline
+### Kinds
 
-`outline` works with every colour variant.
+`kind` is the shape: `fill` (default), `outline`, `ghost` or `link`. It combines with every `variant`, so `variant="danger" kind="ghost"` is a red ghost button.
 
-<Example name="button/Outline" />
+<Example name="button/Kinds" />
 
 ### Sizes
 
@@ -86,10 +88,10 @@ export const buttonVariants = cva('inline-flex items-center …', {
 
 Use colour tokens (`bg-bg-*`, `text-text-*`), never raw colours, so the variant works in light and dark mode. See [Theming and variants](/docs/theming).
 
-For an outline look of the new variant, add a `compoundVariants` entry like the existing ones:
+For the other kinds of the new variant, add `compoundVariants` entries like the existing ones:
 
 ```ts
-{ variant: 'info', outline: true, class: 'bg-bg-info-default/10 text-text-info hover:bg-bg-info-default/20' },
+{ variant: 'info', kind: 'outline', class: 'bg-bg-info-default/10 text-text-info hover:bg-bg-info-default/20' },
 ```
 
 ### Change a size or the default

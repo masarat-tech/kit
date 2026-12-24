@@ -84,7 +84,7 @@ test('a project that depends on the core package gets copies that import it, and
   assert.equal(again.files[0].status, 'identical');
 });
 
-test('a project without the package gets plain copies of everything', () => {
+test('a project without the package still never gets core files, and the package is added to its installs', () => {
   const src = source();
   const { registry } = buildRegistry({ sourceRoot: src, app: [], core });
   const target = tmp();
@@ -92,9 +92,10 @@ test('a project without the package gets plain copies of everything', () => {
 
   const plan = planInstall({ registry, names: ['composables/useThing'], sourceRoot: src, targetRoot: target });
 
-  assert.deepEqual(plan.viaPackage, []);
-  assert.equal(plan.files.length, 4);
-  assert.match(plan.files.find((f) => f.file === 'composables/useThing.ts').text, /from '@\/lib\/table'/);
+  assert.deepEqual(plan.viaPackage.sort(), ['lib/table', 'utils/toast']);
+  assert.deepEqual(plan.files.map((f) => f.file), ['composables/useThing.ts']);
+  assert.match(plan.files[0].text, /from '@acme\/core\/lib\/table'/);
+  assert.ok(plan.npm.missing.includes('@acme/core'));
 });
 
 test('writeCorePackage writes relative imports, an exports map and peer dependencies', () => {

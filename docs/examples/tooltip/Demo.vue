@@ -6,13 +6,13 @@
   <div class="flex gap-4">
     <Tooltip>
       <template #trigger>
-        <Button size="icon" outline icon="hugeicons--settings-02" aria-label="Settings" test-id="settings" />
+        <Button kind="outline" size="icon" icon="hugeicons--settings-02" aria-label="Settings" test-id="settings" />
       </template>
       Settings
     </Tooltip>
     <Tooltip>
       <template #trigger>
-        <Button size="icon" outline icon="hugeicons--share-08" aria-label="Share" test-id="share" />
+        <Button kind="outline" size="icon" icon="hugeicons--share-08" aria-label="Share" test-id="share" />
       </template>
       Share with your team
     </Tooltip>

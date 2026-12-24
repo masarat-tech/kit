@@ -11,7 +11,7 @@
     formatPercentage,
     formatRelativeTime,
     formatStatus,
-  } from '@/utils/format';
+  } from '@masarat-tech/kit-core/utils/format';
 
   const locale = ref<'en-US' | 'ar-EG' | 'de-DE'>('en-US');
   const weekAgo = new Date(Date.now() - 7 * 86_400_000);

@@ -13,7 +13,7 @@ Reads the message and the field errors out of whatever your HTTP client throws, 
 ## Usage
 
 ```ts
-import { applyApiErrorToForm, getApiErrorMessage, getApiFieldErrors } from '@/utils/apiError';
+import { applyApiErrorToForm, getApiErrorMessage, getApiFieldErrors } from '@masarat-tech/kit-core/utils/apiError';
 
 getApiErrorMessage(error);             // "Email already taken", or "Something went wrong. Please try again."
 getApiErrorMessage(error, 'Could not save'); // your own fallback
@@ -44,12 +44,16 @@ const save = handleSubmit(async (values) => {
 
 Field errors go under their fields. A message that names no field goes under the field you name last (`email` here), so a sign-in error like "Wrong email or password" shows by the form instead of in a toast.
 
+## Everything in one call
+
+`resolveApiError(error, { fields, fallbackMessage, statusMessages })` reads a failed request once: `cancelled` (an aborted request, show nothing), `status`, a `message` that is always set (the backend's, else `statusMessages[status]`, else the fallback) and the `fieldErrors` that belong to the form (names outside `fields` are dropped). It decides nothing about where to show them: [`useApiErrorState`](/composables/use-api-error-state) does that.
+
 ## Another HTTP client
 
 Teach it once where your client keeps the body:
 
 ```ts
-import { setApiErrorReader } from '@/utils/apiError';
+import { setApiErrorReader } from '@masarat-tech/kit-core/utils/apiError';
 
 // ky: error.response is a Response; read the JSON body beforehand in a hook and keep it on error.body
 setApiErrorReader((error) => (error instanceof HTTPError ? { body: error.body } : undefined));

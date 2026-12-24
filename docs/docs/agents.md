@@ -16,7 +16,7 @@ pnpm dlx @masarat-tech/kit init --agent claude,cursor,codex,copilot
 ## What the rules say
 
 - Reuse a kit piece before writing a new one.
-- Forms: `Field.*` bound by `name`, rules from `@/lib/yup`, server errors with `applyApiErrorToForm`.
+- Forms: `Field.*` bound by `name`, rules from `@masarat-tech/kit-core/lib/yup`, server errors with `applyApiErrorToForm`.
 - Tables: `useDataTable` with `Table`, the backend set once with `configureTable`.
 - Styling: tokens and logical (RTL-safe) classes only.
 - TypeScript, accessibility and security basics.

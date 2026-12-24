@@ -6,7 +6,7 @@
 <template>
   <Popover>
     <template #trigger>
-      <Button outline icon="hugeicons--filter" test-id="filters">Filters</Button>
+      <Button kind="outline" icon="hugeicons--filter" test-id="filters">Filters</Button>
     </template>
     <div class="flex w-64 flex-col gap-3 p-1">
       <p class="font-medium">Filter orders</p>

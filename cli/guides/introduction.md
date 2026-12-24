@@ -44,11 +44,8 @@ What the framework changes: Vue forms use vee-validate and fields are bound by `
 
 ## The core package
 
-The framework-free pieces (formatters, the table contract, the upload port, yup rules, API error reading, routes, permissions, small utils) also ship as one npm package, [`@masarat-tech/kit-core`](https://www.npmjs.com/package/@masarat-tech/kit-core). Choose per project:
+The framework-free pieces (formatters, the table contract, the upload port, yup rules, API error reading, routes, permissions, small utils) also ship as one npm package, [`@masarat-tech/kit-core`](https://www.npmjs.com/package/@masarat-tech/kit-core). Every project uses it, and it is never copied: `kit add` writes no core file into `src/`, and the components it copies import them from the package (`@masarat-tech/kit-core/utils/format`). `pnpm update` updates them, so there is nothing to merge. `kit add` installs the package for you; [Installation](/docs/installation) installs it first.
 
-- **Copies** (the default): `kit add` writes them into `src/` like everything else. Edit them freely; `kit update` brings changes to the ones you did not edit.
-- **The package**: `pnpm add @masarat-tech/kit-core`. From then on `kit add` skips those pieces, and the components it copies import them from the package (`@masarat-tech/kit-core/utils/format`), so `pnpm update` updates them. You cannot edit them, but you never merge them either.
-
-Components, composables or hooks, and styles are always copies. The core package is the same one for both frameworks.
+Components, composables or hooks, and styles are copies you own. The core package is the same one for both frameworks.
 
 Next: [Installation](/docs/installation).

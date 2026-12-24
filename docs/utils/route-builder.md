@@ -14,7 +14,7 @@ Name each backend URL once, with its method and placeholders, then build URLs by
 
 ```ts
 // src/lib/api/endpoints.ts
-import { createRoutes } from '@/utils/routeBuilder';
+import { createRoutes } from '@masarat-tech/kit-core/utils/routeBuilder';
 
 export const { route, endpoint } = createRoutes({
   'users.list': { uri: 'users/{team?}', method: 'GET' },

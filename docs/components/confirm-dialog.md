@@ -19,7 +19,7 @@ Put the button that opens it in the `#trigger` slot, and act on `@confirm`:
 ```vue
 <ConfirmDialog title="Archive this project?" confirm-label="Archive" test-id="archive-project" @confirm="archive">
   <template #trigger>
-    <Button outline test-id="archive">Archive project</Button>
+    <Button kind="outline" test-id="archive">Archive project</Button>
   </template>
 </ConfirmDialog>
 ```

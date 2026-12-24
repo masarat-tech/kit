@@ -131,7 +131,7 @@ export const projectCommands = {
 
       const extra = plan.items.filter((item) => !positional.includes(item.name)).map((item) => item.name);
       console.log(`${positional.join(', ')}${extra.length ? `, and what they need: ${extra.join(', ')}` : ''}\n`);
-      if (plan.viaPackage.length) console.log(`From ${plan.core.package}, not copied: ${plan.viaPackage.join(', ')}\n`);
+      if (plan.viaPackage.length) console.log(`From ${plan.core.package} (installed with your packages), never copied: ${plan.viaPackage.join(', ')}\n`);
       const identical = plan.files.filter((f) => f.status === 'identical').length;
       console.log(`${result.dryRun ? 'Would write' : 'Wrote'} ${result.written.length} file(s)${identical ? `; ${identical} already up to date` : ''}.`);
       for (const entry of result.written) console.log(`  ${entry.status === 'new' ? '+' : '~'} ${srcDir}/${entry.file}`);
@@ -173,7 +173,7 @@ export const projectCommands = {
       const kept = [...update.edited.map((entry) => entry.file), ...obsolete.modified];
       if (kept.length) {
         console.log(`\nKept ${kept.length} file(s) you edited. See what the kit changed with kit diff <item>, and merge it by hand:`);
-        for (const file of kept) console.log(`  ! ${srcDir}/${file}${obsolete.modified.includes(file) ? ' (no longer shipped)' : ''}`);
+        for (const file of kept) console.log(`  ! ${srcDir}/${file}${obsolete.modified.includes(file) ? (obsolete.coreFiles.has(file) ? ` (now in ${registry.core.package}: delete your copy)` : ' (no longer shipped)') : ''}`);
       }
       const outside = [...syncLint({ targetRoot, registry, templateRoot, dryRun }), ...syncAgents({ targetRoot, registry, templateRoot, dryRun })];
       if (outside.some((step) => step.status !== 'done')) console.log(`\n${dryRun ? 'Would sync' : 'Synced'} lint and agent files:`);
@@ -277,7 +277,7 @@ export const projectCommands = {
       if (item.appBound) console.log(`\nEdit for your backend: ${item.appBoundReason}`);
       console.log(`\nFiles:\n${item.files.map((file) => `  ${file}`).join('\n')}`);
       if (item.dependencies.length) console.log(`\nPackages: ${item.dependencies.join(', ')}`);
-      if (registry.core?.items.includes(item.name)) console.log(`\nAlso in ${registry.core.package}: a project that depends on it gets this item from there.`);
+      if (registry.core?.items.includes(item.name)) console.log(`\nAlso in ${registry.core.package}: it is never copied: projects import it from there.`);
       console.log(others.length ? `\nAdding it also adds ${others.length} item(s): ${others.join(', ')}` : '\nIt needs no other item.');
     },
   },

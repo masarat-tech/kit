@@ -9,7 +9,7 @@ const core = {
   from: 'vue',
   // Where `kit build` writes its sources (then `pnpm build` there), relative to this file.
   dir: '../core',
-  version: '0.2.0',
+  version: '0.3.0',
   // Written into the generated package.json (the CLI's own package.json is edited by hand).
   meta: {
     author: 'Beshoy Morad',
@@ -17,6 +17,7 @@ const core = {
     homepage: 'https://masarat-tech.github.io/kit/',
   },
   items: [
+    'lib/queryState',
     'lib/table',
     'lib/upload',
     'lib/yup',
@@ -110,7 +111,7 @@ export default {
           '.claude/rules/kit/forms.md': ['form/shared'],
           '.claude/rules/kit/uploads.md': ['form/file-upload', 'form/image-upload', 'composables/useFormMedia'],
           '.claude/rules/kit/tables.md': ['lib/table', 'data-table'],
-          '.claude/rules/kit/api.md': ['utils/routeBuilder', 'utils/apiError', 'lib/queryClient'],
+          '.claude/rules/kit/api.md': ['utils/routeBuilder', 'utils/apiError', 'lib/queryClient', 'composables/useApiErrorState'],
           '.claude/rules/kit/formatting.md': ['utils/format'],
           '.claude/rules/kit/permissions.md': ['utils/permissions'],
         },
@@ -190,7 +191,7 @@ export default {
           '.claude/rules/kit/forms.md': ['form/shared'],
           '.claude/rules/kit/uploads.md': ['form/file-upload', 'form/image-upload', 'hooks/useFormMedia'],
           '.claude/rules/kit/tables.md': ['lib/table', 'data-table'],
-          '.claude/rules/kit/api.md': ['utils/routeBuilder', 'utils/apiError', 'lib/queryClient'],
+          '.claude/rules/kit/api.md': ['utils/routeBuilder', 'utils/apiError', 'lib/queryClient', 'hooks/useApiErrorState'],
           '.claude/rules/kit/formatting.md': ['utils/format'],
           '.claude/rules/kit/permissions.md': ['utils/permissions'],
         },

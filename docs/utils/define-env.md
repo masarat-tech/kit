@@ -15,7 +15,7 @@ Checks your environment variables with a yup schema when the app starts, and giv
 ```ts
 // src/config/env.ts
 import * as yup from 'yup';
-import { defineEnv } from '@/utils/defineEnv';
+import { defineEnv } from '@masarat-tech/kit-core/utils/defineEnv';
 
 const env = defineEnv(
   yup.object({

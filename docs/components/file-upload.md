@@ -26,6 +26,10 @@ To upload on submit, add [`useFormMedia`](/composables/use-form-media) too, and 
 - `max-files` and `max-size-mb` limit the count and the size of each file. A file that fails a check is refused with a toast.
 - The value is a `MediaValue[]`: each item holds the picked `File` (before upload), the uploaded id (after), or the server URL of an existing file.
 
+## Drag and drop
+
+The whole field is a dropzone. While files are dragged over it the border and background change (`data-drop-state` is `active`, or `reject` when the files cannot be accepted: wrong type, or the field is full). `labels.dropHere` and `labels.dropRejected` set the texts. The checks are the same as for picking, so a refused file gets the same toast.
+
 ## Examples
 
 ### Submitting, and editing what was saved

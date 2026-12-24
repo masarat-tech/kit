@@ -22,6 +22,8 @@ const sections: [string, [string, string][]][] = [
       ['Radio', '/components/radio'],
       ['Radio group', '/components/radio-group'],
       ['Switch', '/components/switch'],
+      ['Slider', '/components/slider'],
+      ['Emoji picker', '/components/emoji-picker'],
       ['Date picker', '/components/date-picker'],
       ['Phone', '/components/phone'],
       ['Tags', '/components/tags-input'],
@@ -44,6 +46,7 @@ const sections: [string, [string, string][]][] = [
     'Overlays and feedback',
     [
       ['Confirm dialog', '/components/confirm-dialog'],
+      ['Confirm switch', '/components/confirm-switch'],
       ['Form dialog', '/components/form-dialog'],
       ['Toast', '/components/toast'],
       ['Tooltip', '/components/tooltip'],
@@ -61,6 +64,7 @@ const sections: [string, [string, string][]][] = [
       ['Status badge', '/components/status-badge'],
       ['Avatar', '/components/avatar'],
       ['Image', '/components/image'],
+      ['Image viewer', '/components/image-viewer'],
       ['Icon', '/components/icon'],
       ['Copy text', '/components/copy-text'],
       ['Skeleton', '/components/skeleton'],
@@ -85,6 +89,7 @@ const sections: [string, [string, string][]][] = [
     [
       ['useDataTable', '/composables/use-data-table'],
       ['useDataInfiniteScroll', '/composables/use-data-infinite-scroll'],
+      ['useApiErrorState', '/composables/use-api-error-state'],
       ['useFormMedia', '/composables/use-form-media'],
       ['useDialog', '/composables/use-dialog'],
       ['useDarkTheme', '/composables/use-dark-theme'],
@@ -112,10 +117,12 @@ const sections: [string, [string, string][]][] = [
 const EXAMPLE = /^<Example name="([\w/-]+)"((?: \w+="[^"]*")*) \/>$/gm;
 // `<Install item="ui/button" />`: the install box, with the files of that one item under "Manual".
 const INSTALL = /^<Install item="([\w/-]+)" \/>$/gm;
+// Items that ship in the kit-core package (never copied), from the registry `kit build` wrote.
+const coreItems = new Set<string>(JSON.parse(readFileSync(new URL('../../cli/registry/vue.json', import.meta.url), 'utf8')).core.items);
 const expandExamples = (src: string) =>
   src
     .replace(EXAMPLE, (_, name, attrs) => `<Preview name="${name}"${attrs}>\n<template #code>\n\n<<< @/examples/${name}.vue\n\n</template>\n</Preview>`)
-    .replace(INSTALL, (_, item) => `<Install item="${item}">\n<template #manual>\n\n${readFileSync(new URL(`./generated/files/${item.replace(/\//g, '__')}.md`, import.meta.url), 'utf8')}\n\n</template>\n</Install>`);
+    .replace(INSTALL, (_, item) => coreItems.has(item) ? `<Install item="${item}" core />` : `<Install item="${item}">\n<template #manual>\n\n${readFileSync(new URL(`./generated/files/${item.replace(/\//g, '__')}.md`, import.meta.url), 'utf8')}\n\n</template>\n</Install>`);
 
 // The pages every reader gets, whichever kit they use.
 const gettingStarted = {

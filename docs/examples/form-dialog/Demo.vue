@@ -5,7 +5,7 @@
   import { Button, FormDialog } from '@/components';
   import { Field } from '@/components/form';
   import { useDialog } from '@/composables';
-  import { rules } from '@/lib/yup';
+  import { rules } from '@masarat-tech/kit-core/lib/yup';
   import { success } from '@/utils/toast';
 
   const roles = [
@@ -28,7 +28,7 @@
 </script>
 
 <template>
-  <Button outline icon="hugeicons--edit-02" test-id="edit-user" @click="openDialog">Edit user</Button>
+  <Button kind="outline" icon="hugeicons--edit-02" test-id="edit-user" @click="openDialog">Edit user</Button>
   <FormDialog
     v-model:open="isOpen"
     title="Edit user"

@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-  import { formatCurrency } from '@/utils/format';
+  import { formatCurrency } from '@masarat-tech/kit-core/utils/format';
 
   const invoices = [
     { id: 'INV-001', status: 'Paid', amount: 250 },

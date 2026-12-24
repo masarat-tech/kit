@@ -13,7 +13,7 @@ One plain function to check what the user may do: no store, no plugin, nothing t
 ## Usage
 
 ```ts
-import { can } from '@/utils/permissions';
+import { can } from '@masarat-tech/kit-core/utils/permissions';
 
 can(user.permissions, 'users.create');                           // has it
 can(user.permissions, ['users.edit', 'users.delete']);           // has any of them
