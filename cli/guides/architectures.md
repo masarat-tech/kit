@@ -24,7 +24,7 @@ kit add form/input-text --layout monorepo-ui --to packages/ui
 | Layout | Files go to | Imports |
 | --- | --- | --- |
 | `standard` (default) | `src/components`, `src/composables`, `src/utils`, `src/lib` | `@/components/…` |
-| `domain-driven` | `src/shared/ui`, `src/shared/composables`, `src/shared/utils`, `src/shared/lib`, `src/shared/constants`, `src/shared/types` | `@/shared/ui/…` |
+| `domain-driven` | `src/shared/ui`, `src/shared/composables`, `src/shared/utils`, `src/shared/lib`, `src/shared/constants`, `src/shared/types`, `src/shared/styles` | `@/shared/ui/…` |
 | `monorepo-ui` | the same folders, inside the package you point `--to` at (`packages/ui/src`) | `@workspace/ui/…` |
 
 The layout is saved in `kit.lock.json`. `update`, `remove` and `diff` read it from there, so you never repeat the flag. Asking for another layout in a project that already has installed files is refused: it would leave two copies.

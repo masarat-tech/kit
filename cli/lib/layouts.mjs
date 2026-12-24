@@ -22,6 +22,7 @@ export const LAYOUTS = {
       lib: 'shared/lib',
       constants: 'shared/constants',
       types: 'shared/types',
+      css: 'shared/styles',
     },
     alias: '@/',
   },
