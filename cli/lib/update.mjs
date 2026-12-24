@@ -17,7 +17,7 @@ export function planUpdate({ registry, sourceRoot, targetRoot, srcDir = 'src' })
   }
   const lock = readLock(targetRoot);
   const names = installedItems(registry, lock).map((item) => item.name);
-  const plan = names.length ? planInstall({ registry, names, sourceRoot, targetRoot, srcDir }) : null;
+  const plan = names.length ? planInstall({ registry, names, sourceRoot, targetRoot, srcDir, layout: lock.layout ?? undefined }) : null;
 
   // A differing file is outdated when it is still the copy the kit wrote, else it is yours. Decided
   // here, before anything is written: after the write every replaced file would look edited.

@@ -20,7 +20,7 @@ const paths = {
   bundleOf: (framework) => join(home, BUNDLE_DIR, framework),
 };
 const commands = { ...projectCommands, ...maintainCommands };
-const VALUE_FLAGS = ['to', 'source', 'src-dir', 'type', 'agent', 'framework'];
+const VALUE_FLAGS = ['to', 'source', 'src-dir', 'type', 'agent', 'framework', 'layout'];
 
 function parse(argv) {
   const positional = [];

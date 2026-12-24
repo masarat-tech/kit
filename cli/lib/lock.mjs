@@ -4,6 +4,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { placeFile, resolveLayout } from './layouts.mjs';
 
 export const LOCK_FILE = 'kit.lock.json';
 
@@ -20,23 +21,24 @@ export function readLock(targetRoot) {
   const file = join(targetRoot, LOCK_FILE);
   if (!existsSync(file)) return { version: 1, framework: null, files: {}, project: {}, agents: [] };
   const lock = JSON.parse(readFileSync(file, 'utf8'));
-  return { version: 1, framework: lock.framework ?? null, files: lock.files ?? {}, project: lock.project ?? {}, agents: lock.agents ?? [] };
+  return { version: 1, framework: lock.framework ?? null, ...(lock.layout ? { layout: lock.layout } : {}), files: lock.files ?? {}, project: lock.project ?? {}, agents: lock.agents ?? [] };
 }
 
 const sorted = (object) => Object.fromEntries(Object.entries(object).sort(([a], [b]) => a.localeCompare(b)));
 
 export function writeLock(targetRoot, lock) {
-  const out = { version: 1, ...(lock.framework ? { framework: lock.framework } : {}), files: sorted(lock.files) };
+  const out = { version: 1, ...(lock.framework ? { framework: lock.framework } : {}), ...(lock.layout && lock.layout !== 'standard' ? { layout: lock.layout } : {}), files: sorted(lock.files) };
   if (lock.agents?.length) out.agents = [...lock.agents].sort();
   if (Object.keys(lock.project ?? {}).length) out.project = sorted(lock.project);
   writeFileSync(join(targetRoot, LOCK_FILE), JSON.stringify(out, null, 2) + '\n');
 }
 
 /** Records the files `add` wrote or found identical. A file you changed and kept is not recorded. */
-export function recordInstalled(targetRoot, entries, { overwrite, framework = null }) {
+export function recordInstalled(targetRoot, entries, { overwrite, framework = null, layout = null }) {
   const replaces = typeof overwrite === 'function' ? overwrite : () => overwrite;
   const lock = readLock(targetRoot);
   if (framework) lock.framework = framework;
+  if (layout) lock.layout = layout;
   for (const entry of entries) {
     if (entry.status === 'differs' && !replaces(entry)) continue;
     lock.files[entry.file] = hashText(entry.text);
@@ -50,6 +52,7 @@ export function recordInstalled(targetRoot, entries, { overwrite, framework = nu
  */
 export function findObsolete({ targetRoot, srcDir = 'src', registry }) {
   const lock = readLock(targetRoot);
+  const layout = resolveLayout(lock.layout ?? undefined);
   // Core items are never copied any more: an old copy counts as no longer shipped (it is deleted
   // when unedited), and the copies that import it now import the package.
   const inCore = new Set(registry.core?.items ?? []);
@@ -59,7 +62,7 @@ export function findObsolete({ targetRoot, srcDir = 'src', registry }) {
 
   for (const [file, hash] of Object.entries(lock.files)) {
     if (shipped.has(file)) continue;
-    const path = join(targetRoot, srcDir, file);
+    const path = join(targetRoot, srcDir, placeFile(layout, file));
     if (!existsSync(path)) found.gone.push(file);
     else if (hashFile(path) === hash) found.removable.push(file);
     else found.modified.push(file);
@@ -80,10 +83,11 @@ export function pruneObsolete({ targetRoot, srcDir = 'src', registry, dryRun = f
   if (dryRun) return found;
 
   const lock = readLock(targetRoot);
+  const layout = resolveLayout(lock.layout ?? undefined);
   const srcRoot = join(targetRoot, srcDir);
   for (const file of found.removable) {
-    rmSync(join(srcRoot, file));
-    removeEmptyFolders(join(srcRoot, file), srcRoot);
+    rmSync(join(srcRoot, placeFile(layout, file)));
+    removeEmptyFolders(join(srcRoot, placeFile(layout, file)), srcRoot);
     delete lock.files[file];
   }
   for (const file of found.gone) delete lock.files[file];

@@ -95,11 +95,11 @@ const render = ({ objectName, entries, imports, exports }, eol) =>
  * Creates the registry in the project, or adds what is missing to the project's copy. Returns the
  * names it added (empty when nothing was needed) and writes nothing on a dry run.
  */
-export function syncRegistry({ sourceRoot, targetSrc, file, present, dryRun = false }) {
+export function syncRegistry({ sourceRoot, targetSrc, file, targetFile = file, present, dryRun = false }) {
   const selected = selectRegistry(readFileSync(join(sourceRoot, file), 'utf8'), file, present);
   if (!selected.objectName || (!selected.entries.length && !selected.exports.length)) return { added: [], created: false };
 
-  const target = join(targetSrc, file);
+  const target = join(targetSrc, targetFile);
   if (!existsSync(target)) {
     if (!dryRun) {
       mkdirSync(dirname(target), { recursive: true });
@@ -145,8 +145,8 @@ export function syncRegistry({ sourceRoot, targetSrc, file, present, dryRun = fa
  * with the imports and export lines only they used. An entry you changed stays. Returns the keys
  * it removed.
  */
-export function pruneRegistry({ sourceRoot, targetSrc, file, removed, dryRun = false }) {
-  const target = join(targetSrc, file);
+export function pruneRegistry({ sourceRoot, targetSrc, file, targetFile = file, removed, dryRun = false }) {
+  const target = join(targetSrc, targetFile);
   if (!existsSync(target)) return { removed: [] };
   const dir = posix.dirname(file);
   const source = parseRegistry(readFileSync(join(sourceRoot, file), 'utf8'));
