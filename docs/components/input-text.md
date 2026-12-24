@@ -32,12 +32,12 @@ It also brings `form/shared` (what every field is built on), `ui/input`, `ui/lab
 
 ### In a form
 
-Bind by `name`: the form owns the value and the field shows its error. Rules come from `@/lib/yup` (`kit add lib/yup`). Press **Save** with empty fields, then with a wrong email.
+Bind by `name`: the form owns the value and the field shows its error. Rules come from `@masarat-tech/kit-core/lib/yup` (`kit add lib/yup`). Press **Save** with empty fields, then with a wrong email.
 
 <Example name="input-text/InForm" />
 
 ::: tip Same wording for every message
-Call `setupYupLocale()` from `@/lib/yup` once at startup. Without it, yup's own checks (`required`, `email`) keep yup's wording ("is a required field") next to the kit's.
+Call `setupYupLocale()` from `@masarat-tech/kit-core/lib/yup` once at startup. Without it, yup's own checks (`required`, `email`) keep yup's wording ("is a required field") next to the kit's.
 :::
 
 ### Alone, with v-model

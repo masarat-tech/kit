@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { BarChart } from '@/components/ui/chart-bar';
-  import { formatCurrency } from '@/utils/format';
+  import { formatCurrency } from '@masarat-tech/kit-core/utils/format';
 
   const cashflow = [
     { quarter: 'Q1', deposits: 42000, withdrawals: 18000 },

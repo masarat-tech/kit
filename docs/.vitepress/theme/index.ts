@@ -5,7 +5,7 @@ import { h, watchEffect } from 'vue';
 import { createRouter, createMemoryHistory } from 'vue-router';
 import { VueQueryPlugin } from '@tanstack/vue-query';
 import { createQueryClient } from '@/lib/queryClient';
-import { setupYupLocale } from '@/lib/yup';
+import { setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
 import { Toaster } from '@/components';
 import '../kit/css/preview.css';
 import './docs.css';

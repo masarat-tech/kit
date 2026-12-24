@@ -24,7 +24,7 @@ The tables need two things once, at startup: the query client, and how to reach 
 // src/main.ts
 import { VueQueryPlugin } from '@tanstack/vue-query';
 import { createQueryClient } from '@/lib/queryClient';
-import { configureTable } from '@/lib/table';
+import { configureTable } from '@masarat-tech/kit-core/lib/table';
 
 app.use(VueQueryPlugin, { queryClient: createQueryClient() });
 configureTable({ fetcher: (endpoint, params) => api.get(endpoint, { params }).then((r) => r.data) });
@@ -75,6 +75,42 @@ The composable sets these from the response; `Table` shows the matching placehol
 `useDataInfiniteScroll` with `InfiniteScrollTable` loads the next page when the user scrolls to the end. Set a `max-height` so the table scrolls inside itself.
 
 <Example name="data-table/Infinite" align="start" />
+
+## Column helpers
+
+`columns` is one object with a builder for each cell tables usually show, so a column is one line and every value is formatted with [`@/utils/format`](/utils/format):
+
+```ts
+import { columns } from '@/components';
+
+const customerColumns = [
+  columns.id('ID'),
+  columns.avatar('name', 'Customer', { logo: (row) => row.logo }),
+  columns.truncated('about', 'About'),
+  columns.currency('total', () => t('orders.total'), { format: { currency: 'EUR' } }),
+  columns.date('createdAt', 'Created', { mode: 'relative' }),
+  columns.badge('status', 'Status', { variants: { ACTIVE: 'success', BLOCKED: 'danger' } }),
+  columns.actions((row) => h(Button, { kind: 'ghost', testId: 'edit' }, () => 'Edit')),
+];
+```
+
+Every builder is `(source, header, options?)`:
+
+- `source` is a key of the row, or `{ id, value: (row) => … }` for a nested or derived value.
+- `header` is text, or a function so a translated title follows the language.
+- `options` always has `class`, `fallback` (what an empty value shows, `—` by default), `align`, `width`, `sortable` and `column` (any TanStack column field, which wins). Each builder adds its own, such as `format` for numbers and dates or `variants` for badges.
+
+| Builder | Shows |
+| --- | --- |
+| `id` | `#123` (`prefix`, `key`) |
+| `text`, `truncated`, `copy` | The value; one line with the full text on hover; with a copy button |
+| `avatar`, `image` | A logo or letters with the name; a picture |
+| `number`, `currency`, `percentage`, `fileSize` | The value formatted for the locale |
+| `date` | A date, date and time, time, month, or `relative` |
+| `boolean`, `badge` | A tick or cross; a coloured pill from the value |
+| `phone`, `email`, `link` | `tel:` and `mailto:` links; a web address (only `http` and `https` become links) |
+| `list` | The first item and `+N` |
+| `custom`, `actions` | Your own cell for the row; a last column for buttons |
 
 ## Text
 

@@ -1,8 +1,8 @@
 // A pretend backend for the previews, plugged in the way an app plugs in its own: a table fetcher
 // (tables and infinite selects) and an uploader. It answers in the kit's default contract shape and
 // waits a little, so loading states show.
-import { configureTable, type TableParams } from '@/lib/table';
-import { configureUpload } from '@/lib/upload';
+import { configureTable, type TableParams } from '@masarat-tech/kit-core/lib/table';
+import { configureUpload } from '@masarat-tech/kit-core/lib/upload';
 
 const FIRST = ['Ann', 'Omar', 'Lina', 'Karim', 'Sara', 'Youssef', 'Mona', 'Adam', 'Nour', 'Hassan', 'Laila', 'Ziad'];
 const LAST = ['Hassan', 'Adel', 'Farouk', 'Nabil', 'Saleh', 'Khalil', 'Mansour', 'Fathy'];

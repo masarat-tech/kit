@@ -24,7 +24,7 @@ Describe the steps, then put each step's fields in a `#step-<index>` slot:
 <script setup lang="ts">
   import * as yup from 'yup';
   import { Field, MultiStepForm, type StepDefinition } from '@/components/form';
-  import { rules } from '@/lib/yup';
+  import { rules } from '@masarat-tech/kit-core/lib/yup';
 
   const steps: StepDefinition[] = [
     { title: 'Account', fields: ['email'], schema: yup.object({ email: rules.email() }) },

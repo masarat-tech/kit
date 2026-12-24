@@ -188,10 +188,16 @@ test('add: keeps the existing barrel content and its line endings', () => {
 
 test('cli: add into a project, then a missing target fails with a message', () => {
   const target = tmp();
-  const ok = execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/labels', '--to', target], { encoding: 'utf8' });
+  const ok = execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/device', '--to', target], { encoding: 'utf8' });
   assert.match(ok, /Wrote 1 file/);
-  assert.ok(existsSync(join(target, 'src/utils/labels.ts')));
-  assert.throws(() => execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/labels', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Project not found/);
+  assert.ok(existsSync(join(target, 'src/utils/device.ts')));
+  // Core items are never copied: the package is what the project installs.
+  const core = execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/labels', '--to', target], { encoding: 'utf8' });
+  assert.match(core, /Wrote 0 file/);
+  assert.match(core, /never copied: utils\/labels/);
+  assert.match(core, /@masarat-tech\/kit-core/);
+  assert.equal(existsSync(join(target, 'src/utils/labels.ts')), false);
+  assert.throws(() => execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/device', '--to', join(target, 'nope')], { stdio: 'pipe' }), /Project not found/);
   assert.throws(() => execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'nothing', '--to', target], { stdio: 'pipe' }), /Unknown item/);
 });
 
@@ -229,14 +235,16 @@ function exportedNames(root, file, seen = new Set()) {
 function unresolvedImports(root) {
   const files = [];
   const walk = (d) => readdirSync(d).forEach((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : files.push(join(d, n))));
-  walk(join(root, 'src'));
+  if (existsSync(join(root, 'src'))) walk(join(root, 'src'));
   const rel = (p) => relative(join(root, 'src'), p).split(sep).join('/');
   const set = new Set(files.map(rel));
   const resolveFile = (base) => [base, `${base}.ts`, `${base}.vue`, `${base}.css`, `${base}/index.ts`].find((c) => set.has(c));
   const missing = [];
   for (const file of files.filter((f) => /\.(vue|ts)$/.test(f))) {
     const text = readFileSync(file, 'utf8');
-    const code = file.endsWith('.vue') ? (text.match(/<script[\s\S]*?<\/script>/g) ?? []).join('\n') : text;
+    const source = file.endsWith('.vue') ? (text.match(/<script[\s\S]*?<\/script>/g) ?? []).join('\n') : text;
+    // Commented-out code is not an import (the registry ignores it the same way).
+    const code = source.replace(/^\s*\/\*[\s\S]*?\*\//gm, '').replace(/^\s*\/\/.*$/gm, '');
     for (const m of code.matchAll(/(?:import|export)\s+(type\s+)?([\s\S]*?)\s*from\s+['"]([^'"]+)['"]|import\s+['"]([^'"]+)['"]/g)) {
       const spec = m[3] ?? m[4];
       if (!(spec.startsWith('.') || spec.startsWith('@/'))) continue;

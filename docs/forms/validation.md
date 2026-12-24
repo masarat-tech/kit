@@ -18,7 +18,7 @@ It installs `yup` and `libphonenumber-js` (for `rules.phone`). Then, once at sta
 
 ```ts
 // src/main.ts
-import { setupYupLocale } from '@/lib/yup';
+import { setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
 
 setupYupLocale();
 ```
@@ -31,7 +31,7 @@ Without this call the kit's rules still have their messages, but yup's own check
 import * as yup from 'yup';
 import { toTypedSchema } from '@vee-validate/yup';
 import { useForm } from 'vee-validate';
-import { rules } from '@/lib/yup';
+import { rules } from '@masarat-tech/kit-core/lib/yup';
 
 const schema = yup.object({
   name: rules.text({ label: 'Name', max: 50 }),
@@ -71,6 +71,8 @@ A rule is a normal yup schema, so you can chain anything yup offers: `rules.text
 | `accepted()` | A ticked checkbox (terms, consent) | `Field.Checkbox` |
 | `oneOf(values)` | One of the given values | `Field.Select`, `Field.RadioGroup` |
 | `list({ min, max })` | An array; required means at least one item | `Field.CheckboxGroup`, `Field.TagsInput`, multi-select |
+| `slider({ min, max, step, required })` | One number in range, on the step | `Field.Slider` |
+| `range({ min, max, step, minGap })` | Two numbers in range, `from` not above `to`, at least `minGap` apart | `Field.Slider` with `range` |
 | `color()` | A hex colour (`#1A2B3C`) | `Field.Color` |
 | `media()` | An upload field holds a file (new or already uploaded) | `Field.ImageUpload`, `Field.FileUpload` |
 
@@ -79,7 +81,7 @@ A rule is a normal yup schema, so you can chain anything yup offers: `rules.text
 `setupYupLocale` takes your translate function. With vue-i18n:
 
 ```ts
-import { setupYupLocale } from '@/lib/yup';
+import { setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
 import { i18n } from '@/plugins/i18n';
 
 setupYupLocale(i18n.global.t);
@@ -88,7 +90,7 @@ setupYupLocale(i18n.global.t);
 Messages are looked up under `yup.*` keys when validation runs, so switching the language applies at once. Copy the English texts to start your translation files:
 
 ```ts
-import { defaultYupMessages } from '@/lib/yup';
+import { defaultYupMessages } from '@masarat-tech/kit-core/lib/yup';
 // { mixed: { required: '{path} is required', … }, string: { … }, methods: { phone: …, password: … } }
 ```
 
@@ -97,7 +99,7 @@ Save them as `locales/en/yup.json` (under a `yup` key in your messages) and tran
 Without an i18n library, change the English wording by passing your own messages:
 
 ```ts
-import { createYupTranslator, defaultYupMessages, setupYupLocale } from '@/lib/yup';
+import { createYupTranslator, defaultYupMessages, setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
 
 setupYupLocale(
   createYupTranslator({

@@ -2,7 +2,7 @@
 import { h } from 'vue';
 import type { ColumnDef } from '@tanstack/vue-table';
 import { StatusBadge } from '@/components';
-import { formatCurrency, formatDate } from '@/utils/format';
+import { formatCurrency, formatDate } from '@masarat-tech/kit-core/utils/format';
 
 export interface User {
   id: number;

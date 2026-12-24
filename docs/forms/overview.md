@@ -26,7 +26,7 @@ Once, at startup, so yup's own messages use the same wording as the kit's rules:
 
 ```ts
 // src/main.ts
-import { setupYupLocale } from '@/lib/yup';
+import { setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
 
 setupYupLocale();
 ```

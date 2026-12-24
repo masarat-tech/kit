@@ -52,6 +52,11 @@ pnpm dlx @masarat-tech/kit@latest diff ui/button
 
 Lines with `-` are in your file, lines with `+` in the kit's.
 
+::: warning Breaking in kit 0.6
+- **Button:** `variant` is now only the colour (`default`, `danger`, `success`, `warning`) and the new `kind` is the shape (`fill`, `outline`, `ghost`, `link`). The `outline` prop and the `ghost` / `link` variants are gone: `<Button outline>` becomes `<Button kind="outline">` and `variant="ghost"` becomes `kind="ghost"`. `kit update` keeps a `Button` you edited; merge it by hand with `kit diff ui/button`.
+- **kit-core:** its items are never copied any more. Install the package (`pnpm add @masarat-tech/kit-core`); `kit add` rewrites the imports to it. Old copies in `src/` can be deleted.
+:::
+
 ## 2. Update
 
 ```sh

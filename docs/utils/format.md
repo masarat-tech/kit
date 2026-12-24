@@ -17,7 +17,7 @@ It installs `dayjs` and `libphonenumber-js`.
 ## Usage
 
 ```ts
-import { formatCurrency, formatDate, formatRelativeTime } from '@/utils/format';
+import { formatCurrency, formatDate, formatRelativeTime } from '@masarat-tech/kit-core/utils/format';
 
 formatCurrency(order.total, { currency: 'EGP' }); // EGP 1,234.50
 formatDate(order.createdAt);                     // 15 Mar, 2026
@@ -49,7 +49,7 @@ Use them in templates and code instead of `toFixed`, `toLocaleString` or dayjs b
 Set the defaults once at startup:
 
 ```ts
-import { setFormatDefaults } from '@/utils/format';
+import { setFormatDefaults } from '@masarat-tech/kit-core/utils/format';
 
 setFormatDefaults({
   locale: () => i18n.global.locale.value, // a getter follows a language switch

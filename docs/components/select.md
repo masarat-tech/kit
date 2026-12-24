@@ -33,7 +33,7 @@ For options that come from the API page by page, use the [infinite-scroll select
 
 ### Searchable
 
-`searchable` adds a search box that filters the options as you type; `show-clear` adds a button that empties the field. This one lists every country from `@/utils/countries`.
+`searchable` adds a search box that filters the options as you type; `show-clear` adds a button that empties the field. This one lists every country from `@masarat-tech/kit-core/utils/countries`.
 
 <Example name="select/Searchable" />
 

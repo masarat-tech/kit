@@ -4,8 +4,8 @@
   import * as yup from 'yup';
   import { Button } from '@/components';
   import { Field } from '@/components/form';
-  import { rules } from '@/lib/yup';
-  import { formatPhone } from '@/utils/format';
+  import { rules } from '@masarat-tech/kit-core/lib/yup';
+  import { formatPhone } from '@masarat-tech/kit-core/utils/format';
   import { success } from '@/utils/toast';
 
   const schema = yup.object({ phone: rules.phone({ label: 'Phone' }) });

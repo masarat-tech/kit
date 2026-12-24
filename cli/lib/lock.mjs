@@ -50,8 +50,12 @@ export function recordInstalled(targetRoot, entries, { overwrite, framework = nu
  */
 export function findObsolete({ targetRoot, srcDir = 'src', registry }) {
   const lock = readLock(targetRoot);
-  const shipped = new Set(registry.items.flatMap((item) => item.files));
-  const found = { removable: [], modified: [], gone: [], tracked: Object.keys(lock.files).length };
+  // Core items are never copied any more: an old copy counts as no longer shipped (it is deleted
+  // when unedited), and the copies that import it now import the package.
+  const inCore = new Set(registry.core?.items ?? []);
+  const shipped = new Set(registry.items.filter((item) => !inCore.has(item.name)).flatMap((item) => item.files));
+  const coreFiles = new Set(registry.items.filter((item) => inCore.has(item.name)).flatMap((item) => item.files));
+  const found = { removable: [], modified: [], gone: [], coreFiles, tracked: Object.keys(lock.files).length };
 
   for (const [file, hash] of Object.entries(lock.files)) {
     if (shipped.has(file)) continue;

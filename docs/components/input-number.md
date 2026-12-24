@@ -30,7 +30,7 @@ The value is a `number` (or `undefined` when empty), never a formatted string.
 
 ### In a form
 
-With rules from `@/lib/yup`: `rules.number({ min, max, integer })`, `rules.positiveNumber()`, `rules.percentage()` or `rules.price({ decimals })`. `icon` puts an icon in the field (left by default, `icon-position="right"`).
+With rules from `@masarat-tech/kit-core/lib/yup`: `rules.number({ min, max, integer })`, `rules.positiveNumber()`, `rules.percentage()` or `rules.price({ decimals })`. `icon` puts an icon in the field (left by default, `icon-position="right"`).
 
 <Example name="input-number/InForm" />
 

@@ -14,6 +14,9 @@ const registry = JSON.parse(readFileSync(resolve(root, '../cli/registry/vue.json
 const kitDir = '.vitepress/kit';
 const generated = join(root, '.vitepress/generated');
 
+// 0. The core package the installed items import from (the docs link to ../core), built from the sources `kit build` wrote.
+execFileSync('pnpm', ['build'], { cwd: resolve(root, '../core'), stdio: ['ignore', 'ignore', 'inherit'] });
+
 // 1. Every item, as a project would get it. lib/api is copied for its page but never imported here
 //    (it reads the app's env).
 const items = registry.items.filter((item) => !item.ambient).map((item) => item.name);

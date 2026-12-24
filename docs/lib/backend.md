@@ -11,10 +11,10 @@ The pieces work without setup, except where backends differ. Each of those is on
 import { createApp } from 'vue';
 import { VueQueryPlugin } from '@tanstack/vue-query';
 import { createQueryClient } from '@/lib/queryClient';
-import { configureTable } from '@/lib/table';
-import { configureUpload } from '@/lib/upload';
-import { setupYupLocale } from '@/lib/yup';
-import { getApiErrorMessage } from '@/utils/apiError';
+import { configureTable } from '@masarat-tech/kit-core/lib/table';
+import { configureUpload } from '@masarat-tech/kit-core/lib/upload';
+import { setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
+import { getApiErrorMessage } from '@masarat-tech/kit-core/utils/apiError';
 import { error } from '@/utils/toast';
 import App from './App.vue';
 import './css/index.css';
@@ -32,6 +32,8 @@ app.mount('#app');
 Tables, infinite lists, the infinite-scroll select and uploads run on [TanStack Query](https://tanstack.com/query).
 
 <Install item="lib/queryClient" />
+
+This one is copied into `src/lib/` because it uses the query library of your framework (`@tanstack/vue-query` or `@tanstack/react-query`). The other pieces on this page, `lib/table`, `lib/upload` and `lib/yup`, are framework-free and come from `@masarat-tech/kit-core`: nothing is copied for them.
 
 `createQueryClient(options)` returns a `QueryClient` with sensible defaults:
 
@@ -75,7 +77,7 @@ By default the tables send `page`, `limit`, `search`, `sortKey`, `order` and `fi
 If yours differs, describe it once with `createContract`: the names of its params and where its response keeps the rows and the pagination facts. Name only what your backend sends; the rest is worked out (`totalPages` from `total` and `limit`, `hasNext` from the page…).
 
 ```ts
-import { configureTable, createContract } from '@/lib/table';
+import { configureTable, createContract } from '@masarat-tech/kit-core/lib/table';
 
 // Django REST Framework: ?page=2&page_size=10&status=x → { count, next, previous, results }
 configureTable({
@@ -107,7 +109,7 @@ A table that talks to another backend passes its own `contract` or `fetcher` to 
 
 ## Error bodies
 
-`@/utils/apiError` reads errors from Axios and from ofetch out of the box. For another client, see [API errors](/utils/api-error#another-http-client).
+`@masarat-tech/kit-core/utils/apiError` reads errors from Axios and from ofetch out of the box. For another client, see [API errors](/utils/api-error#another-http-client).
 
 ## The Axios client (optional)
 

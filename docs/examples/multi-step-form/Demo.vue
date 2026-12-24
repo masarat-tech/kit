@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import * as yup from 'yup';
   import { Field, MultiStepForm, type StepDefinition } from '@/components/form';
-  import { rules } from '@/lib/yup';
+  import { rules } from '@masarat-tech/kit-core/lib/yup';
   import { success } from '@/utils/toast';
 
   const steps: StepDefinition[] = [

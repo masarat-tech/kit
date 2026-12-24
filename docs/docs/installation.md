@@ -22,17 +22,27 @@ git init
 pnpm install
 ```
 
-## 2. Add the first pieces
+## 2. Install the core package
 
-The styles first, then what you need. Each piece brings the pieces it depends on.
+The framework-free pieces (formatters, table contract, yup rules, API error reading, routes, permissions, upload port...) are never copied into your project. They come from one npm package, the same for Vue and React, and the pieces you copy import from it.
 
 ```sh
-pnpm dlx @masarat-tech/kit add css/index form/input-text lib/yup lib/queryClient
+pnpm add @masarat-tech/kit-core
+```
+
+Its peer dependencies (`yup`, `dayjs`, `libphonenumber-js`) install with it. `kit add` also adds the package when it is missing, but installing it first keeps the lock file in one step.
+
+## 3. Add the first pieces
+
+The styles first, then what you need. Each piece brings the pieces it depends on; the ones that live in the core package are not copied, your code imports them from `@masarat-tech/kit-core`.
+
+```sh
+pnpm dlx @masarat-tech/kit add css/index form/input-text lib/queryClient
 ```
 
 `npx`, `yarn dlx` and `bunx` work the same way. The kit installs the npm packages with your package manager, at the versions it was tested with.
 
-## 3. Set up the project
+## 4. Set up the project
 
 ```sh
 pnpm dlx @masarat-tech/kit init --agent claude
@@ -52,7 +62,7 @@ Then remove the Vite template's own stylesheet import from the entry file (`./st
 
 Options: `--agent claude,cursor,codex,copilot` (any of them), `--hooks` for git hooks (pre-commit: lint the staged files, type-check, scan for secrets; pre-push: `pnpm verify` and the tests), `--no-lint` to skip ESLint and Prettier.
 
-## 4. Wire the app once
+## 5. Wire the app once
 
 ::: code-group
 
@@ -62,7 +72,7 @@ import { VueQueryPlugin } from '@tanstack/vue-query';
 import App from './App.vue';
 import './css/index.css';
 import { createQueryClient } from '@/lib/queryClient';
-import { setupYupLocale } from '@/lib/yup';
+import { setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
 
 setupYupLocale();
 
@@ -76,7 +86,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import App from './App';
 import './css/index.css';
 import { createQueryClient } from '@/lib/queryClient';
-import { setupYupLocale } from '@/lib/yup';
+import { setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
 
 setupYupLocale();
 
@@ -97,7 +107,7 @@ createRoot(document.getElementById('root')!).render(
 - `setupYupLocale()` makes yup's own messages use the kit's wording. Pass your translator, `setupYupLocale(t)`, to translate them.
 - If you use toasts, add `<Toaster />` once in `App.vue` (from `@/components`) or `App.tsx` (from `@/components/ui/sonner`), after `kit add ui/sonner utils/toast`.
 
-## 5. Use a piece
+## 6. Use a piece
 
 ::: code-group
 
@@ -107,7 +117,7 @@ createRoot(document.getElementById('root')!).render(
   import { toTypedSchema } from '@vee-validate/yup';
   import * as yup from 'yup';
   import { Field } from '@/components/form';
-  import { rules } from '@/lib/yup';
+  import { rules } from '@masarat-tech/kit-core/lib/yup';
 
   const schema = yup.object({ email: rules.email() });
   const { handleSubmit } = useForm({ validationSchema: toTypedSchema(schema) });
@@ -129,7 +139,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { Field } from '@/components/form';
 import { Form } from '@/components/ui/form';
-import { rules } from '@/lib/yup';
+import { rules } from '@masarat-tech/kit-core/lib/yup';
 
 const schema = yup.object({ email: rules.email() });
 

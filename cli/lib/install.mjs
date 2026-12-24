@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'no
 import { dirname, join, posix } from 'node:path';
 import { syncRegistry } from './fieldRegistry.mjs';
 import { recordInstalled } from './lock.mjs';
-import { rewriteToPackage, targetUses } from './core.mjs';
+import { rewriteToPackage } from './core.mjs';
 
 export class KitError extends Error {}
 
@@ -50,9 +50,9 @@ export function planInstall({ registry, names, sourceRoot, targetRoot, srcDir = 
   }
   const targetSrc = join(targetRoot, srcDir);
 
-  // A project that depends on the core package gets those items from it, not as copies, and its
-  // copies import them from the package.
-  const core = registry.core && targetUses(targetRoot, registry.core) ? registry.core : null;
+  // The core items are never copied: every project gets them from the core package, and the
+  // copies the kit writes import them from there. The package is added with the other npm packages.
+  const core = registry.core ?? null;
   const viaPackage = core ? items.filter((i) => core.items.includes(i.name)).map((i) => i.name) : [];
 
   const files = items
@@ -77,7 +77,8 @@ export function planInstall({ registry, names, sourceRoot, targetRoot, srcDir = 
       })()
     : {};
   const declared = new Set(Object.keys(declaredRanges));
-  const npm = [...new Set(items.flatMap((i) => i.dependencies))].sort();
+  const npm = [...new Set([...items.flatMap((i) => i.dependencies), ...(viaPackage.length ? [core.package] : [])])].sort();
+  const packages = core?.version ? { ...registry.packages, [core.package]: `^${core.version}` } : (registry.packages ?? {});
 
   return {
     framework: registry.framework ?? null,
@@ -90,12 +91,12 @@ export function planInstall({ registry, names, sourceRoot, targetRoot, srcDir = 
     npm: {
       all: npm,
       missing: npm.filter((name) => !declared.has(name)),
-      versions: registry.packages ?? {},
+      versions: packages,
       // Packages the project already has, at another major than the tested version (a breaking release).
       mismatched: npm
-        .filter((name) => declared.has(name) && registry.packages?.[name])
-        .filter((name) => majorOf(declaredRanges[name]) !== majorOf(registry.packages[name]))
-        .map((name) => ({ name, yours: declaredRanges[name], starter: registry.packages[name] })),
+        .filter((name) => declared.has(name) && packages[name])
+        .filter((name) => majorOf(declaredRanges[name]) !== majorOf(packages[name]))
+        .map((name) => ({ name, yours: declaredRanges[name], starter: packages[name] })),
       packageJson: existsSync(packageFile),
     },
     // Build-time packages nothing imports (Tailwind plugin, icon set), needed once styled components are in.

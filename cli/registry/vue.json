@@ -19,7 +19,9 @@
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "dayjs": "1.11.23",
+    "emojibase-data": "18.0.0",
     "libphonenumber-js": "1.13.18",
+    "lz-string": "1.5.0",
     "reka-ui": "2.12.0",
     "tailwind-merge": "3.7.3",
     "tailwindcss": "4.3.5",
@@ -43,7 +45,9 @@
   ],
   "core": {
     "package": "@masarat-tech/kit-core",
+    "version": "0.3.0",
     "items": [
+      "lib/queryState",
       "lib/table",
       "lib/upload",
       "lib/yup",
@@ -94,7 +98,27 @@
         "vue"
       ],
       "registryDependencies": [
+        "lib/queryState",
         "lib/table"
+      ],
+      "barrels": [
+        "composables/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useApiErrorState",
+      "type": "composable",
+      "description": "One handler for a failed request: an alert message, a toast, or errors on the form fields.",
+      "files": [
+        "composables/useApiErrorState.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/apiError",
+        "utils/toast"
       ],
       "barrels": [
         "composables/index.ts"
@@ -227,7 +251,25 @@
       ],
       "registryDependencies": [
         "composables/types",
+        "composables/useTableUrlSync",
+        "lib/queryState",
         "lib/table"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "composables/useTableUrlSync",
+      "type": "composable",
+      "description": "Keeps the table state in sync with the URL (history API or a router adapter).",
+      "files": [
+        "composables/useTableUrlSync.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "lib/queryState"
       ],
       "barrels": [],
       "appDependencies": []
@@ -282,6 +324,29 @@
         "icon",
         "ui/button",
         "ui/dialog",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "confirm-switch",
+      "type": "component",
+      "description": "A switch that asks first: it changes only when the confirm dialog is accepted and the optional action succeeds.",
+      "files": [
+        "components/confirm-switch/ConfirmSwitch.vue",
+        "components/confirm-switch/types.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "confirm-dialog",
+        "form/types",
+        "ui/button",
+        "ui/switch",
         "utils/index"
       ],
       "barrels": [
@@ -399,6 +464,8 @@
         "components/data-table/TablePagination.vue",
         "components/data-table/TableRow.vue",
         "components/data-table/columnMeta.ts",
+        "components/data-table/columnsUtil.ts",
+        "components/data-table/columnsUtil.types.ts",
         "components/data-table/labels.ts",
         "components/data-table/useDataTableState.ts",
         "components/data-table/useTableRowClick.ts"
@@ -409,6 +476,9 @@
         "vue"
       ],
       "registryDependencies": [
+        "CopyText",
+        "EntityAvatar",
+        "StatusBadge",
         "constants/testIds",
         "icon",
         "lib/table",
@@ -418,6 +488,7 @@
         "ui/pagination",
         "ui/skeleton",
         "ui/table",
+        "utils/format",
         "utils/index",
         "utils/labels"
       ],
@@ -587,6 +658,41 @@
         "ui/input",
         "ui/popover",
         "ui/skeleton",
+        "utils/index",
+        "utils/labels"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/emoji-picker",
+      "type": "component",
+      "description": "An emoji field (and a standalone panel) with search, categories, skin tones and recent emojis; lists load per language on demand.",
+      "files": [
+        "components/form/emoji-picker/BaseEmojiPicker.vue",
+        "components/form/emoji-picker/EmojiPicker.vue",
+        "components/form/emoji-picker/EmojiPickerPanel.vue",
+        "components/form/emoji-picker/emojiData.ts",
+        "components/form/emoji-picker/emojiLocales.ts",
+        "components/form/emoji-picker/index.ts",
+        "components/form/emoji-picker/labels.ts",
+        "components/form/emoji-picker/recentEmojis.ts",
+        "components/form/emoji-picker/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "emojibase-data",
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "icon",
+        "ui/button",
+        "ui/input",
+        "ui/popover",
         "utils/index",
         "utils/labels"
       ],
@@ -963,28 +1069,59 @@
       "type": "component",
       "description": "What every field is built on: the field shell, the value model and the field id.",
       "files": [
+        "components/form/shared/DropOverlay.vue",
         "components/form/shared/FieldShell.vue",
         "components/form/shared/allowedTypesLabel.ts",
+        "components/form/shared/dropzone.ts",
+        "components/form/shared/dropzoneStyles.ts",
         "components/form/shared/fileTypes.ts",
         "components/form/shared/fileValidation.ts",
         "components/form/shared/index.ts",
         "components/form/shared/mediaDisplay.ts",
         "components/form/shared/types.ts",
         "components/form/shared/useBaseSlots.ts",
+        "components/form/shared/useDropzone.ts",
         "components/form/shared/useFieldId.ts",
         "components/form/shared/useFieldModel.ts",
         "components/form/shared/useObjectUrls.ts"
       ],
       "dependencies": [
         "@vueuse/core",
+        "class-variance-authority",
         "vee-validate",
         "vue"
       ],
       "registryDependencies": [
         "form/types",
+        "icon",
         "types/media",
         "ui/form",
         "ui/label",
+        "utils/index",
+        "utils/labels"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "form/slider",
+      "type": "component",
+      "description": "A slider field for one number or a range, with marks, value label, vertical and RTL support, and rules.slider / rules.range.",
+      "files": [
+        "components/form/slider/BaseSlider.vue",
+        "components/form/slider/Slider.vue",
+        "components/form/slider/labels.ts",
+        "components/form/slider/types.ts"
+      ],
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "ui/slider",
         "utils/index",
         "utils/labels"
       ],
@@ -1122,6 +1259,37 @@
       "appDependencies": []
     },
     {
+      "name": "image-viewer",
+      "type": "component",
+      "description": "A full-screen viewer for one or many images: zoom, pan, rotate, flip, download, full screen, thumbnails and keyboard.",
+      "files": [
+        "components/image-viewer/ImageViewer.vue",
+        "components/image-viewer/ViewerThumbnails.vue",
+        "components/image-viewer/ViewerToolbarButton.vue",
+        "components/image-viewer/images.ts",
+        "components/image-viewer/index.ts",
+        "components/image-viewer/labels.ts",
+        "components/image-viewer/types.ts",
+        "components/image-viewer/useImageViewer.ts",
+        "components/image-viewer/viewerMath.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "icon",
+        "ui/button",
+        "utils/index",
+        "utils/labels"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
       "name": "infinite-scroll",
       "type": "component",
       "description": "Calls a load function when its end scrolls into view.",
@@ -1172,6 +1340,20 @@
       ],
       "dependencies": [
         "@tanstack/vue-query"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "lib/queryState",
+      "type": "lib",
+      "description": "Saves table state (page, limit, search, sort, filters and chosen records) in the URL, and reads it back defensively.",
+      "files": [
+        "lib/queryState/index.ts"
+      ],
+      "dependencies": [
+        "lz-string"
       ],
       "registryDependencies": [],
       "barrels": [],
@@ -1946,6 +2128,27 @@
       "appDependencies": []
     },
     {
+      "name": "ui/slider",
+      "type": "component",
+      "description": "Slider primitive with one or two thumbs, marks and value labels.",
+      "files": [
+        "components/ui/slider/Slider.vue",
+        "components/ui/slider/index.ts",
+        "components/ui/slider/types.ts"
+      ],
+      "dependencies": [
+        "@vueuse/core",
+        "class-variance-authority",
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
       "name": "ui/sonner",
       "type": "component",
       "description": "The toaster that shows the toasts of utils/toast.",
@@ -2455,7 +2658,8 @@
         "items": [
           "utils/routeBuilder",
           "utils/apiError",
-          "lib/queryClient"
+          "lib/queryClient",
+          "composables/useApiErrorState"
         ]
       },
       {

@@ -18,6 +18,9 @@ const registry = JSON.parse(readFileSync(join(cliHome, 'registry/react.json'), '
 const out = join(root, 'react');
 const generated = join(root, '.vitepress/generated');
 const core = new Set(registry.core?.items ?? []);
+// Core items are imported from the package in a project, so the snippets say so.
+const corePath = new RegExp(`@/(${[...core].sort((a, b) => b.length - a.length).map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\w-])`, 'g');
+const viaPackage = (text) => text.replace(corePath, `${registry.core.package}/$1`);
 
 const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[/_\s]+/g, '-').toLowerCase();
 const oneLine = (text, max = 140) => {
@@ -251,7 +254,7 @@ for (const item of registry.items) {
   const link = linkOf(item);
   const file = join(root, `${link}.md`);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, pageOf(item));
+  writeFileSync(file, viaPackage(pageOf(item)));
   const group = groupOf(item);
   sidebarGroups.set(group, [...(sidebarGroups.get(group) ?? []), { text: titleOf(item), link }]);
 }
@@ -265,7 +268,7 @@ if (existsSync(rulesDir)) {
     const title = /^#\s+(.+)$/m.exec(body)?.[1] ?? file;
     const name = file.slice(0, -3);
     mkdirSync(join(out, 'guides'), { recursive: true });
-    writeFileSync(join(out, 'guides', `${name}.md`), `---\ntitle: ${title}\n---\n\n${body}\n`);
+    writeFileSync(join(out, 'guides', `${name}.md`), viaPackage(`---\ntitle: ${title}\n---\n\n${body}\n`));
     guides.push({ text: title.replace(/^Kit /, ''), link: `/react/guides/${name}` });
   }
 }

@@ -5,7 +5,7 @@
   import * as yup from 'yup';
   import { Button } from '@/components';
   import { Field } from '@/components/form';
-  import { rules } from '@/lib/yup';
+  import { rules } from '@masarat-tech/kit-core/lib/yup';
 
   const roles = [
     { label: 'Admin', value: 'admin' },

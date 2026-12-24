@@ -13,7 +13,7 @@
     @confirm="success('Project archived')"
   >
     <template #trigger>
-      <Button outline test-id="archive">Archive project</Button>
+      <Button kind="outline" test-id="archive">Archive project</Button>
     </template>
   </ConfirmDialog>
 </template>

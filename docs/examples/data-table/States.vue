@@ -10,7 +10,7 @@
 <template>
   <div class="flex w-full flex-col gap-4">
     <div class="flex flex-wrap gap-2">
-      <Button v-for="s in ['loading', 'empty', 'search-empty', 'error'] as const" :key="s" size="sm" :outline="state !== s" test-id="state" @click="state = s">{{ s }}</Button>
+      <Button kind="outline" v-for="s in ['loading', 'empty', 'search-empty', 'error'] as const" :key="s" size="sm" test-id="state" @click="state = s">{{ s }}</Button>
     </div>
     <Table
       :columns="columns"

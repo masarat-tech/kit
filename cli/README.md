@@ -123,7 +123,7 @@ Examples for each: [`@masarat-tech/kit-core`](https://www.npmjs.com/package/@mas
 
 ## The core package
 
-The framework-free pieces (formatters, table contract, yup rules, routes, permissions...) also ship as [`@masarat-tech/kit-core`](https://www.npmjs.com/package/@masarat-tech/kit-core), one package for Vue and React. When your project depends on it, `add` skips those pieces and the copies it writes import them from the package, so `pnpm update` updates them.
+The framework-free pieces (formatters, table contract, yup rules, routes, permissions...) also ship as [`@masarat-tech/kit-core`](https://www.npmjs.com/package/@masarat-tech/kit-core), one package for Vue and React. It is never copied: `add` writes no core file into your project, installs the package with your other packages (or run `pnpm add @masarat-tech/kit-core` first), and the copies it writes import from it, so `pnpm update` updates them. `kit update` removes the core copies an older kit wrote when you did not edit them, and lists the ones you did.
 
 ## For maintainers
 

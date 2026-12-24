@@ -124,7 +124,7 @@ test('prune: a dry run changes nothing, and removing the last file removes its e
 test('cli: add tells you about obsolete files, and update removes only the unmodified ones', () => {
   const target = tmp();
   write(target, 'package.json', '{"dependencies":{}}');
-  execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/format', '--to', target], { encoding: 'utf8' });
+  execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/device', '--to', target], { encoding: 'utf8' });
   assert.ok(existsSync(join(target, LOCK_FILE)));
 
   // pretend an older kit version shipped two more files
@@ -135,7 +135,7 @@ test('cli: add tells you about obsolete files, and update removes only the unmod
   write(target, 'src/utils/legacy/a.ts', 'export const a = 1;\n');
   write(target, 'src/utils/legacy/b.ts', 'export const b = 2; // mine\n');
 
-  const added = execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/format', '--to', target], { encoding: 'utf8' });
+  const added = execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/device', '--to', target], { encoding: 'utf8' });
   assert.match(added, /no longer ships 2 file\(s\)/);
 
   const dry = execFileSync('node', [cli, 'update', '--framework', 'vue', '--no-install', '--to', target, '--dry-run'], { encoding: 'utf8' });
@@ -147,7 +147,25 @@ test('cli: add tells you about obsolete files, and update removes only the unmod
   assert.match(done, /! src\/utils\/legacy\/b\.ts \(no longer shipped\)/);
   assert.equal(existsSync(join(target, 'src/utils/legacy/a.ts')), false);
   assert.equal(read(target, 'src/utils/legacy/b.ts'), 'export const b = 2; // mine\n');
-  assert.ok(existsSync(join(target, 'src/utils/format/index.ts')), 'shipped files stay');
+  assert.ok(existsSync(join(target, 'src/utils/device.ts')), 'shipped files stay');
+});
+
+test('cli: update removes old unedited copies of core items and keeps edited ones', () => {
+  const target = tmp();
+  write(target, 'package.json', '{"dependencies":{}}');
+  execFileSync('node', [cli, 'add', '--framework', 'vue', '--no-install', 'utils/device', '--to', target], { encoding: 'utf8' });
+  const lock = readLock(target);
+  lock.files['utils/labels.ts'] = hashText('export const labels = 1;\n');
+  lock.files['utils/clipboard.ts'] = hashText('export const clip = 1;\n');
+  write(target, LOCK_FILE, JSON.stringify(lock));
+  write(target, 'src/utils/labels.ts', 'export const labels = 1;\n');
+  write(target, 'src/utils/clipboard.ts', 'export const clip = 2; // mine\n');
+
+  const done = execFileSync('node', [cli, 'update', '--framework', 'vue', '--no-install', '--to', target], { encoding: 'utf8' });
+  assert.match(done, /- src\/utils\/labels\.ts/);
+  assert.match(done, /! src\/utils\/clipboard\.ts \(now in @masarat-tech\/kit-core: delete your copy\)/);
+  assert.equal(existsSync(join(target, 'src/utils/labels.ts')), false);
+  assert.ok(existsSync(join(target, 'src/utils/clipboard.ts')));
 });
 
 test('cli: update without a lock explains why', () => {

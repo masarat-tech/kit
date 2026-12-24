@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { AreaChart } from '@/components/ui/chart-area';
-  import { formatCompactNumber } from '@/utils/format';
+  import { formatCompactNumber } from '@masarat-tech/kit-core/utils/format';
 
   const visits = [
     { month: 'Jan', desktop: 1860, mobile: 800 },

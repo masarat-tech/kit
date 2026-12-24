@@ -59,6 +59,6 @@ Most pieces work as soon as they are added. A few need one line at startup, and 
 | Piece | Setup |
 | --- | --- |
 | tables, infinite lists, uploads | Vue: `app.use(VueQueryPlugin, { queryClient: createQueryClient() })`. React: `<QueryClientProvider client={createQueryClient()}>` around the app |
-| `useDataTable`, `useDataInfiniteScroll` (the same in Vue and React) | `configureTable({ fetcher })` from `@/lib/table`: how to fetch a page from your backend |
-| `Field.ImageUpload`, `Field.FileUpload` | `configureUpload({ uploader })` from `@/lib/upload`: where files go |
+| `useDataTable`, `useDataInfiniteScroll` (the same in Vue and React) | `configureTable({ fetcher })` from `@masarat-tech/kit-core/lib/table`: how to fetch a page from your backend |
+| `Field.ImageUpload`, `Field.FileUpload` | `configureUpload({ uploader })` from `@masarat-tech/kit-core/lib/upload`: where files go |
 | `utils/toast` | `<Toaster />` once in `App.vue` or `App.tsx` |

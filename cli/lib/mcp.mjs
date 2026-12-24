@@ -82,7 +82,7 @@ export function createKitTools({ registries, bundleOf, guidesDir, defaultFramewo
       const others = closure.slice(0, -1).map((i) => i.name);
       const out = [`${item.name} (${item.type}, ${framework})`, item.description ?? ''];
       if (item.appBound) out.push(`Edit for your backend: ${item.appBoundReason}`);
-      if (registry.core?.items.includes(item.name)) out.push(`Also in ${registry.core.package}: import it from there instead of copying it.`);
+      if (registry.core?.items.includes(item.name)) out.push(`Also in ${registry.core.package}: it is never copied: import it from there.`);
       out.push(`Files: ${item.files.join(', ')}`);
       if (item.dependencies.length) out.push(`Packages: ${item.dependencies.join(', ')}`);
       out.push(others.length ? `Needs: ${others.join(', ')}` : 'Needs no other item.');
@@ -106,7 +106,7 @@ export function createKitTools({ registries, bundleOf, guidesDir, defaultFramewo
           `Adding ${args.items.join(', ')} (${framework}) copies ${closure.length} item(s): ${closure.map((i) => i.name).join(', ')}`,
           `Packages: ${packages.join(', ') || 'none'}`,
           ...closure.filter((i) => i.appBound).map((i) => `Edit for your backend: ${i.name} (${i.appBoundReason})`),
-          ...(closure.some((i) => core.has(i.name)) ? [`Some come from ${registry.core.package} when the project depends on it.`] : []),
+          ...(closure.some((i) => core.has(i.name)) ? [`Some come from ${registry.core.package} and "kit add" installs it with the project's packages.`] : []),
           `Run in the project: npx @masarat-tech/kit add ${args.items.join(' ')}`,
         ].join('\n')
       );

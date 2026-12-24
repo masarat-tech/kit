@@ -18,7 +18,7 @@
 <template>
   <DropdownMenu>
     <DropdownMenuTrigger as-child>
-      <Button outline icon="hugeicons--more-horizontal" icon-position="right" test-id="actions">Actions</Button>
+      <Button kind="outline" icon="hugeicons--more-horizontal" icon-position="right" test-id="actions">Actions</Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent class="w-56">
       <DropdownMenuLabel>Lina Farouk</DropdownMenuLabel>

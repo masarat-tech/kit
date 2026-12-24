@@ -4,5 +4,5 @@
 
 <template>
   <Button test-id="download" icon="hugeicons--download-04">Download</Button>
-  <Button test-id="next" icon="hugeicons--arrow-right-01" icon-position="right" variant="ghost">Next</Button>
+  <Button test-id="next" icon="hugeicons--arrow-right-01" icon-position="right" kind="ghost">Next</Button>
 </template>

@@ -28,6 +28,10 @@ const common = {
   'form/select': 'A select field over a static list of options.',
   'form/shared': 'What every field is built on: the field shell, the value model and the field id.',
   'form/switch': 'A switch (toggle) field.',
+  'form/slider': 'A slider field for one number or a range, with marks, value label, vertical and RTL support, and rules.slider / rules.range.',
+  'form/emoji-picker': 'An emoji field (and a standalone panel) with search, categories, skin tones and recent emojis; lists load per language on demand.',
+  'confirm-switch': 'A switch that asks first: it changes only when the confirm dialog is accepted and the optional action succeeds.',
+  'image-viewer': 'A full-screen viewer for one or many images: zoom, pan, rotate, flip, download, full screen, thumbnails and keyboard.',
   'form/tags-input': 'A field that holds a list of free-text tags.',
   'form/textarea': 'A multi-line text field.',
   'form/types': 'Prop types shared by the form fields.',
@@ -62,6 +66,7 @@ const common = {
   'ui/pagination': 'Pagination primitive.',
   'ui/popover': 'Popover primitive.',
   'ui/radio-group': 'Radio group primitive.',
+  'ui/slider': 'Slider primitive with one or two thumbs, marks and value labels.',
   'ui/skeleton': 'Loading skeleton block.',
   'ui/sonner': 'The toaster that shows the toasts of utils/toast.',
   'ui/switch': 'Switch primitive.',
@@ -78,6 +83,7 @@ const common = {
   'lib/queryClient': 'A TanStack Query client: no retry on 4xx, one error handler for mutations.',
   'utils/routeBuilder': 'Typed named API routes: `route(\'users.detail\', { id })` with checked params.',
   'lib/table': 'The table contract: request params and the pagination any backend sends.',
+  'lib/queryState': 'Saves table state (page, limit, search, sort, filters and chosen records) in the URL, and reads it back defensively.',
   'constants/testIds': 'The `data-test-id` values the components use.',
   'lib/upload': 'The upload port: plug your storage in once with `configureUpload`.',
   'lib/yup': 'yup rules (phone, password, otp...) and English messages, translatable with one call.',
@@ -109,6 +115,7 @@ const vue = {
   // ── composables ──
   'composables/tableHelpers': 'Which table state to show (loading, error, rows, empty) and page navigation helpers.',
   'composables/types': 'Types of the table and infinite-scroll composables.',
+  'composables/useApiErrorState': 'One handler for a failed request: an alert message, a toast, or errors on the form fields.',
   'composables/useDarkTheme': 'The light/dark choice, saved, following the device until the user picks one.',
   'composables/useDataInfiniteScroll': 'An infinite-scroll list over TanStack Query, for any backend pagination.',
   'composables/useDataTable': 'A paginated table over TanStack Query, for any backend pagination.',
@@ -116,6 +123,7 @@ const vue = {
   'composables/useFormMedia': 'Turns media field values into what the API expects on submit.',
   'composables/useNetwork': 'Online/offline state, with a callback when the connection drops.',
   'composables/useTableState': 'Page, limit, sort, search and filters of a table, kept in one place.',
+  'composables/useTableUrlSync': 'Keeps the table state in sync with the URL (history API or a router adapter).',
   'composables/useUploadImage': 'A mutation that uploads files with the project uploader.',
   'composables/useVirtualScroll': 'Renders only the visible rows of a long list.',
 
@@ -129,6 +137,7 @@ const react = {
   // ── hooks ──
   'hooks/tableHelpers': 'Which table state to show (loading, error, rows, empty) and page navigation helpers.',
   'hooks/types': 'Types of the table and infinite-scroll hooks.',
+  'hooks/useApiErrorState': 'One handler for a failed request: an alert message, a toast, or errors on the form fields.',
   'hooks/useControllableState': 'State a parent may own (value + onChange) or leave to the component (defaultValue).',
   'hooks/useDarkTheme': 'The light/dark choice, saved, following the device until the user picks one.',
   'hooks/useDataInfiniteScroll': 'An infinite-scroll list over TanStack Query, for any backend pagination.',
@@ -138,6 +147,7 @@ const react = {
   'hooks/useInfiniteScroll': 'Calls back when an element scrolls near its end, to load the next page.',
   'hooks/useNetwork': 'Online/offline state, with a callback when the connection drops.',
   'hooks/useTableState': 'Page, limit, sort, search and filters of a table, kept in one place.',
+  'hooks/useTableUrlSync': 'Keeps the table state in sync with the URL (history API or a router adapter).',
   'hooks/useUploadImage': 'A mutation that uploads files with the project uploader.',
   'hooks/useVirtualScroll': 'Renders only the visible rows of a long list.',
 

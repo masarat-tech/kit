@@ -6,8 +6,8 @@
   import { Button } from '@/components';
   import { Field } from '@/components/form';
   import { useFormMedia } from '@/composables';
-  import { createMediaValueList } from '@/utils/media';
-  import { rules } from '@/lib/yup';
+  import { createMediaValueList } from '@masarat-tech/kit-core/utils/media';
+  import { rules } from '@masarat-tech/kit-core/lib/yup';
 
   const schema = yup.object({ attachments: rules.media({ label: 'Attachments' }) });
   // Editing a record that already has a file: it shows, and removing it is reported on submit.

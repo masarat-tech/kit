@@ -43,10 +43,11 @@ Components with variants describe them in one place with [class-variance-authori
 ```ts
 export const buttonVariants = cva('inline-flex items-center …', {
   variants: {
-    variant: { default: '…', danger: '…', success: '…', warning: '…', ghost: '…', link: '…' },
+    variant: { default: '…', danger: '…', success: '…', warning: '…' },
+    kind: { fill: '…', outline: '…', ghost: '…', link: '…' },
     size: { default: '…', sm: '…', lg: '…', icon: '…' },
   },
-  defaultVariants: { variant: 'default', size: 'default' },
+  defaultVariants: { variant: 'default', kind: 'fill', size: 'default' },
 });
 ```
 

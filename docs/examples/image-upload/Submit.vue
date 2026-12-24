@@ -6,8 +6,8 @@
   import { Button } from '@/components';
   import { Field } from '@/components/form';
   import { useFormMedia } from '@/composables';
-  import { createMediaValue, serializeMediaValues } from '@/utils/media';
-  import { rules } from '@/lib/yup';
+  import { createMediaValue, serializeMediaValues } from '@masarat-tech/kit-core/utils/media';
+  import { rules } from '@masarat-tech/kit-core/lib/yup';
 
   const schema = yup.object({ name: rules.text({ label: 'Name' }), photo: rules.media({ label: 'Photo' }) });
   const { handleSubmit, setFieldValue, isSubmitting } = useForm({

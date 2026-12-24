@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { StatusBadge } from '@/components';
-  import { formatStatus } from '@/utils/format';
+  import { formatStatus } from '@masarat-tech/kit-core/utils/format';
 
   // The API sends codes; map each to a variant once, and format the code for display.
   const VARIANT = { PENDING_REVIEW: 'primary', APPROVED: 'success', REJECTED_BY_ADMIN: 'danger' } as const;

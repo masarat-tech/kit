@@ -69,6 +69,24 @@ table.changeLimit(50);
 | `extractData` | Picks the rows out of the response when the contract cannot. |
 | `queryOptions` | Passed to `useQuery`: `enabled`, `staleTime`… |
 
-To keep the state in the URL (so a reload or a shared link keeps the page and filters), start from `route.query` with `initial*` and write changes back with `router.replace`.
+### Keeping the state in the URL
+
+`urlState: true` writes the page, limit, search, sort and filters to the address bar and reads them back on load, so a reload or a shared link shows the same table. It uses the History API, so it works with any router (`replaceState` keeps the router's own state); pass `{ prefix, include, adapter }` instead of `true` to name the params (`prefix` for two tables on one page), pick what is saved, or plug in your router. The URL wins over `initial*`.
+
+```ts
+const table = useDataTable({ endpoint: '/orders', queryKey: ['orders'], urlState: true });
+```
+
+A filter that holds an id from a paginated select (`Field.InfiniteScrollSelect`) needs the chosen item too, or the select would be empty when the id is not on the first page. Save it with `setSelection` and give it back as `initial-options`:
+
+```vue
+<Field.InfiniteScrollSelect
+  :initial-options="table.selections.value.company"
+  @selected="(option) => table.setSelection('company', option)"
+  …
+/>
+```
+
+The selected objects are packed with [lz-string](https://github.com/pieroxy/lz-string) into one `s` param, and a link with a damaged or oversized value is ignored instead of breaking the page. This is the `lib/queryState` core item, which comes from `@masarat-tech/kit-core`.
 
 `useTableState` is the state part alone (no fetching), for a table whose data comes from elsewhere.

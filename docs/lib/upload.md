@@ -16,7 +16,7 @@ It has no dependencies. `composables/useFormMedia` brings it.
 
 ```ts
 // src/main.ts
-import { configureUpload } from '@/lib/upload';
+import { configureUpload } from '@masarat-tech/kit-core/lib/upload';
 
 configureUpload({ uploader: myUploader });
 ```
@@ -24,7 +24,7 @@ configureUpload({ uploader: myUploader });
 A `FileUploader` is `(request) => Promise<string>`; `request.files` holds the files. Some common ones:
 
 ```ts
-import type { FileUploader } from '@/lib/upload';
+import type { FileUploader } from '@masarat-tech/kit-core/lib/upload';
 
 // One endpoint that takes multipart form data and answers { id }
 export const multipartUploader: FileUploader = async ({ files }) => {

@@ -18,8 +18,10 @@
     "clsx": "2.1.1",
     "cmdk": "1.1.1",
     "dayjs": "1.11.23",
+    "emojibase-data": "18.0.0",
     "input-otp": "1.5.0",
     "libphonenumber-js": "1.13.18",
+    "lz-string": "1.5.0",
     "radix-ui": "1.8.4",
     "react": "19.3.1",
     "react-advanced-cropper": "0.20.1",
@@ -44,7 +46,9 @@
   ],
   "core": {
     "package": "@masarat-tech/kit-core",
+    "version": "0.3.0",
     "items": [
+      "lib/queryState",
       "lib/table",
       "lib/upload",
       "lib/yup",
@@ -82,6 +86,30 @@
         "icon",
         "ui/button",
         "ui/dialog",
+        "utils/index"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "confirm-switch",
+      "type": "component",
+      "description": "A switch that asks first: it changes only when the confirm dialog is accepted and the optional action succeeds.",
+      "files": [
+        "components/confirm-switch/ConfirmSwitch.tsx",
+        "components/confirm-switch/index.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "confirm-dialog",
+        "form/types",
+        "hooks/useControllableState",
+        "ui/button",
+        "ui/switch",
         "utils/index"
       ],
       "barrels": [
@@ -201,6 +229,8 @@
         "components/data-table/TablePagination.tsx",
         "components/data-table/TableRow.tsx",
         "components/data-table/columnMeta.ts",
+        "components/data-table/columnsUtil.tsx",
+        "components/data-table/columnsUtil.types.ts",
         "components/data-table/index.ts",
         "components/data-table/labels.ts",
         "components/data-table/useDataTableState.ts",
@@ -211,6 +241,9 @@
         "react"
       ],
       "registryDependencies": [
+        "CopyText",
+        "EntityAvatar",
+        "StatusBadge",
         "constants/testIds",
         "hooks/types",
         "hooks/useInfiniteScroll",
@@ -222,6 +255,7 @@
         "ui/pagination",
         "ui/skeleton",
         "ui/table",
+        "utils/format",
         "utils/index",
         "utils/labels"
       ],
@@ -390,6 +424,38 @@
         "ui/input",
         "ui/popover",
         "ui/skeleton",
+        "utils/index",
+        "utils/labels"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "form/emoji-picker",
+      "type": "component",
+      "description": "An emoji field (and a standalone panel) with search, categories, skin tones and recent emojis; lists load per language on demand.",
+      "files": [
+        "components/form/emoji-picker/BaseEmojiPicker.tsx",
+        "components/form/emoji-picker/EmojiPicker.tsx",
+        "components/form/emoji-picker/EmojiPickerPanel.tsx",
+        "components/form/emoji-picker/emojiData.ts",
+        "components/form/emoji-picker/emojiLocales.ts",
+        "components/form/emoji-picker/index.ts",
+        "components/form/emoji-picker/labels.ts",
+        "components/form/emoji-picker/recentEmojis.ts",
+        "components/form/emoji-picker/types.ts"
+      ],
+      "dependencies": [
+        "emojibase-data",
+        "react"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "icon",
+        "ui/button",
+        "ui/input",
+        "ui/popover",
         "utils/index",
         "utils/labels"
       ],
@@ -738,25 +804,54 @@
       "type": "component",
       "description": "What every field is built on: the field shell, the value model and the field id.",
       "files": [
+        "components/form/shared/DropOverlay.tsx",
         "components/form/shared/FieldShell.tsx",
         "components/form/shared/allowedTypesLabel.ts",
+        "components/form/shared/dropzone.ts",
+        "components/form/shared/dropzoneStyles.ts",
         "components/form/shared/fileTypes.ts",
         "components/form/shared/fileValidation.ts",
         "components/form/shared/index.ts",
         "components/form/shared/lazyField.tsx",
         "components/form/shared/mediaDisplay.ts",
         "components/form/shared/sameValue.ts",
+        "components/form/shared/useDropzone.ts",
         "components/form/shared/useFieldModel.ts",
         "components/form/shared/useObjectUrls.ts"
       ],
       "dependencies": [
+        "class-variance-authority",
         "react",
         "react-hook-form"
       ],
       "registryDependencies": [
         "form/types",
+        "icon",
         "types/media",
         "ui/label",
+        "utils/index",
+        "utils/labels"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "form/slider",
+      "type": "component",
+      "description": "A slider field for one number or a range, with marks, value label, vertical and RTL support, and rules.slider / rules.range.",
+      "files": [
+        "components/form/slider/BaseSlider.tsx",
+        "components/form/slider/Slider.tsx",
+        "components/form/slider/labels.ts",
+        "components/form/slider/types.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "form/shared",
+        "form/types",
+        "ui/slider",
         "utils/index",
         "utils/labels"
       ],
@@ -870,7 +965,27 @@
         "@tanstack/react-query"
       ],
       "registryDependencies": [
+        "lib/queryState",
         "lib/table"
+      ],
+      "barrels": [
+        "hooks/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useApiErrorState",
+      "type": "hook",
+      "description": "One handler for a failed request: an alert message, a toast, or errors on the form fields.",
+      "files": [
+        "hooks/useApiErrorState.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "utils/apiError",
+        "utils/toast"
       ],
       "barrels": [
         "hooks/index.ts"
@@ -1033,11 +1148,29 @@
       ],
       "registryDependencies": [
         "hooks/types",
+        "hooks/useTableUrlSync",
+        "lib/queryState",
         "lib/table"
       ],
       "barrels": [
         "hooks/index.ts"
       ],
+      "appDependencies": []
+    },
+    {
+      "name": "hooks/useTableUrlSync",
+      "type": "hook",
+      "description": "Keeps the table state in sync with the URL (history API or a router adapter).",
+      "files": [
+        "hooks/useTableUrlSync.ts"
+      ],
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "lib/queryState"
+      ],
+      "barrels": [],
       "appDependencies": []
     },
     {
@@ -1118,6 +1251,38 @@
       "appDependencies": []
     },
     {
+      "name": "image-viewer",
+      "type": "component",
+      "description": "A full-screen viewer for one or many images: zoom, pan, rotate, flip, download, full screen, thumbnails and keyboard.",
+      "files": [
+        "components/image-viewer/ImageViewer.tsx",
+        "components/image-viewer/ViewerThumbnails.tsx",
+        "components/image-viewer/ViewerToolbarButton.tsx",
+        "components/image-viewer/images.ts",
+        "components/image-viewer/index.ts",
+        "components/image-viewer/labels.ts",
+        "components/image-viewer/types.ts",
+        "components/image-viewer/useImageViewer.ts",
+        "components/image-viewer/useViewerGestures.ts",
+        "components/image-viewer/viewerMath.ts"
+      ],
+      "dependencies": [
+        "radix-ui",
+        "react"
+      ],
+      "registryDependencies": [
+        "hooks/useControllableState",
+        "icon",
+        "ui/button",
+        "utils/index",
+        "utils/labels"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
       "name": "infinite-scroll",
       "type": "component",
       "description": "Calls a load function when its end scrolls into view.",
@@ -1169,6 +1334,20 @@
       ],
       "dependencies": [
         "@tanstack/react-query"
+      ],
+      "registryDependencies": [],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
+      "name": "lib/queryState",
+      "type": "lib",
+      "description": "Saves table state (page, limit, search, sort, filters and chosen records) in the URL, and reads it back defensively.",
+      "files": [
+        "lib/queryState/index.ts"
+      ],
+      "dependencies": [
+        "lz-string"
       ],
       "registryDependencies": [],
       "barrels": [],
@@ -1847,6 +2026,25 @@
       "appDependencies": []
     },
     {
+      "name": "ui/slider",
+      "type": "component",
+      "description": "Slider primitive with one or two thumbs, marks and value labels.",
+      "files": [
+        "components/ui/slider/Slider.tsx",
+        "components/ui/slider/index.ts"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ],
+      "registryDependencies": [
+        "utils/index"
+      ],
+      "barrels": [],
+      "appDependencies": []
+    },
+    {
       "name": "ui/sonner",
       "type": "component",
       "description": "The toaster that shows the toasts of utils/toast.",
@@ -2346,7 +2544,8 @@
         "items": [
           "utils/routeBuilder",
           "utils/apiError",
-          "lib/queryClient"
+          "lib/queryClient",
+          "hooks/useApiErrorState"
         ]
       },
       {
