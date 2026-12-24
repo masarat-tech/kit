@@ -129,7 +129,10 @@ const gettingStarted = {
   text: 'Getting started',
   items: [
     { text: 'Introduction', link: '/docs/introduction' },
-    { text: 'Installation', link: '/docs/installation' },
+    { text: 'Overview', link: '/docs/overview' },
+    { text: 'Start a project', link: '/docs/start' },
+    { text: 'Architectures', link: '/docs/architectures' },
+    { text: 'Installation (from scratch)', link: '/docs/installation' },
     { text: 'Adding pieces', link: '/docs/adding' },
     { text: 'Updating', link: '/docs/updating' },
     { text: 'Removing', link: '/docs/removing' },
@@ -137,6 +140,7 @@ const gettingStarted = {
     { text: 'AI agents', link: '/docs/agents' },
     { text: 'MCP server', link: '/docs/mcp' },
     { text: 'CLI reference', link: '/docs/cli' },
+    { text: 'Maintaining the kit', link: '/docs/maintaining' },
   ],
 };
 
