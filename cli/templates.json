@@ -1,0 +1,13 @@
+{
+  "examples": "masarat-tech/kit-examples",
+  "templates": [
+    { "id": "vue-standard", "framework": "vue", "arch": "standard", "repo": "BeshoyMorad/vue-starter-project", "path": "", "description": "Vite SPA, organised by technical concern (the Vue starter)." },
+    { "id": "react-standard", "framework": "react", "arch": "standard", "repo": "BeshoyMorad/react-starter-project", "path": "", "description": "Vite SPA, organised by technical concern (the React starter)." },
+    { "id": "vue-domain-driven", "framework": "vue", "arch": "domain-driven", "repo": "masarat-tech/kit-examples", "path": "vue-domain-driven", "description": "Vite SPA split into domains, with shared UI in src/shared." },
+    { "id": "react-domain-driven", "framework": "react", "arch": "domain-driven", "repo": "masarat-tech/kit-examples", "path": "react-domain-driven", "description": "Vite SPA split into domains, with shared UI in src/shared." },
+    { "id": "vue-monorepo", "framework": "vue", "arch": "monorepo", "repo": "masarat-tech/kit-examples", "path": "vue-monorepo", "description": "Turborepo + pnpm workspaces with three apps and a shared packages/ui." },
+    { "id": "react-monorepo", "framework": "react", "arch": "monorepo", "repo": "masarat-tech/kit-examples", "path": "react-monorepo", "description": "Turborepo + pnpm workspaces with three apps and a shared packages/ui." },
+    { "id": "nuxt", "framework": "vue", "arch": "nuxt", "repo": "masarat-tech/kit-examples", "path": "nuxt", "description": "Nuxt (SSR) website using the kit." },
+    { "id": "next", "framework": "react", "arch": "next", "repo": "masarat-tech/kit-examples", "path": "next", "description": "Next.js (SSR) website using the kit." }
+  ]
+}

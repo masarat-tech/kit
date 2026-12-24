@@ -2,10 +2,12 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { syncRegistry } from './fieldRegistry.mjs';
-import { recordInstalled } from './lock.mjs';
+import { readLock, recordInstalled } from './lock.mjs';
 import { rewriteToPackage } from './core.mjs';
+import { KitError } from './errors.mjs';
+import { placeFile, resolveLayout, rewriteForLayout } from './layouts.mjs';
 
-export class KitError extends Error {}
+export { KitError };
 
 const byName = (registry) => new Map(registry.items.map((item) => [item.name, item]));
 
@@ -42,7 +44,12 @@ function majorOf(range) {
 }
 
 /** What installing would do. Reads the source and the target; writes nothing. */
-export function planInstall({ registry, names, sourceRoot, targetRoot, srcDir = 'src' }) {
+export function planInstall({ registry, names, sourceRoot, targetRoot, srcDir = 'src', layout: layoutName }) {
+  const lock = readLock(targetRoot);
+  if (layoutName && lock.layout && layoutName !== lock.layout && Object.keys(lock.files).length) {
+    throw new KitError(`This project uses the "${lock.layout}" layout; files were installed with it. Remove kit.lock.json's files first to switch to "${layoutName}".`);
+  }
+  const layout = resolveLayout(layoutName ?? lock.layout ?? undefined);
   const items = resolveClosure(registry, names);
   // Ambient typings are not imported by anything, so a component install brings them along.
   if (items.some((i) => i.type === 'component')) {
@@ -61,11 +68,14 @@ export function planInstall({ registry, names, sourceRoot, targetRoot, srcDir = 
       item.files.map((file) => {
         const from = join(sourceRoot, file);
         if (!existsSync(from)) throw new KitError(`Registry lists ${file} but it is missing from the source. Run "kit build".`);
-        const to = join(targetSrc, file);
+        const rel = placeFile(layout, file);
+        const to = join(targetSrc, rel);
         const raw = readFileSync(from, 'utf8');
-        const text = core && /\.(ts|tsx|vue)$/.test(file) ? rewriteToPackage(raw, core, file) : raw;
+        const code = /\.(ts|tsx|vue)$/.test(file);
+        const viaCore = core && code ? rewriteToPackage(raw, core, file) : raw;
+        const text = code ? rewriteForLayout(viaCore, layout, file) : viaCore;
         const status = !existsSync(to) ? 'new' : sameContent(text, to) ? 'identical' : 'differs';
-        return { item: item.name, file, from, to, status, text };
+        return { item: item.name, file, rel, from, to, status, text };
       })
     );
 
@@ -82,6 +92,8 @@ export function planInstall({ registry, names, sourceRoot, targetRoot, srcDir = 
 
   return {
     framework: registry.framework ?? null,
+    layout: layout.name,
+    layoutDef: layout,
     items,
     files,
     core,
@@ -143,24 +155,25 @@ export function applyInstall(plan, { sourceRoot, targetRoot, srcDir = 'src', ove
     writeFileSync(entry.to, entry.text);
   }
 
-  if (!dryRun) recordInstalled(targetRoot, plan.files, { overwrite: replaces, framework: plan.framework });
+  if (!dryRun) recordInstalled(targetRoot, plan.files, { overwrite: replaces, framework: plan.framework, layout: plan.layout, core: plan.viaPackage });
 
   const installed = new Set(plan.files.map((f) => f.file));
   const targetSrc = join(targetRoot, srcDir);
 
   // Registry files (the `Field` object) list components one by one: write only the installed ones.
-  const present = { has: (path) => installed.has(path) || existsSync(join(targetSrc, path)) };
+  const place = (path) => placeFile(plan.layoutDef, path);
+  const present = { has: (path) => installed.has(path) || existsSync(join(targetSrc, place(path))) };
   const registriesSynced = [];
   for (const file of plan.registries) {
-    const result = syncRegistry({ sourceRoot, targetSrc, file, present, dryRun });
+    const result = syncRegistry({ sourceRoot, targetSrc, file, targetFile: place(file), present, dryRun });
     if (result.added.length || result.unmergeable) registriesSynced.push({ file, ...result });
-    if (result.added.length || existsSync(join(targetSrc, file))) installed.add(file);
+    if (result.added.length || existsSync(join(targetSrc, place(file)))) installed.add(file);
   }
 
   const barrelsAdded = [];
   for (const barrel of plan.barrels) {
     const lines = barrelLines({ sourceRoot, barrel, installed });
-    const target = join(targetRoot, srcDir, barrel);
+    const target = join(targetRoot, srcDir, place(barrel));
     const existing = existsSync(target) ? readFileSync(target, 'utf8') : '';
     const known = new Set([...existing.replace(/\r\n/g, '\n').matchAll(EXPORT_STATEMENT)].map((match) => flat(match[0])));
     const missing = lines.filter((line) => !known.has(flat(line)));

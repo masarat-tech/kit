@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import rawConfig from '../kit.config.mjs';
 import { FRAMEWORKS, resolveConfig } from '../lib/frameworks.mjs';
 import { applyInstall, planInstall } from '../lib/install.mjs';
+import { LAYOUTS, placeFile, resolveLayout } from '../lib/layouts.mjs';
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const keep = process.argv.includes('--keep');
@@ -47,7 +48,8 @@ const SETUP = {
   },
 };
 
-function trial(framework) {
+function trial([framework, layoutName]) {
+  const layout = resolveLayout(layoutName);
   const config = resolveConfig(rawConfig, framework);
   const sourceRoot = resolve(home, config.source);
   const sourceProject = dirname(sourceRoot);
@@ -63,7 +65,7 @@ function trial(framework) {
       compilerOptions: {
         ...setup.tsconfig.compilerOptions,
         // kit-core is a package in real projects (the CLI never copies it); here it resolves to its sources.
-        paths: { '@/*': ['./src/*'], '@masarat-tech/kit-core/*': [resolve(home, config.core.dir, 'src', '*')] },
+        paths: { [`${layout.alias}*`]: ['./src/*'], '@masarat-tech/kit-core/*': [resolve(home, config.core.dir, 'src', '*')] },
         strict: true,
         noUnusedLocals: true,
         noUnusedParameters: true,
@@ -76,20 +78,20 @@ function trial(framework) {
   symlinkSync(join(sourceProject, 'node_modules'), join(target, 'node_modules'));
 
   const names = registry.items.map((i) => i.name);
-  const plan = planInstall({ registry, names, sourceRoot, targetRoot: target });
+  const plan = planInstall({ registry, names, sourceRoot, targetRoot: target, layout: layoutName });
   const result = applyInstall(plan, { sourceRoot, targetRoot: target });
-  console.log(`${framework}: installed ${plan.items.length} items, ${result.written.length} files into ${target}`);
+  console.log(`${framework}/${layoutName}: installed ${plan.items.length} items, ${result.written.length} files into ${target}`);
 
   const tsc = join(sourceProject, 'node_modules', '.bin', setup.compiler);
   const run = spawnSync(tsc, ['--noEmit', '-p', 'tsconfig.json'], { cwd: target, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
   const allowed = Object.values(config.appBound)
     .flatMap((entry) => entry.allow)
-    .map((file) => `@/${file.replace(/\.ts$/, '')}`);
+    .map((file) => `${layout.alias}${placeFile(layout, file).replace(/\.ts$/, '')}`);
   const errors = (run.stdout + run.stderr).split('\n').filter((line) => /error TS\d+/.test(line));
   const unexpected = errors.filter((line) => !allowed.some((spec) => line.includes(`'${spec}'`)));
 
-  console.log(`${framework}: type-check: ${errors.length} error(s), ${errors.length - unexpected.length} from app-bound files (expected)`);
+  console.log(`${framework}/${layoutName}: type-check: ${errors.length} error(s), ${errors.length - unexpected.length} from app-bound files (expected)`);
   for (const line of unexpected.slice(0, 40)) console.log(`  ${line}`);
   if (unexpected.length > 40) console.log(`  ... and ${unexpected.length - 40} more`);
 
@@ -98,4 +100,6 @@ function trial(framework) {
   return unexpected.length === 0;
 }
 
-process.exitCode = frameworks.map(trial).every(Boolean) ? 0 : 1;
+const layouts = process.argv.find((arg) => arg.startsWith('--layout='))?.split('=')[1];
+const runs = frameworks.flatMap((framework) => (layouts ? [layouts] : Object.keys(LAYOUTS)).map((name) => [framework, name]));
+process.exitCode = runs.map(trial).every(Boolean) ? 0 : 1;

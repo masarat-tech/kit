@@ -11,6 +11,7 @@ import { KitError, applyInstall, planInstall, resolveClosure } from '../lib/inst
 import rawConfig from '../kit.config.mjs';
 import { resolveConfig } from '../lib/frameworks.mjs';
 import descriptions from '../descriptions.mjs';
+import { placeFile, resolveLayout } from '../lib/layouts.mjs';
 
 const config = resolveConfig(rawConfig, 'vue');
 
@@ -232,7 +233,7 @@ function exportedNames(root, file, seen = new Set()) {
 }
 
 /** Every relative or "@/" import of an installed file must resolve, and a barrel must export the names. */
-function unresolvedImports(root) {
+function unresolvedImports(root, alias = '@/') {
   const files = [];
   const walk = (d) => readdirSync(d).forEach((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : files.push(join(d, n))));
   if (existsSync(join(root, 'src'))) walk(join(root, 'src'));
@@ -247,8 +248,8 @@ function unresolvedImports(root) {
     const code = source.replace(/^\s*\/\*[\s\S]*?\*\//gm, '').replace(/^\s*\/\/.*$/gm, '');
     for (const m of code.matchAll(/(?:import|export)\s+(type\s+)?([\s\S]*?)\s*from\s+['"]([^'"]+)['"]|import\s+['"]([^'"]+)['"]/g)) {
       const spec = m[3] ?? m[4];
-      if (!(spec.startsWith('.') || spec.startsWith('@/'))) continue;
-      const base = spec.startsWith('@/') ? spec.slice(2) : relative(join(root, 'src'), resolve(dirname(file), spec)).split(sep).join('/');
+      if (!(spec.startsWith('.') || spec.startsWith(alias))) continue;
+      const base = spec.startsWith(alias) ? spec.slice(alias.length) : relative(join(root, 'src'), resolve(dirname(file), spec)).split(sep).join('/');
       const target = resolveFile(base);
       if (!target) {
         missing.push(`${rel(file)} -> ${spec}`);
@@ -279,4 +280,37 @@ test('every item installs on its own into an empty project with all its imports 
     rmSync(target, { recursive: true, force: true });
   }
   assert.deepEqual(failures, []);
+});
+
+for (const layoutName of ['domain-driven', 'monorepo-ui']) {
+  test(`every item installs with the ${layoutName} layout and all its imports resolve`, () => {
+    const layout = resolveLayout(layoutName);
+    const failures = [];
+    for (const item of registry.items) {
+      const target = tmp();
+      const plan = planInstall({ registry, names: [item.name], sourceRoot, targetRoot: target, layout: layoutName });
+      applyInstall(plan, { sourceRoot, targetRoot: target });
+      const allowed = plan.items.flatMap((i) => config.appBound[i.name]?.allow ?? []).map((a) => a.replace(/\.ts$/, ''));
+      const missing = unresolvedImports(target, layout.alias).filter((m) => !allowed.some((a) => m.endsWith(`${layout.alias}${a}`)));
+      if (plan.files.some((f) => f.rel !== placeFile(layout, f.file))) failures.push(`${item.name}: rel mismatch`);
+      if (missing.length) failures.push(`${item.name}: ${missing.slice(0, 3).join('; ')}`);
+      rmSync(target, { recursive: true, force: true });
+    }
+    assert.deepEqual(failures, []);
+  });
+}
+
+test('the layout is kept in the lock, and update, diff and remove find the moved files', () => {
+  const target = tmp();
+  const name = registry.items.find((i) => i.type === 'component' && !registry.core?.items.includes(i.name)).name;
+  const plan = planInstall({ registry, names: [name], sourceRoot, targetRoot: target, layout: 'domain-driven' });
+  applyInstall(plan, { sourceRoot, targetRoot: target });
+  assert.equal(JSON.parse(readFileSync(join(target, 'kit.lock.json'), 'utf8')).layout, 'domain-driven');
+  assert.ok(existsSync(join(target, 'src/shared/ui')));
+  assert.ok(!existsSync(join(target, 'src/components')));
+  // Later commands read the layout from the lock.
+  const again = planInstall({ registry, names: [name], sourceRoot, targetRoot: target });
+  assert.ok(again.files.every((f) => f.status === 'identical'));
+  assert.throws(() => planInstall({ registry, names: [name], sourceRoot, targetRoot: target, layout: 'monorepo-ui' }), KitError);
+  rmSync(target, { recursive: true, force: true });
 });

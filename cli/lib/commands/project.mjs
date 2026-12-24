@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { initProject } from '../init.mjs';
+import { resolveLayout } from '../layouts.mjs';
 import { AGENTS } from '../agents.mjs';
 import { initLint } from '../lint.mjs';
 import { syncAgents, syncLint } from '../projectFiles.mjs';
@@ -97,7 +98,7 @@ function printSynced(result, srcDir) {
 
 export const projectCommands = {
   init: {
-    usage: 'kit init [--to <project>] [--framework vue|react] [--agent claude,cursor,codex,copilot] [--hooks] [--no-lint] [--no-install] [--src-dir src]',
+    usage: 'kit init [--to <project>] [--framework vue|react] [--agent claude,cursor,codex,copilot] [--hooks] [--no-lint] [--no-install] [--src-dir src] [--layout standard|domain-driven|monorepo-ui]',
     summary: 'Prepare a Vite + Vue or Vite + React project: @ alias, Tailwind, tsconfig paths, the kit stylesheet, ESLint, Prettier and agent rules.',
     run({ flags }, { registry, templateRoot, framework }) {
       const { targetRoot, srcDir } = projectOf(flags);
@@ -107,7 +108,7 @@ export const projectCommands = {
       const lint = flags['no-lint'] || !registry.lint ? null : initLint({ targetRoot, lint: registry.lint, templateRoot, hooks: Boolean(flags.hooks) });
       // The lock remembers the framework, so later commands need no --framework.
       const lock = readLock(targetRoot);
-      writeLock(targetRoot, { ...lock, framework, agents: [...new Set([...lock.agents, ...agents])] });
+      writeLock(targetRoot, { ...lock, framework, layout: flags.layout ? resolveLayout(flags.layout).name : lock.layout, agents: [...new Set([...lock.agents, ...agents])] });
       printSteps([...steps, ...(lint?.steps ?? []), ...syncAgents({ targetRoot, registry, templateRoot })]);
       console.log('\n+ added, ~ changed, = already set up, ! yours is kept or do it by hand.');
       provide({ targetRoot, devDeps: lint?.missing ?? [], allowBuilds: registry.allowBuilds, flags, what: 'the lint and format tools' });
@@ -121,12 +122,12 @@ export const projectCommands = {
   },
 
   add: {
-    usage: 'kit add <item...> [--to <project>] [--framework vue|react] [--dry-run] [--overwrite] [--no-install]',
+    usage: 'kit add <item...> [--to <project>] [--framework vue|react] [--layout standard|domain-driven|monorepo-ui] [--dry-run] [--overwrite] [--no-install]',
     summary: 'Copy items and everything they need into the project and install their packages. Files you changed are kept.',
     run({ positional, flags }, { registry, sourceRoot, templateRoot }) {
       if (!positional.length) throw new KitError('Name at least one item: kit add form/input-text data-table   (see kit list)');
       const { targetRoot, srcDir } = projectOf(flags);
-      const plan = planInstall({ registry, names: positional, sourceRoot, targetRoot, srcDir });
+      const plan = planInstall({ registry, names: positional, sourceRoot, targetRoot, srcDir, layout: flags.layout });
       const result = applyInstall(plan, { sourceRoot, targetRoot, srcDir, overwrite: Boolean(flags.overwrite), dryRun: Boolean(flags['dry-run']) });
 
       const extra = plan.items.filter((item) => !positional.includes(item.name)).map((item) => item.name);
@@ -134,10 +135,10 @@ export const projectCommands = {
       if (plan.viaPackage.length) console.log(`From ${plan.core.package} (installed with your packages), never copied: ${plan.viaPackage.join(', ')}\n`);
       const identical = plan.files.filter((f) => f.status === 'identical').length;
       console.log(`${result.dryRun ? 'Would write' : 'Wrote'} ${result.written.length} file(s)${identical ? `; ${identical} already up to date` : ''}.`);
-      for (const entry of result.written) console.log(`  ${entry.status === 'new' ? '+' : '~'} ${srcDir}/${entry.file}`);
+      for (const entry of result.written) console.log(`  ${entry.status === 'new' ? '+' : '~'} ${srcDir}/${entry.rel ?? entry.file}`);
       if (result.skipped.length) {
         console.log(`\nKept ${result.skipped.length} file(s) that differ from the kit (--overwrite replaces them, kit update replaces only unedited ones):`);
-        for (const entry of result.skipped) console.log(`  ! ${srcDir}/${entry.file}`);
+        for (const entry of result.skipped) console.log(`  ! ${srcDir}/${entry.rel ?? entry.file}`);
       }
       printSynced(result, srcDir);
       if (!result.dryRun) {
@@ -165,9 +166,9 @@ export const projectCommands = {
 
       console.log(`${update.names.length} installed item(s).`);
       if (update.outdated.length) console.log(`\n${would('update', 'Updated')} ${update.outdated.length} file(s):`);
-      for (const entry of update.outdated) console.log(`  ~ ${srcDir}/${entry.file}`);
+      for (const entry of update.outdated) console.log(`  ~ ${srcDir}/${entry.rel ?? entry.file}`);
       if (update.added.length) console.log(`\n${would('add', 'Added')} ${update.added.length} new file(s):`);
-      for (const entry of update.added) console.log(`  + ${srcDir}/${entry.file}`);
+      for (const entry of update.added) console.log(`  + ${srcDir}/${entry.rel ?? entry.file}`);
       if (obsolete.removable.length) console.log(`\n${would('remove', 'Removed')} ${obsolete.removable.length} file(s) the kit no longer ships:`);
       for (const file of obsolete.removable) console.log(`  - ${srcDir}/${file}`);
       const kept = [...update.edited.map((entry) => entry.file), ...obsolete.modified];
@@ -201,7 +202,7 @@ export const projectCommands = {
       const edited = plan.entries.filter((e) => e.status === 'edited' || e.status === 'untracked');
       if (edited.length) {
         console.log(`\nKept ${edited.length} file(s) you edited (now yours alone; delete them by hand if you do not need them):`);
-        for (const entry of edited) console.log(`  ! ${srcDir}/${entry.file}`);
+        for (const entry of edited) console.log(`  ! ${srcDir}/${entry.rel ?? entry.file}`);
       }
       for (const { barrel, removed } of result.barrels) console.log(`\nRemoved ${removed} export(s) from ${srcDir}/${barrel}`);
       if (result.registryKeys.length) console.log(`\nRemoved from the Field registry: ${result.registryKeys.join(', ')}`);
@@ -219,7 +220,7 @@ export const projectCommands = {
       if (!existsSync(join(targetRoot, LOCK_FILE))) throw new KitError(`${LOCK_FILE} not found in ${targetRoot}. Nothing was installed with "kit add" here.`);
       const lock = readLock(targetRoot);
       const names = positional.length ? positional : installedItems(registry, lock).map((item) => item.name);
-      const plan = planInstall({ registry, names, sourceRoot, targetRoot, srcDir });
+      const plan = planInstall({ registry, names, sourceRoot, targetRoot, srcDir, layout: flags.layout });
       const files = plan.files.filter((entry) => entry.status !== 'identical' && (!positional.length || positional.includes(entry.item)));
       const yours = (entry) => entry.status === 'differs' && lock.files[entry.file] !== hashText(readFileSync(entry.to, 'utf8'));
 
@@ -227,7 +228,7 @@ export const projectCommands = {
         if (!files.length) return console.log(`${positional.join(', ')}: your copy matches the kit.`);
         for (const entry of files) {
           const current = entry.status === 'new' ? '' : readFileSync(entry.to, 'utf8');
-          console.log(unifiedDiff(current, entry.text, { from: `${srcDir}/${entry.file} (${entry.status === 'new' ? 'not in your project' : yours(entry) ? 'yours, edited' : 'yours'})`, to: `${srcDir}/${entry.file} (kit)` }));
+          console.log(unifiedDiff(current, entry.text, { from: `${srcDir}/${entry.rel ?? entry.file} (${entry.status === 'new' ? 'not in your project' : yours(entry) ? 'yours, edited' : 'yours'})`, to: `${srcDir}/${entry.rel ?? entry.file} (kit)` }));
         }
         return console.log(files.some(yours) ? 'kit update keeps the files you edited: merge these changes by hand.' : 'kit update applies these changes.');
       }
@@ -238,7 +239,7 @@ export const projectCommands = {
       ];
       const obsolete = findObsolete({ targetRoot, srcDir, registry });
       for (const [title, list] of groups.filter(([, list]) => list.length)) {
-        console.log(`${title}\n${list.map((e) => `  ${e.item}: ${srcDir}/${e.file}`).join('\n')}\n`);
+        console.log(`${title}\n${list.map((e) => `  ${e.item}: ${srcDir}/${e.rel ?? e.file}`).join('\n')}\n`);
       }
       if (obsolete.removable.length || obsolete.modified.length) {
         console.log(`No longer shipped (kit update deletes the unedited ones):\n${[...obsolete.removable, ...obsolete.modified].map((f) => `  ${srcDir}/${f}`).join('\n')}\n`);

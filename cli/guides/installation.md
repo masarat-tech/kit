@@ -1,6 +1,6 @@
 # Installation
 
-How to start a new project with the kit, with Vue or React. For an existing Vite + TypeScript project, start at step 2.
+How to start a project from scratch with the kit, with Vue or React. For an existing Vite + TypeScript project, start at step 2. To start from a ready structure (domain-driven, monorepo, Nuxt, Next) use [`kit create`](/docs/start#b-from-an-architecture) instead.
 
 ## 1. Create the app
 

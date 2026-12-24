@@ -219,4 +219,4 @@ Types: `HttpMethod`, `RouteDefinition`, `RouteParams`
 
 ## For maintainers
 
-This package is generated: the source is `vue-starter-project/src`. `node ../cli/bin/kit.mjs build` writes `src/`, `package.json`, `tsconfig.json` and the list above; then `pnpm build` here. The item list and the version live in `kit/cli/kit.config.mjs` (`core`). The examples above run as a test (`cli/test/docs.test.mjs`) against `dist/`.
+This package is generated: the source is `vue-starter-project/src` (see [Maintaining the kit](https://masarat-tech.github.io/kit/docs/maintaining)). `node ../cli/bin/kit.mjs build` writes `src/`, `package.json`, `tsconfig.json` and the list above; then `pnpm build` here. The item list and the version live in `kit/cli/kit.config.mjs` (`core`). The examples above run as a test (`cli/test/docs.test.mjs`) against `dist/`.

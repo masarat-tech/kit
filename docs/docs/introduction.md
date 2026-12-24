@@ -48,4 +48,4 @@ The framework-free pieces (formatters, the table contract, the upload port, yup 
 
 Components, composables or hooks, and styles are copies you own. The core package is the same one for both frameworks.
 
-Next: [Installation](/docs/installation).
+Next: the [Overview](/docs/overview) of the five parts, then [Start a project](/docs/start).

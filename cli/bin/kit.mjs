@@ -8,6 +8,7 @@ import { BUNDLE_DIR } from '../lib/bundle.mjs';
 import { TEMPLATE_DIR } from '../lib/lint.mjs';
 import { maintainCommands } from '../lib/commands/maintain.mjs';
 import { projectCommands } from '../lib/commands/project.mjs';
+import { scaffoldCommands } from '../lib/commands/create.mjs';
 import { KitError } from '../lib/install.mjs';
 import { FRAMEWORKS, descriptionsFor, detectFramework, resolveConfig } from '../lib/frameworks.mjs';
 import { maintained } from '../lib/maintain.mjs';
@@ -19,8 +20,8 @@ const paths = {
   registryOf: (framework) => join(home, 'registry', `${framework}.json`),
   bundleOf: (framework) => join(home, BUNDLE_DIR, framework),
 };
-const commands = { ...projectCommands, ...maintainCommands };
-const VALUE_FLAGS = ['to', 'source', 'src-dir', 'type', 'agent', 'framework'];
+const commands = { ...scaffoldCommands, ...projectCommands, ...maintainCommands };
+const VALUE_FLAGS = ['to', 'source', 'src-dir', 'type', 'agent', 'framework', 'layout', 'arch', 'ref', 'port'];
 
 function parse(argv) {
   const positional = [];
@@ -49,7 +50,7 @@ function help() {
     return `${title}\n${Object.entries(group).map(([name, c]) => `  ${name.padEnd(width)}  ${c.summary}`).join('\n')}`;
   };
   console.log(
-    `Usage: kit <command> [options]\n\n${section('In your project:', projectCommands)}\n\n${section('Making a kit release (needs the starter):', maintainCommands)}\n\n` +
+    `Usage: kit <command> [options]\n\n${section('Start a project:', scaffoldCommands)}\n\n${section('In your project:', projectCommands)}\n\n${section('Making a kit release (needs the starter):', maintainCommands)}\n\n` +
       'Run "kit <command> --help" for its options. --to defaults to the current folder.'
   );
 }
@@ -70,6 +71,8 @@ const loadRegistry = (framework) => {
 async function contextFor(name, flags) {
   const rawConfig = (await import('../kit.config.mjs')).default;
   const descriptions = (await import('../descriptions.mjs')).default;
+
+  if (name in scaffoldCommands) return { paths };
 
   if (name in maintainCommands) {
     if (flags.source && !flags.framework) throw new KitError('--source is one starter: say which with --framework vue|react.');

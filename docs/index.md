@@ -7,7 +7,7 @@ hero:
   actions:
     - theme: brand
       text: Get started
-      link: /docs/installation
+      link: /docs/start
     - theme: alt
       text: Components
       link: /forms/overview
