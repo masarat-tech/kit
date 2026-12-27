@@ -1446,6 +1446,24 @@
       "appDependencies": []
     },
     {
+      "name": "RouteTabs",
+      "type": "component",
+      "description": "Tabs that are pages: the URL picks the active tab and a click navigates (React Router).",
+      "files": [
+        "components/RouteTabs.tsx"
+      ],
+      "dependencies": [
+        "react-router"
+      ],
+      "registryDependencies": [
+        "Tabs"
+      ],
+      "barrels": [
+        "components/index.ts"
+      ],
+      "appDependencies": []
+    },
+    {
       "name": "StatusBadge",
       "type": "component",
       "description": "A coloured badge for a status.",
@@ -1466,13 +1484,11 @@
     {
       "name": "Tabs",
       "type": "component",
-      "description": "Tabs driven by a value or by the route.",
+      "description": "Tab buttons driven by a value you hold; no router needed.",
       "files": [
         "components/Tabs.tsx"
       ],
-      "dependencies": [
-        "react-router"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "utils/index"
       ],

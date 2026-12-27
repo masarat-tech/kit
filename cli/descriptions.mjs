@@ -153,7 +153,8 @@ const react = {
 
   // ── what react-hook-form and controlled props change ──
   'form/checkbox': 'A checkbox field with label, hint and validation message (react-hook-form name or value).',
-  Tabs: 'Tabs driven by a value or by the route.',
+  Tabs: 'Tab buttons driven by a value you hold; no router needed.',
+  RouteTabs: 'Tabs that are pages: the URL picks the active tab and a click navigates (React Router).',
   'ui/form': 'Form item, label, description and message parts bound to react-hook-form.',
   'utils/formErrors': 'Puts API field errors on a react-hook-form form (setFormErrors).',
 };
