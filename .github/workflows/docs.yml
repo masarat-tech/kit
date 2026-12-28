@@ -56,10 +56,13 @@ jobs:
       - name: Install kit-core's packages
         working-directory: kit/core
         run: pnpm install --frozen-lockfile --ignore-scripts
-      # registry/*.json are committed; this checks they still match the starters.
-      - name: Check the kit against the starter
+      # kit-core's sources and the guides are written from the starters (git-ignored), so build them,
+      # then check the committed registry/*.json still match the starters.
+      - name: Build and check the kit
         working-directory: kit/cli
-        run: node bin/kit.mjs check
+        run: |
+          node bin/kit.mjs build
+          node bin/kit.mjs check
       - name: Build the site
         working-directory: kit/docs
         run: |
