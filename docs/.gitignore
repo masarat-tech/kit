@@ -6,6 +6,6 @@ node_modules
 .vitepress/generated
 kit.lock.json
 # Written by scripts/pages.mjs: the React copy of every page, and the guides of both kits.
-react
-guides
+/react
+/guides
 .vitepress/react-project
