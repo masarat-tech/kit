@@ -16,10 +16,18 @@ The icon set comes with the styles: `kit add` installs `@iconify/tailwind4` and 
 
 ## Usage
 
+<!--vue-->
 ```vue
 <Icon icon="hugeicons--home-01" />
 <Icon icon="hugeicons--star" size="lg" class="text-text-warning" />
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Icon icon="hugeicons--home-01" />
+<Icon icon="hugeicons--star" size="lg" className="text-text-warning" />
+```
+<!--/react-->
 
 Names are `hugeicons--<name>`; find them on [Iconify](https://icon-sets.iconify.design/hugeicons/). Write the full name in your code (not built from parts at runtime), so Tailwind can find it.
 
@@ -42,4 +50,9 @@ then use `icon="lucide--house"`.
 
 ## API
 
+<!--vue-->
 <Props file="icon/Icon.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="icon" />
+<!--/react-->

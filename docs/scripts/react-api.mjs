@@ -1,7 +1,6 @@
-// The React pages of the docs, written from the React starter itself so they cannot drift: one page
-// per kit item (what it is for, install, import, props or exports, the files it brings, its source)
-// and one guide per agent rule (how to use the pieces). The Vue pages keep their live previews; React
-// pages show the code only. Everything written is git-ignored (see docs/.gitignore). Run by sync.mjs.
+// The React side of the props tables, read from the React starter's code (so they cannot drift), written
+// to generated/api-react.json for <Props item="..." /> on the shared pages. The Vue side is read from
+// the .vue files by sync.mjs with vue-component-meta. Run by sync.mjs.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -90,6 +89,15 @@ function resolveType(typeNode, sf, decls, seen = new Set()) {
     if (ts.isParenthesizedTypeNode(node)) return visit(node.type);
     if (ts.isTypeLiteralNode(node)) return addMembers(node.members);
     if (ts.isIntersectionTypeNode(node)) return node.types.forEach(visit);
+    if (ts.isUnionTypeNode(node)) {
+      // A union of prop shapes (single / multiple): every branch's members, none of them required.
+      for (const branch of node.types) {
+        const inner = resolveType(branch, sf, decls, seen);
+        inner.members.forEach((member, key) => result.members.set(key, { ...(result.members.get(key) ?? member), required: false }));
+        inner.also.forEach((note) => result.also.add(note));
+      }
+      return;
+    }
     if (!ts.isTypeReferenceNode(node)) return result.also.add(oneLine(node.getText(sf), 60));
     reference(node.typeName.getText(sf), node.typeArguments ?? [], node);
   };
@@ -122,10 +130,14 @@ function resolveDeclaration({ node, sf }, decls, seen) {
   return resolveType(ts.isTypeAliasDeclaration(node) ? node.type : node, sf, decls, seen);
 }
 
+/** Every type the kit declares, so a prop type can be followed into another item (`BaseFormFieldProps`). */
+const everywhere = declarationsOf(registry.items.flatMap(codeFiles));
+
 /** The `…Props` types an item exports: `[{ name, members, also }]`. */
 function propsOf(item) {
-  const decls = declarationsOf(codeFiles(item));
-  const roots = [...decls].filter(([name, d]) => d.exported && /Props$/.test(name));
+  const own = declarationsOf(codeFiles(item));
+  const decls = new Map([...everywhere, ...own]);
+  const roots = [...own].filter(([name, d]) => d.exported && /Props$/.test(name));
   return roots.map(([name, declaration]) => {
     const { members, also } = resolveDeclaration(declaration, decls, new Set([name]));
     return { name, members: [...members.values()], also: [...also] };
@@ -157,128 +169,41 @@ function signaturesOf(item) {
   return found;
 }
 
-// ── writing the pages ─────────────────────────────────────────────────────────────────────────
-const entryOf = (item) => item.files.find((file) => /\/index\.tsx?$/.test(file)) ?? item.files[0];
-const importPath = (item) => {
-  const barrel = item.barrels[0];
-  const file = barrel ?? entryOf(item);
-  return `@/${file.replace(/\.tsx?$/, '').replace(/\/index$/, '')}`;
-};
 
-function groupOf(item) {
-  if (item.type === 'hook') return 'Hooks';
-  if (item.type === 'component') return item.name.startsWith('form/') ? 'Forms' : item.name.startsWith('ui/') ? 'Primitives' : 'Components';
-  if (item.type === 'util' || item.type === 'lib') return 'Utilities and libraries';
-  return 'Styles, types and constants';
-}
-const dirOf = { Hooks: 'hooks', Forms: 'components', Primitives: 'components', Components: 'components', 'Utilities and libraries': 'utils', 'Styles, types and constants': 'other' };
-// hooks/ and utils/ say nothing the folder does not: use-data-table, not hooks-use-data-table.
-const linkOf = (item) => `/react/${dirOf[groupOf(item)]}/${kebab(item.name.replace(/^(hooks|utils)\//, ''))}`;
-const titleOf = (item) => item.name;
-
-const managers = [
-  ['pnpm', 'pnpm dlx @masarat-tech/kit'],
-  ['npm', 'npx @masarat-tech/kit'],
-  ['yarn', 'yarn dlx @masarat-tech/kit'],
-  ['bun', 'bunx @masarat-tech/kit'],
-];
-
-function pageOf(item) {
-  const lines = [`---\ntitle: ${titleOf(item)}\n---`, '', `# ${titleOf(item)}`, '', item.description ?? '', ''];
-  if (item.appBound) lines.push(`::: warning Edit for your backend\n${item.appBoundReason}.\n:::`, '');
-  lines.push('## Installation', '', '::: code-group', '');
-  for (const [label, command] of managers) lines.push(`\`\`\`sh [${label}]`, `${command} add ${item.name}`, '```', '');
-  lines.push(':::', '', 'Copies the files into `src/`, adds what they need, and installs the packages.', '');
-  if (core.has(item.name)) lines.push(`::: tip In the core package too\nA project that depends on \`${registry.core.package}\` gets this item from there instead of a copy.\n:::`, '');
-
-  const exportsFound = { values: new Set(), types: new Set() };
-  for (const file of codeFiles(item).filter((f) => !/\.(spec|test)\./.test(f))) {
-    const found = exportsOf(sourceRoot, file);
-    found.values.forEach((n) => exportsFound.values.add(n));
-    found.types.forEach((n) => exportsFound.types.add(n));
+/** The default each prop gets in the component's own destructuring: `function Button({ size = 'md' })`. */
+function defaultsOf(item) {
+  const defaults = new Map();
+  for (const file of codeFiles(item).filter((f) => f.endsWith('.tsx'))) {
+    const sf = parse(file);
+    const visitParams = (parameters) => {
+      const first = parameters[0];
+      if (!first || !ts.isObjectBindingPattern(first.name)) return;
+      for (const element of first.name.elements) {
+        if (!element.initializer || !ts.isIdentifier(element.name)) continue;
+        const key = (element.propertyName ?? element.name).getText(sf);
+        if (!defaults.has(key)) defaults.set(key, oneLine(element.initializer.getText(sf), 40));
+      }
+    };
+    const walk = (node) => {
+      if (ts.isFunctionDeclaration(node) || ts.isArrowFunction(node) || ts.isFunctionExpression(node)) visitParams(node.parameters);
+      ts.forEachChild(node, walk);
+    };
+    for (const node of sf?.statements ?? []) walk(node);
   }
-  if (item.type !== 'tokens' && (exportsFound.values.size || exportsFound.types.size)) {
-    const names = [...exportsFound.values].sort();
-    lines.push('## Import', '', '```ts');
-    if (names.length) lines.push(`import { ${names.join(', ')} } from '${importPath(item)}';`);
-    if (exportsFound.types.size) lines.push(`import type { ${[...exportsFound.types].sort().join(', ')} } from '${importPath(item)}';`);
-    lines.push('```', '');
-  }
-
-  const props = item.type === 'component' ? propsOf(item) : [];
-  for (const { name, members, also } of props) {
-    lines.push(props.length > 1 ? `### ${name}` : '## Props', '');
-    if (members.length) {
-      lines.push('| Prop | Type | Required | What it does |', '| --- | --- | --- | --- |');
-      for (const m of members) lines.push(`| \`${m.name}\` | \`${cell(m.type).replace(/`/g, "'")}\` | ${m.required ? 'yes' : ''} | ${cell(m.doc)} |`);
-      lines.push('');
-    }
-    if (also.length) lines.push(`Also accepts: ${also.map((note) => `\`${note.replace(/`/g, "'")}\``).join(', ')}.`, '');
-  }
-  if (props.length > 1) lines.splice(lines.indexOf(`### ${props[0].name}`), 0, '## Props', '');
-
-  const signatures = item.type === 'component' ? [] : signaturesOf(item);
-  if (signatures.length) {
-    lines.push('## Exports', '');
-    for (const { text, doc } of signatures) lines.push(`- \`${text.replace(/`/g, "'")}\`${doc ? `: ${doc}` : ''}`);
-    lines.push('');
-  }
-
-  lines.push('## What it brings', '');
-  lines.push(item.registryDependencies.length ? `Other items: ${item.registryDependencies.map((d) => `[\`${d}\`](${linkOfName(d)})`).join(', ')}.` : 'No other items.', '');
-  lines.push(item.dependencies.length ? `npm packages: ${item.dependencies.map((d) => `\`${d}\``).join(', ')}.` : 'No npm packages.', '');
-
-  lines.push('## Source', '');
-  for (const file of item.files) {
-    const path = join(sourceRoot, file);
-    if (!existsSync(path)) continue;
-    const ext = file.split('.').pop();
-    const body = readFileSync(path, 'utf8').replace(/\s+$/, '');
-    // A longer fence than any inside the file, so the file cannot end the block early.
-    const fence = '`'.repeat(Math.max(3, ...[...body.matchAll(/`{3,}/g)].map((m) => m[0].length + 1)));
-    lines.push(`::: details src/${file}`, '', `${fence}${ext}`, body.replace(/\{\{/g, '{ {'), fence, '', ':::', '');
-  }
-  return `${lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
+  return defaults;
 }
 
-const byName = new Map(registry.items.map((item) => [item.name, item]));
-function linkOfName(name) {
-  const item = byName.get(name);
-  return item ? linkOf(item) : '#';
-}
-
-// Only the generated folders: react/index.md is written by hand.
-for (const dir of [...new Set(Object.values(dirOf)), 'guides']) rmSync(join(out, dir), { recursive: true, force: true });
-const sidebarGroups = new Map();
+const api = {};
 for (const item of registry.items) {
-  const link = linkOf(item);
-  const file = join(root, `${link}.md`);
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, viaPackage(pageOf(item)));
-  const group = groupOf(item);
-  sidebarGroups.set(group, [...(sidebarGroups.get(group) ?? []), { text: titleOf(item), link }]);
+  if (item.type !== 'component') continue;
+  const defaults = defaultsOf(item);
+  const props = propsOf(item).map(({ name, members, also }) => ({
+    name,
+    members: members.map((m) => ({ name: m.name, type: m.type, required: m.required, default: defaults.get(m.name) ?? '', description: m.doc })),
+    also,
+  }));
+  api[item.name] = { props };
 }
-
-// ── guides: the agent rules say how each piece is used ──────────────────────────────────────────
-const rulesDir = join(sourceRoot, '..', '.claude/rules/kit');
-const guides = [];
-if (existsSync(rulesDir)) {
-  for (const file of readdirSync(rulesDir).filter((f) => f.endsWith('.md')).sort()) {
-    const body = readFileSync(join(rulesDir, file), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '').trim();
-    const title = /^#\s+(.+)$/m.exec(body)?.[1] ?? file;
-    const name = file.slice(0, -3);
-    mkdirSync(join(out, 'guides'), { recursive: true });
-    writeFileSync(join(out, 'guides', `${name}.md`), viaPackage(`---\ntitle: ${title}\n---\n\n${body}\n`));
-    guides.push({ text: title.replace(/^Kit /, ''), link: `/react/guides/${name}` });
-  }
-}
-
-const order = ['Forms', 'Components', 'Primitives', 'Hooks', 'Utilities and libraries', 'Styles, types and constants'];
-const sidebar = [
-  { text: 'React', items: [{ text: 'Overview', link: '/react/' }] },
-  ...(guides.length ? [{ text: 'How to use the pieces', collapsed: false, items: guides }] : []),
-  ...order.filter((group) => sidebarGroups.has(group)).map((group) => ({ text: group, collapsed: true, items: sidebarGroups.get(group).sort((a, b) => a.text.localeCompare(b.text)) })),
-];
 mkdirSync(generated, { recursive: true });
-writeFileSync(join(generated, 'react-sidebar.json'), JSON.stringify(sidebar));
-console.log(`docs: ${registry.items.length} React item pages, ${guides.length} guides`);
+writeFileSync(join(generated, 'api-react.json'), JSON.stringify(api));
+console.log(`docs: ${Object.keys(api).length} React component APIs read`);

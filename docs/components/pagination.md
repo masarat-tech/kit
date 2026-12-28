@@ -14,6 +14,7 @@ Page numbers with previous, next, first and last buttons, and ellipses for long 
 
 ## Usage
 
+<!--vue-->
 ```vue
 <Pagination v-slot="{ page: current }" v-model:page="page" :total="200" :items-per-page="10" :sibling-count="1" show-edges>
   <PaginationContent v-slot="{ items }">
@@ -26,9 +27,32 @@ Page numbers with previous, next, first and last buttons, and ellipses for long 
   </PaginationContent>
 </Pagination>
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Pagination page={page} onPageChange={setPage} total={200} itemsPerPage={10} siblingCount={1} showEdges>
+  <PaginationContent>
+    {({ items }) => (
+      <>
+        <PaginationPrevious />
+        {items.map((item, index) =>
+          item.type === 'page' ? <PaginationItem key={index} value={item.value}>{item.value}</PaginationItem> : <PaginationEllipsis key={index} />
+        )}
+        <PaginationNext />
+      </>
+    )}
+  </PaginationContent>
+</Pagination>
+```
+<!--/react-->
 
-`total` is the number of items and `items-per-page` the page size; the component works out the pages. `sibling-count` is how many numbers show around the current one, and `show-edges` keeps the first and last. `PaginationFirst` and `PaginationLast` jump to the ends. Give the buttons an `aria-label` in your language.
+`total` is the number of items and `[[vue:items-per-page|react:itemsPerPage]]` the page size; the component works out the pages. `[[vue:sibling-count|react:siblingCount]]` is how many numbers show around the current one, and `[[vue:show-edges|react:showEdges]]` keeps the first and last. `PaginationFirst` and `PaginationLast` jump to the ends. Give the buttons an `aria-label` in your language.
 
 ## API
 
+<!--vue-->
 <Props file="ui/pagination/Pagination.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="ui/pagination" type="PaginationProps" />
+<!--/react-->

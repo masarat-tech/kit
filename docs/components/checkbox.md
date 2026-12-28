@@ -14,9 +14,16 @@ One checkbox with its label and hint. For a list of choices, use the [checkbox g
 
 ## Usage
 
+<!--vue-->
 ```vue
 <Field.Checkbox name="newsletter" label="Send me the newsletter" test-id="newsletter" />
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Field.Checkbox name="newsletter" label="Send me the newsletter" testId="newsletter" />
+```
+<!--/react-->
 
 The value is `true` or `false`; an untouched checkbox submits `false`, not `undefined`.
 
@@ -36,4 +43,9 @@ The value is `true` or `false`; an untouched checkbox submits `false`, not `unde
 
 ## API
 
+<!--vue-->
 <Props file="form/checkbox/Checkbox.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="form/checkbox" type="CheckboxProps" />
+<!--/react-->

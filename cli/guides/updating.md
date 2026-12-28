@@ -10,7 +10,7 @@ pnpm dlx @masarat-tech/kit@latest diff
 
 ```txt
 Changed in the kit (kit update replaces them):
-  ui/button: src/components/ui/button/Button.vue
+  ui/button: src/components/ui/button/Button.[Vue: vue | React: tsx]
 
 You edited (kit update keeps them; see kit diff <item>):
   ui/button: src/components/ui/button/index.ts
@@ -28,9 +28,10 @@ pnpm dlx @masarat-tech/kit@latest diff ui/button
 ```
 
 ```diff
---- src/components/ui/button/Button.vue (yours)
-+++ src/components/ui/button/Button.vue (kit)
+--- src/components/ui/button/Button.[Vue: vue | React: tsx] (yours)
++++ src/components/ui/button/Button.[Vue: vue | React: tsx] (kit)
 @@ -60,7 +60,7 @@
+**Vue:**
      <Icon
        v-if="loading"
        :test-id="`${testIdPrefix}-loading-icon`"
@@ -39,6 +40,15 @@ pnpm dlx @masarat-tech/kit@latest diff ui/button
        class="animate-spin"
      />
      <Icon
+**React:**
+     {loading && (
+       <Icon
+         testId={`${testIdPrefix}-loading-icon`}
+-        icon="hugeicons--loading-03"
++        icon="hugeicons--loading-01"
+         className="animate-spin"
+       />
+     )}
 
 --- src/components/ui/button/index.ts (yours, edited)
 +++ src/components/ui/button/index.ts (kit)
@@ -67,7 +77,7 @@ pnpm dlx @masarat-tech/kit@latest update
 3 installed item(s).
 
 Updated 1 file(s):
-  ~ src/components/ui/button/Button.vue
+  ~ src/components/ui/button/Button.[Vue: vue | React: tsx]
 
 Kept 1 file(s) you edited. See what the kit changed with kit diff <item>, and merge it by hand:
   ! src/components/ui/button/index.ts
@@ -75,7 +85,7 @@ Kept 1 file(s) you edited. See what the kit changed with kit diff <item>, and me
 
 The result:
 
-- `Button.vue` is the kit's new version (the new loading icon).
+- `Button.[Vue: vue | React: tsx]` is the kit's new version (the new loading icon).
 - `index.ts` is still yours, with your `brand` variant. The kit's new `info` variant is not in it: if you want it, copy that line from the diff into your file.
 - Files the new version adds to your pieces are added; files it no longer ships are deleted if you did not edit them.
 - New packages a piece needs are installed.

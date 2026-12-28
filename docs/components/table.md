@@ -14,6 +14,7 @@ The table markup with the kit's styles: `Table`, `TableHeader`, `TableBody`, `Ta
 
 ## Usage
 
+<!--vue-->
 ```vue
 <Table>
   <TableHeader>
@@ -27,5 +28,23 @@ The table markup with the kit's styles: `Table`, `TableHeader`, `TableBody`, `Ta
   </TableBody>
 </Table>
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Table>
+  <TableHeader>
+    <TableRow><TableHead>Invoice</TableHead><TableHead className="text-end">Amount</TableHead></TableRow>
+  </TableHeader>
+  <TableBody>
+    {invoices.map((invoice) => (
+      <TableRow key={invoice.id}>
+        <TableCell>{invoice.id}</TableCell>
+        <TableCell className="text-end">{formatCurrency(invoice.amount)}</TableCell>
+      </TableRow>
+    ))}
+  </TableBody>
+</Table>
+```
+<!--/react-->
 
-`Table` wraps the `<table>` in a box that scrolls sideways on small screens. Align numbers to the end with `text-end`, which mirrors in right-to-left layouts. `TableEmpty` is a row for a message when there are no rows; set its `colspan` to the number of columns. `container-class` styles the scrolling box, `class` the `<table>`.
+`Table` wraps the `<table>` in a box that scrolls sideways on small screens. Align numbers to the end with `text-end`, which mirrors in right-to-left layouts. `TableEmpty` is a row for a message when there are no rows; set its `[[vue:colspan|react:colSpan]]` to the number of columns. `[[vue:container-class|react:containerClass]]` styles the scrolling box, `[[vue:class|react:className]]` the `<table>`.

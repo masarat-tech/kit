@@ -14,8 +14,9 @@ Short messages in a corner of the screen: one function call per message, no setu
 
 <Install item="ui/sonner" />
 
-`utils/toast` holds the functions; `ui/sonner` is the `Toaster` that shows them (it installs `vue-sonner`). Mount the toaster once:
+`utils/toast` holds the functions; `ui/sonner` is the `Toaster` that shows them (it installs `[[vue:vue-sonner|react:sonner]]`). Mount the toaster once:
 
+<!--vue-->
 ```vue
 <!-- src/App.vue -->
 <script setup lang="ts">
@@ -27,8 +28,25 @@ Short messages in a corner of the screen: one function call per message, no setu
   <Toaster />
 </template>
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+// src/App.tsx
+import { Outlet } from 'react-router';
+import { Toaster } from '@/components';
 
-`position` (`top-right`) and `duration` (5000 ms) set where and how long.
+export function App() {
+  return (
+    <>
+      <Outlet />
+      <Toaster />
+    </>
+  );
+}
+```
+<!--/react-->
+
+`position` (`[[vue:top-right|react:topRight]]`) and `duration` (5000 ms) set where and how long.
 
 ## Usage
 
@@ -61,10 +79,15 @@ It takes a function, so the titles follow a language switch.
 
 ## Customizing
 
-`utils/toast.ts` is the only file that knows about vue-sonner: its `show()` picks the icon and colours of each kind. To use another toast library, rewrite `show()`; every caller keeps working. `ui/sonner/CustomToast.vue` is the message's layout.
+`utils/toast.ts` is the only file that knows about [[vue:vue-sonner|react:sonner]]: its `show()` picks the icon and colours of each kind. To use another toast library, rewrite `show()`; every caller keeps working. `[[vue:ui/sonner/CustomToast.vue|react:ui/sonner/CustomToast.tsx]]` is the message's layout.
 
 ## API
 
 ### Toaster
 
+<!--vue-->
 <Props file="ui/sonner/Sonner.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="ui/sonner" type="ToasterOwnProps" />
+<!--/react-->

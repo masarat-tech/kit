@@ -116,3 +116,39 @@
   font-size: 13px;
   color: var(--vp-c-text-2);
 }
+
+/* ── React previews ──────────────────────────────────────────────────────────── */
+/* The root a React example mounts in takes no box of its own, so it lays out like a Vue one. */
+.kit-react-host {
+  display: contents;
+}
+
+/* ── Vue | React switch in the top bar ──────────────────────────────────────── */
+.kit-framework {
+  display: inline-flex;
+  margin: 0 12px;
+  padding: 2px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}
+.kit-framework a {
+  padding: 2px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+.kit-framework a[aria-current='page'] {
+  background: var(--vp-c-bg);
+  color: var(--vp-c-brand-1);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+}
+.kit-props-name {
+  margin: 16px 0 4px;
+  font-size: 15px;
+}
+.kit-props-also {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}

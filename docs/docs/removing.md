@@ -6,8 +6,8 @@ pnpm dlx @masarat-tech/kit remove form/textarea
 
 ```txt
 Deleted 3 file(s) of form/textarea:
-  - src/components/form/textarea/TextAreaWithMedia.vue
-  - src/components/form/textarea/Textarea.vue
+  - src/components/form/textarea/TextAreaWithMedia.[[vue:vue|react:tsx]]
+  - src/components/form/textarea/Textarea.[[vue:vue|react:tsx]]
   - src/components/form/textarea/types.ts
 
 Removed from the Field registry: Textarea, TextareaWithMedia

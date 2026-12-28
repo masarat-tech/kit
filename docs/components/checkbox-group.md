@@ -14,9 +14,16 @@ A list of checkboxes whose value is the array of the checked options' values.
 
 ## Usage
 
+<!--vue-->
 ```vue
 <Field.CheckboxGroup name="channels" label="Notify me by" :options="channels" test-id="channels" />
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Field.CheckboxGroup name="channels" label="Notify me by" options={channels} testId="channels" />
+```
+<!--/react-->
 
 `options` are `{ label, value, disabled? }`. An untouched group submits `[]`.
 
@@ -32,4 +39,9 @@ A list of checkboxes whose value is the array of the checked options' values.
 
 ## API
 
+<!--vue-->
 <Props file="form/checkbox-group/CheckboxGroup.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="form/checkbox-group" type="CheckboxGroupProps" />
+<!--/react-->

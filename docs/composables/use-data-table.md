@@ -8,14 +8,14 @@ Fetches one page of a list with TanStack Query and keeps the table's state: sear
 
 ## Installation
 
-<Install item="composables/useDataTable" />
+<Install item="[[vue:composables|react:hooks]]/useDataTable" />
 
-It brings `composables/useTableState`, `composables/tableHelpers` and `lib/table`, and installs `@tanstack/vue-query`. Set up `VueQueryPlugin` and `configureTable` once ([Connecting your backend](/lib/backend)).
+It brings `[[vue:composables|react:hooks]]/useTableState`, `[[vue:composables|react:hooks]]/tableHelpers` and `lib/table`, and installs `[[vue:@tanstack/vue-query|react:@tanstack/react-query]]`. Set up [[vue:`VueQueryPlugin`|react:`QueryClientProvider`]] and `configureTable` once ([Connecting your backend](/lib/backend)).
 
 ## Usage
 
 ```ts
-import { useDataTable } from '@/composables';
+import { useDataTable } from '@/[[vue:composables|react:hooks]]';
 
 interface UserFilters {
   status?: 'active' | 'invited';
@@ -33,7 +33,7 @@ const table = useDataTable<User, UserFilters>({
 Each change refetches with the new params, keeps the previous rows on screen meanwhile (`placeholderData`), and goes back to page 1 when the search, filters, sort or page size change:
 
 ```ts
-table.search.value = 'ann';             // waits 500 ms after the last key
+[[vue:table.search.value = 'ann';             // waits 500 ms after the last key|react:table.setSearch('ann');                // waits 500 ms after the last key]]
 table.setFilters({ status: 'active' }); // merges into the current filters
 table.clearFilters();
 table.sort({ sortKey: 'name', order: 'ASC' });
@@ -48,7 +48,7 @@ table.changeLimit(50);
 | `data` | The rows of the current page. |
 | `pagination` | Complete pagination for `Table` (`page`, `limit`, `total`, `totalPages`, `hasNext`, `hasPrev`, cursors), worked out from what the backend reports. `null` before the first response or with `paginationType: 'none'`. |
 | `extraData` | The response's payload around the rows, for totals or summaries sent next to them. |
-| `search`, `debouncedSearch`, `isDebouncing` | The search text, the value sent, and whether it is waiting. |
+| `search`, [[vue:|react:`setSearch`, ]]`debouncedSearch`, `isDebouncing` | The search text, the value sent, and whether it is waiting. |
 | `filters`, `setFilters`, `clearFilters`, `hasFilters`, `hasActiveFilters` | The filters. |
 | `sortKey`, `order`, `sort` | The sort. |
 | `page`, `cursor`, `itemsPerPage`, `goToPage`, `goToNext`, `goToPrev`, `changeLimit` | Paging. |
@@ -63,7 +63,7 @@ table.changeLimit(50);
 | `limit` | Page size (10). |
 | `paginationType` | `offset`, `cursor` or `none`. |
 | `initialSearch`, `initialFilters`, `initialSort` | Where it starts (from the URL, for example). |
-| `query` | Extra params sent as they are; a ref or getter keeps them reactive. |
+| `query` | Extra params sent as they are[[vue:; a ref or getter keeps them reactive|react:]]. |
 | `searchDebounce` | Milliseconds (500). |
 | `contract`, `fetcher` | Another backend for this table only. |
 | `extractData` | Picks the rows out of the response when the contract cannot. |
@@ -77,8 +77,9 @@ table.changeLimit(50);
 const table = useDataTable({ endpoint: '/orders', queryKey: ['orders'], urlState: true });
 ```
 
-A filter that holds an id from a paginated select (`Field.InfiniteScrollSelect`) needs the chosen item too, or the select would be empty when the id is not on the first page. Save it with `setSelection` and give it back as `initial-options`:
+A filter that holds an id from a paginated select (`Field.InfiniteScrollSelect`) needs the chosen item too, or the select would be empty when the id is not on the first page. Save it with `setSelection` and give it back as `[[vue:initial-options|react:initialOptions]]`:
 
+<!--vue-->
 ```vue
 <Field.InfiniteScrollSelect
   :initial-options="table.selections.value.company"
@@ -86,6 +87,16 @@ A filter that holds an id from a paginated select (`Field.InfiniteScrollSelect`)
   …
 />
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Field.InfiniteScrollSelect
+  initialOptions={table.selectionOf('company')}
+  onSelected={(option) => table.setSelection('company', option)}
+  …
+/>
+```
+<!--/react-->
 
 The selected objects are packed with [lz-string](https://github.com/pieroxy/lz-string) into one `s` param, and a link with a damaged or oversized value is ignored instead of breaking the page. This is the `lib/queryState` core item, which comes from `@masarat-tech/kit-core`.
 

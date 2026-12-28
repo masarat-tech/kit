@@ -68,6 +68,12 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm build
+      # Every example has a Vue and a React version, and the React ones compile against the React kit.
+      - name: Check the examples
+        working-directory: kit/docs
+        run: |
+          pnpm typecheck
+          if grep -rl "kit-missing" .vitepress/dist --include=*.html; then echo "Pages above show a missing example."; exit 1; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: kit/docs/.vitepress/dist

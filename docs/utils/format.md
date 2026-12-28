@@ -52,7 +52,7 @@ Set the defaults once at startup:
 import { setFormatDefaults } from '@masarat-tech/kit-core/utils/format';
 
 setFormatDefaults({
-  locale: () => i18n.global.locale.value, // a getter follows a language switch
+  locale: () => [[vue:i18n.global.locale.value|react:i18n.language]], // a getter follows a language switch
   currency: 'EGP',
   fallback: '—',
 });

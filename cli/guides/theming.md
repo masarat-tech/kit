@@ -26,7 +26,7 @@ Add your own the same way, and never write raw colours in a component.
 
 ## Dark mode
 
-The page follows the device setting. To let users choose, set `data-theme="light"` or `data-theme="dark"` on `<html>`, or use `useDarkTheme` (`kit add composables/useDarkTheme` in Vue, `kit add hooks/useDarkTheme` in React):
+The page follows the device setting. To let users choose, set `data-theme="light"` or `data-theme="dark"` on `<html>`, or use `useDarkTheme` (`kit add [Vue: composables | React: hooks]/useDarkTheme`):
 
 ```ts
 const { isDark, toggleDark } = useDarkTheme();

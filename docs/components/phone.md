@@ -16,11 +16,18 @@ It installs `libphonenumber-js` and brings `utils/countries` (country names, dia
 
 ## Usage
 
+<!--vue-->
 ```vue
 <Field.Phone name="phone" label="Phone" default-country="EG" test-id="phone" />
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Field.Phone name="phone" label="Phone" defaultCountry="EG" testId="phone" />
+```
+<!--/react-->
 
-The value is the dial code followed by the digits typed (`+201001234567`), or `''` when empty: the international form APIs and `rules.phone()` expect. `default-country` is the country picked at first (`US`); a value that already has a dial code picks its own country.
+The value is the dial code followed by the digits typed (`+201001234567`), or `''` when empty: the international form APIs and `rules.phone()` expect. `[[vue:default-country|react:defaultCountry]]` is the country picked at first (`US`); a value that already has a dial code picks its own country.
 
 ## Examples
 
@@ -32,8 +39,13 @@ The value is the dial code followed by the digits typed (`+201001234567`), or `'
 
 ## Text
 
-`placeholder` and `labels`: `searchCountry`, `noCountries` and `clear` (the clear button's accessible name). `show-clear` adds the clear button.
+`placeholder` and `labels`: `searchCountry`, `noCountries` and `clear` (the clear button's accessible name). `[[vue:show-clear|react:showClear]]` adds the clear button.
 
 ## API
 
+<!--vue-->
 <Props file="form/phone/PhoneInput.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="form/phone" type="PhoneInputProps" />
+<!--/react-->

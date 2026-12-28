@@ -16,7 +16,7 @@ What a view shows when it has nothing to show: no data yet, an error with a retr
 
 ### Error
 
-`button-action` adds the retry button (`button-label`, `Retry` by default). `full-page` centres it on the whole screen for a failed page.
+`[[vue:button-action|react:buttonAction]]` adds the retry button (`[[vue:button-label|react:buttonLabel]]`, `Retry` by default). `[[vue:full-page|react:fullPage]]` centres it on the whole screen for a failed page.
 
 <Example name="placeholders/Error" />
 
@@ -26,6 +26,7 @@ What a view shows when it has nothing to show: no data yet, an error with a retr
 
 ## Usage
 
+<!--vue-->
 ```vue
 <EmptyPlaceholder title="No projects yet" description="Projects you create show up here.">
   <template #action><Button test-id="new-project">New project</Button></template>
@@ -33,6 +34,18 @@ What a view shows when it has nothing to show: no data yet, an error with a retr
 
 <ErrorPlaceholder :button-action="refetch" />
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<EmptyPlaceholder
+  title="No projects yet"
+  description="Projects you create show up here."
+  action={<Button testId="new-project">New project</Button>}
+/>
+
+<ErrorPlaceholder buttonAction={refetch} />
+```
+<!--/react-->
 
 `icon` takes an icon name; `image` an image URL instead. The [data table](/components/data-table#states) uses these for its empty and error states.
 
@@ -40,8 +53,18 @@ What a view shows when it has nothing to show: no data yet, an error with a retr
 
 ### EmptyPlaceholder
 
+<!--vue-->
 <Props file="placeholders/EmptyPlaceholder.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="placeholders" type="EmptyPlaceholderProps" />
+<!--/react-->
 
 ### ErrorPlaceholder
 
+<!--vue-->
 <Props file="placeholders/ErrorPlaceholder.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="placeholders" type="ErrorPlaceholderProps" />
+<!--/react-->

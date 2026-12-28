@@ -14,9 +14,16 @@ An on/off toggle with its label and hint, for settings that apply at once.
 
 ## Usage
 
+<!--vue-->
 ```vue
 <Field.Switch name="twoFactor" label="Two-factor authentication" test-id="two-factor" />
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Field.Switch name="twoFactor" label="Two-factor authentication" testId="two-factor" />
+```
+<!--/react-->
 
 The value is `true` or `false`; an untouched switch submits `false`. `size` is `small`, `default` or `large`.
 
@@ -24,4 +31,9 @@ Use a switch for something that takes effect immediately, and a [checkbox](/comp
 
 ## API
 
+<!--vue-->
 <Props file="form/switch/Switch.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="form/switch" />
+<!--/react-->

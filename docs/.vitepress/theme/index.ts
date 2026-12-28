@@ -12,12 +12,22 @@ import './docs.css';
 import Preview from './Preview.vue';
 import Install from './Install.vue';
 import Props from './Props.vue';
+import ReactHost from './ReactHost.vue';
+import FrameworkSwitch from './FrameworkSwitch.vue';
 import { useDemoBackend } from './demoBackend';
 
 export default {
   extends: DefaultTheme,
   // One Toaster for the whole site, as an app mounts it once in App.vue.
-  Layout: () => h(DefaultTheme.Layout, null, { 'layout-bottom': () => h(Toaster) }),
+  // On a React page it is React's Toaster, which the React components' toasts go to.
+  Layout: () => {
+    const { page } = useData();
+    return h(DefaultTheme.Layout, null, {
+      'layout-bottom': () => (page.value.relativePath.startsWith('react/') ? h(ReactHost, { toaster: true }) : h(Toaster)),
+      'nav-bar-content-before': () => h(FrameworkSwitch),
+      'nav-screen-content-before': () => h(FrameworkSwitch),
+    });
+  },
   enhanceApp({ app }) {
     // Some kit components read the router; previews get a harmless one. Tables need the query client.
     app.use(createRouter({ history: createMemoryHistory(), routes: [{ path: '/:p(.*)*', component: { render: () => null } }] }));

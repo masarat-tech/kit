@@ -4,7 +4,7 @@ title: Dropdown menu
 
 # Dropdown menu
 
-A menu of actions that opens from a button, with keyboard navigation, checkbox and radio items, and submenus. Built on [reka-ui's DropdownMenu](https://reka-ui.com/docs/components/dropdown-menu).
+A menu of actions that opens from a button, with keyboard navigation, checkbox and radio items, and submenus. Built on [[vue:[reka-ui's DropdownMenu](https://reka-ui.com/docs/components/dropdown-menu)|react:[Radix UI's DropdownMenu](https://www.radix-ui.com/primitives/docs/components/dropdown-menu)]].
 
 <Example name="dropdown-menu/Demo" />
 
@@ -14,6 +14,7 @@ A menu of actions that opens from a button, with keyboard navigation, checkbox a
 
 ## Usage
 
+<!--vue-->
 ```vue
 <DropdownMenu>
   <DropdownMenuTrigger as-child>
@@ -26,8 +27,23 @@ A menu of actions that opens from a button, with keyboard navigation, checkbox a
   </DropdownMenuContent>
 </DropdownMenu>
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button testId="actions">Actions</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem icon="hugeicons--edit-02" testId="edit" onSelect={edit}>Edit</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem icon="hugeicons--delete-02" testId="delete" onSelect={confirmDelete}>Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+<!--/react-->
 
-`DropdownMenuItem` takes an `icon`, a `loading` spinner and a required `test-id`; act on `@select`. `DropdownMenuCheckboxItem` and `DropdownMenuRadioGroup` with `DropdownMenuRadioItem` hold a value with `v-model`. `DropdownMenuSub`, `DropdownMenuSubTrigger` and `DropdownMenuSubContent` nest a menu. `DropdownMenuLabel`, `DropdownMenuGroup` and `DropdownMenuShortcut` organise it.
+`DropdownMenuItem` takes an `icon`, a `loading` spinner and a required `[[vue:test-id|react:testId]]`; act on [[vue:`@select`|react:`onSelect`]]. `DropdownMenuCheckboxItem` and `DropdownMenuRadioGroup` with `DropdownMenuRadioItem` hold a value [[vue:with `v-model`|react:(`checked` and `onCheckedChange`, `value` and `onValueChange`)]]. `DropdownMenuSub`, `DropdownMenuSubTrigger` and `DropdownMenuSubContent` nest a menu. `DropdownMenuLabel`, `DropdownMenuGroup` and `DropdownMenuShortcut` organise it.
 
 A destructive item should open a [confirm dialog](/components/confirm-dialog), not act at once.
 
@@ -35,4 +51,9 @@ A destructive item should open a [confirm dialog](/components/confirm-dialog), n
 
 ### DropdownMenuItem
 
+<!--vue-->
 <Props file="ui/dropdown-menu/DropdownMenuItem.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="ui/dropdown-menu" type="DropdownMenuItemProps" />
+<!--/react-->

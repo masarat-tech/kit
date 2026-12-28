@@ -21,7 +21,7 @@ pnpm dlx @masarat-tech/kit init --agent claude,cursor,codex,copilot
 - Styling: tokens and logical (RTL-safe) classes only.
 - TypeScript, accessibility and security basics.
 
-Each rule applies to the files it is about (forms to `.vue` and schema files...), so agents read it when they need it.
+Each rule applies to the files it is about (forms to `[[vue:.vue|react:.tsx]]` and schema files...), so agents read it when they need it.
 
 ## Rules come with the pieces
 

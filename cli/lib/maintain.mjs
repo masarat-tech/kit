@@ -47,6 +47,18 @@ export function maintained({ rawConfig, descriptions, home, only = null, source 
   }));
 }
 
+/**
+ * A docs page is written once for both kits, with `[[vue:A|react:B]]` words and `<!--vue-->` /
+ * `<!--react-->` blocks. A guide read outside the site (the MCP server, an editor) has no switch, so
+ * it keeps both, labelled: `[Vue: A | React: B]` and a `Vue:` / `React:` line above each block.
+ */
+export function forReaders(text) {
+  return text
+    .replace(/\[\[vue:(.*?)\|react:(.*?)\]\]/g, (_, vue, react) => (vue === react ? vue : `[Vue: ${vue || '-'} | React: ${react || '-'}]`))
+    .replace(/^<!--(vue|react)-->[ \t]*$/gm, (_, name) => `**${name === 'vue' ? 'Vue' : 'React'}:**`)
+    .replace(/^<!--\/(vue|react)-->[ \t]*\n?/gm, '');
+}
+
 /** The generated docs (path -> text): CATALOG.<framework>.md next to the CLI, and the core README's export list. */
 export function renderDocs({ targets, home }) {
   const docs = new Map();
@@ -57,9 +69,7 @@ export function renderDocs({ targets, home }) {
   if (readme && existsSync(readme)) docs.set(readme, withExports(readFileSync(readme, 'utf8'), renderCoreExports(from.registry, from.sourceRoot)));
   // The guides the MCP server serves: the docs site's pages about the kit itself, packed with the CLI.
   const guides = resolve(home, '../docs/docs');
-  if (existsSync(guides)) for (const file of readdirSync(guides).filter((f) => f.endsWith('.md'))) docs.set(join(home, 'guides', file), readFileSync(join(guides, file), 'utf8'));
-  const react = resolve(home, '../docs/react/index.md');
-  if (existsSync(react)) docs.set(join(home, 'guides', 'react.md'), readFileSync(react, 'utf8'));
+  if (existsSync(guides)) for (const file of readdirSync(guides).filter((f) => f.endsWith('.md'))) docs.set(join(home, 'guides', file), forReaders(readFileSync(join(guides, file), 'utf8')));
   return docs;
 }
 

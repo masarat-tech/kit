@@ -14,11 +14,18 @@ A colour field: a hex input with a swatch, a picker popover with presets, and a 
 
 ## Usage
 
+<!--vue-->
 ```vue
 <Field.Color name="brand" label="Brand colour" test-id="brand" />
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Field.Color name="brand" label="Brand colour" testId="brand" />
+```
+<!--/react-->
 
-The value is a hex string (`#0ea5e9`). The field starts at `default-value` (`#3b82f6`), so an untouched field submits that colour.
+The value is a hex string (`#0ea5e9`). The field starts at `[[vue:default-value|react:defaultValue]]` (`#3b82f6`), so an untouched field submits that colour.
 
 ## Examples
 
@@ -28,7 +35,7 @@ The value is a hex string (`#0ea5e9`). The field starts at `default-value` (`#3b
 - `swatch`: only the swatch, for tight spaces. `shape="circle"` rounds it.
 - `wheel`: the picker shown inline.
 
-`presets` is the palette in the popover. `show-presets`, `show-custom-picker`, `show-copy` and `show-eye-dropper` turn the parts on and off (the eye dropper only where the browser supports it).
+`presets` is the palette in the popover. `[[vue:show-presets|react:showPresets]]`, `[[vue:show-custom-picker|react:showCustomPicker]]`, `[[vue:show-copy|react:showCopy]]` and `[[vue:show-eye-dropper|react:showEyeDropper]]` turn the parts on and off (the eye dropper only where the browser supports it).
 
 <Example name="input-color/Variants" />
 
@@ -36,4 +43,9 @@ Validate with `rules.color()`.
 
 ## API
 
+<!--vue-->
 <Props file="form/input-color/InputColor.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="form/input-color" type="InputColorProps" />
+<!--/react-->

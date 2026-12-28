@@ -8,21 +8,21 @@ Uploads the files of a form when it is submitted, and turns the upload fields in
 
 ## Installation
 
-<Install item="composables/useFormMedia" />
+<Install item="[[vue:composables|react:hooks]]/useFormMedia" />
 
-It brings `composables/useUploadImage`, `lib/upload` and `utils/media`. Set your uploader once with `configureUpload` ([Uploads](/lib/upload)).
+It brings `[[vue:composables|react:hooks]]/useUploadImage`, `lib/upload` and `utils/media`. Set your uploader once with `configureUpload` ([Uploads](/lib/upload)).
 
 ## Usage
 
 ```ts
-import { useForm } from 'vee-validate';
-import { useFormMedia } from '@/composables';
+import { useForm } from '[[vue:vee-validate|react:react-hook-form]]';
+import { useFormMedia } from '@/[[vue:composables|react:hooks]]';
 
-const { handleSubmit, setFieldValue } = useForm({ … });
+[[vue:const { handleSubmit, setFieldValue } = useForm({ … });|react:const form = useForm({ … });]]
 const { uploadFormMedia, extractMediaPayload, isUploading } = useFormMedia();
 
-const submit = handleSubmit(async (values) => {
-  await uploadFormMedia(values, undefined, setFieldValue);  // 1. upload new files
+const submit = [[vue:handleSubmit|react:form.handleSubmit]](async (values) => {
+  await uploadFormMedia(values, undefined, [[vue:setFieldValue|react:form.setValue]]);  // 1. upload new files
   const { mediaIdsToAdd, mediaUrlsToRemove } = extractMediaPayload(values);  // 2. what changed
   await api.post('/products', { ...values, mediaIdsToAdd, mediaUrlsToRemove });  // 3. save
 });
@@ -39,10 +39,10 @@ const submit = handleSubmit(async (values) => {
 Start the fields from what the API returned:
 
 ```ts
-import { createMediaValue, createMediaValueList } from '@/composables';
+import { createMediaValue, createMediaValueList } from '@/[[vue:composables|react:hooks]]';
 
 useForm({
-  initialValues: {
+  [[vue:initialValues|react:defaultValues]]: {
     photo: createMediaValue(product.photoUrl),
     attachments: createMediaValueList(product.files.map((f) => ({ url: f.url, fileName: f.name }))),
   },

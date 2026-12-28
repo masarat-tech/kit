@@ -8,12 +8,12 @@ Like [`useDataTable`](/composables/use-data-table), but it appends pages instead
 
 ## Installation
 
-<Install item="composables/useDataInfiniteScroll" />
+<Install item="[[vue:composables|react:hooks]]/useDataInfiniteScroll" />
 
 ## Usage
 
 ```ts
-import { useDataInfiniteScroll } from '@/composables';
+import { useDataInfiniteScroll } from '@/[[vue:composables|react:hooks]]';
 
 const list = useDataInfiniteScroll<Notification>({
   endpoint: '/notifications',
@@ -27,4 +27,4 @@ Show it with [`InfiniteScrollTable`](/components/data-table#infinite-scroll), th
 
 `urlState` works as in [`useDataTable`](/composables/use-data-table#keeping-the-state-in-the-url) (without a page number), including `selections` and `setSelection` for filters backed by a paginated select.
 
-`endpoint` and `queryKey` may be refs or getters, so the list can follow a route param. With `paginationType: 'cursor'` it asks for the next cursor the backend sent instead of a page number.
+[[vue:`endpoint` and `queryKey` may be refs or getters, so the list can follow a route param. |react:`endpoint` and `queryKey` are read on every render, so the list can follow a route param. ]]With `paginationType: 'cursor'` it asks for the next cursor the backend sent instead of a page number.

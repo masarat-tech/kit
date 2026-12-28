@@ -14,6 +14,7 @@ A container with a header, content and footer, for dashboard tiles, settings sec
 
 ## Usage
 
+<!--vue-->
 ```vue
 <script setup lang="ts">
   import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -30,5 +31,24 @@ A container with a header, content and footer, for dashboard tiles, settings sec
   </Card>
 </template>
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 
-Every part is optional. `CardAction` sits at the end of the header, for a menu or a button. Each part takes a `class` to change spacing or colours.
+export function Revenue() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Monthly revenue</CardTitle>
+        <CardDescription>March 2026</CardDescription>
+      </CardHeader>
+      <CardContent>…</CardContent>
+      <CardFooter>…</CardFooter>
+    </Card>
+  );
+}
+```
+<!--/react-->
+
+Every part is optional. `CardAction` sits at the end of the header, for a menu or a button. Each part takes a `[[vue:class|react:className]]` to change spacing or colours.

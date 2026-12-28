@@ -1,20 +1,17 @@
 # Installation
 
-How to start a project from scratch with the kit, with Vue or React. For an existing Vite + TypeScript project, start at step 2. To start from a ready structure (domain-driven, monorepo, Nuxt, Next) use [`kit create`](/docs/start#b-from-an-architecture) instead.
+How to start a project from scratch with the kit. For an existing Vite + TypeScript project, start at step 2. To start from a ready structure (domain-driven, monorepo, Nuxt, Next) use [`kit create`](/docs/start#b-from-an-architecture) instead.
 
 ## 1. Create the app
 
-::: code-group
-
-```sh [Vue]
+**Vue:**
+```sh
 pnpm create vite my-app --template vue-ts
 ```
-
-```sh [React]
+**React:**
+```sh
 pnpm create vite my-app --template react-ts
 ```
-
-:::
 
 ```sh
 cd my-app
@@ -24,7 +21,7 @@ pnpm install
 
 ## 2. Install the core package
 
-The framework-free pieces (formatters, table contract, yup rules, API error reading, routes, permissions, upload port...) are never copied into your project. They come from one npm package, the same for Vue and React, and the pieces you copy import from it.
+The framework-free pieces (formatters, table contract, yup rules, API error reading, routes, permissions, upload port...) are never copied into your project. They come from one npm package, the same for both frameworks, and the pieces you copy import from it.
 
 ```sh
 pnpm add @masarat-tech/kit-core
@@ -54,19 +51,18 @@ pnpm dlx @masarat-tech/kit init --agent claude
 | --- | --- |
 | `vite.config.ts` | adds the Tailwind plugin and the `@` alias |
 | `tsconfig.app.json` | adds `"@/*": ["./src/*"]` |
-| `src/main.ts` (Vue) or `src/main.tsx` (React) | imports `./css/index.css` |
+| `src/[Vue: main.ts | React: main.tsx]` | imports `./css/index.css` |
 | `eslint.config.ts`, `.prettierrc`, `.prettierignore` | the kit's lint and format setup, plus the `lint`, `lint:fix`, `format` scripts |
 | `.claude/` (or `.cursor/`, `.agents/`, `.github/`) | rules for your AI agent, see [AI agents](/docs/agents) |
 
-Then remove the Vite template's own stylesheet import from the entry file (`./style.css` in Vue, `./index.css` in React); it restyles the page.
+Then remove the Vite template's own stylesheet import from the entry file (`[Vue: ./style.css | React: ./index.css]`); it restyles the page.
 
 Options: `--agent claude,cursor,codex,copilot` (any of them), `--hooks` for git hooks (pre-commit: lint the staged files, type-check, scan for secrets; pre-push: `pnpm verify` and the tests), `--no-lint` to skip ESLint and Prettier.
 
 ## 5. Wire the app once
 
-::: code-group
-
-```ts [Vue: src/main.ts]
+**Vue:**
+```ts
 import { createApp } from 'vue';
 import { VueQueryPlugin } from '@tanstack/vue-query';
 import App from './App.vue';
@@ -78,8 +74,8 @@ setupYupLocale();
 
 createApp(App).use(VueQueryPlugin, { queryClient: createQueryClient() }).mount('#app');
 ```
-
-```tsx [React: src/main.tsx]
+**React:**
+```tsx
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -101,17 +97,14 @@ createRoot(document.getElementById('root')!).render(
 );
 ```
 
-:::
-
-- `VueQueryPlugin` (Vue) or `QueryClientProvider` (React) is needed by tables, infinite lists and uploads. `kit add` reminds you the first time it installs TanStack Query.
+- [Vue: `VueQueryPlugin` | React: `QueryClientProvider`] is needed by tables, infinite lists and uploads. `kit add` reminds you the first time it installs TanStack Query.
 - `setupYupLocale()` makes yup's own messages use the kit's wording. Pass your translator, `setupYupLocale(t)`, to translate them.
-- If you use toasts, add `<Toaster />` once in `App.vue` (from `@/components`) or `App.tsx` (from `@/components/ui/sonner`), after `kit add ui/sonner utils/toast`.
+- If you use toasts, add `<Toaster />` once in [Vue: `App.vue` (from `@/components`) | React: `App.tsx` (from `@/components/ui/sonner`)], after `kit add ui/sonner utils/toast`.
 
 ## 6. Use a piece
 
-::: code-group
-
-```vue [Vue]
+**Vue:**
+```vue
 <script setup lang="ts">
   import { useForm } from 'vee-validate';
   import { toTypedSchema } from '@vee-validate/yup';
@@ -132,8 +125,8 @@ createRoot(document.getElementById('root')!).render(
   </form>
 </template>
 ```
-
-```tsx [React]
+**React:**
+```tsx
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
@@ -156,9 +149,7 @@ export function Subscribe() {
 }
 ```
 
-:::
-
-The Vue form uses `@vee-validate/yup` (`pnpm add @vee-validate/yup`), the React form `@hookform/resolvers` (`pnpm add @hookform/resolvers`).
+The form uses [Vue: `@vee-validate/yup` (`pnpm add @vee-validate/yup`) | React: `@hookform/resolvers` (`pnpm add @hookform/resolvers`)].
 
 ```sh
 pnpm dev

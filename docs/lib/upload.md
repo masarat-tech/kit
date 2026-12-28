@@ -10,12 +10,12 @@ How files reach your storage is the one part of the upload flow that differs per
 
 <Install item="lib/upload" />
 
-It has no dependencies. `composables/useFormMedia` brings it.
+It has no dependencies. `[[vue:composables|react:hooks]]/useFormMedia` brings it.
 
 ## Your uploader
 
 ```ts
-// src/main.ts
+// src/[[vue:main.ts|react:main.tsx]]
 import { configureUpload } from '@masarat-tech/kit-core/lib/upload';
 
 configureUpload({ uploader: myUploader });
@@ -61,8 +61,8 @@ declare global {
 export {};
 ```
 
-TypeScript then requires it where forms upload, `uploadFormMedia(values, { serviceType: 'AVATAR' }, setFieldValue)`, and your uploader receives it: `({ files, serviceType }) => …`. Leave `UploadContext` empty when your backend needs nothing else.
+TypeScript then requires it where forms upload, `uploadFormMedia(values, { serviceType: 'AVATAR' }, [[vue:setFieldValue|react:form.setValue]])`, and your uploader receives it: `({ files, serviceType }) => …`. Leave `UploadContext` empty when your backend needs nothing else.
 
 ## What the backend still checks
 
-`allowed-types`, `max-size-mb` and `rules.media()` give quick feedback; they are not security. Your API checks the type and size again.
+`[[vue:allowed-types|react:allowedTypes]]`, `[[vue:max-size-mb|react:maxSizeMb]]` and `rules.media()` give quick feedback; they are not security. Your API checks the type and size again.

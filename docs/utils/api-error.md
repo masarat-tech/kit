@@ -26,10 +26,11 @@ It reads this body by default (Axios `error.response.data`, or ofetch `error.dat
 { "message": "The given data was invalid.", "errors": { "email": ["Email already taken"], "items": [{ "qty": "Too many" }] } }
 ```
 
-Nested `errors` are flattened into field paths (`items[0].qty`) that vee-validate understands.
+Nested `errors` are flattened into field paths (`items[0].qty`) that [[vue:vee-validate|react:react-hook-form]] understands.
 
 ## Server errors on form fields
 
+<!--vue-->
 ```ts
 const { handleSubmit, setErrors } = useForm({ … });
 
@@ -41,6 +42,24 @@ const save = handleSubmit(async (values) => {
   }
 });
 ```
+<!--/vue-->
+<!--react-->
+```ts
+import { setFormErrors } from '@/utils/formErrors';
+
+const form = useForm({ … });
+
+const save = form.handleSubmit(async (values) => {
+  try {
+    await api.post('/users', values);
+  } catch (error) {
+    applyApiErrorToForm(error, setFormErrors(form.setError), 'email');
+  }
+});
+```
+<!--/react-->
+
+[[vue:|react:`setFormErrors` (from `utils/formErrors`, installed with the form pieces) turns react-hook-form's `setError` into the `{ field: message }` setter `applyApiErrorToForm` expects. ]]
 
 Field errors go under their fields. A message that names no field goes under the field you name last (`email` here), so a sign-in error like "Wrong email or password" shows by the form instead of in a toast.
 

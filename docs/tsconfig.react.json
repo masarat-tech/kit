@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [],
+    "paths": {
+      "@/*": [
+        "./.vitepress/react-project/src/*"
+      ]
+    }
+  },
+  "include": [
+    "examples/**/*.tsx",
+    ".vitepress/theme/react/**/*.tsx",
+    ".vitepress/react-project/src/**/*.d.ts",
+    ".vitepress/css.d.ts"
+  ]
+}

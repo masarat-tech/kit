@@ -4,8 +4,9 @@ title: Connecting your backend
 
 # Connecting your backend
 
-The pieces work without setup, except where backends differ. Each of those is one call at startup, in `src/main.ts`. Set up only what you installed.
+The pieces work without setup, except where backends differ. Each of those is one call at startup, in `src/[[vue:main.ts|react:main.tsx]]`. Set up only what you installed.
 
+<!--vue-->
 ```ts
 // src/main.ts
 import { createApp } from 'vue';
@@ -26,6 +27,33 @@ configureUpload({ uploader: myUploader });
 setupYupLocale();
 app.mount('#app');
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+// src/main.tsx
+import { createRoot } from 'react-dom/client';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { createQueryClient } from '@/lib/queryClient';
+import { configureTable } from '@masarat-tech/kit-core/lib/table';
+import { configureUpload } from '@masarat-tech/kit-core/lib/upload';
+import { setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
+import { getApiErrorMessage } from '@masarat-tech/kit-core/utils/apiError';
+import { error } from '@/utils/toast';
+import App from './App';
+import './css/index.css';
+
+const queryClient = createQueryClient({ onMutationError: (e) => error(getApiErrorMessage(e)) });
+configureTable({ fetcher: (endpoint, params) => api.get(endpoint, { params }).then((r) => r.data) });
+configureUpload({ uploader: myUploader });
+setupYupLocale();
+
+createRoot(document.getElementById('root')!).render(
+  <QueryClientProvider client={queryClient}>
+    <App />
+  </QueryClientProvider>
+);
+```
+<!--/react-->
 
 ## The query client
 
@@ -33,14 +61,14 @@ Tables, infinite lists, the infinite-scroll select and uploads run on [TanStack 
 
 <Install item="lib/queryClient" />
 
-This one is copied into `src/lib/` because it uses the query library of your framework (`@tanstack/vue-query` or `@tanstack/react-query`). The other pieces on this page, `lib/table`, `lib/upload` and `lib/yup`, are framework-free and come from `@masarat-tech/kit-core`: nothing is copied for them.
+This one is copied into `src/lib/` because it uses the query library of your framework (`[[vue:@tanstack/vue-query|react:@tanstack/react-query]]`). The other pieces on this page, `lib/table`, `lib/upload` and `lib/yup`, are framework-free and come from `@masarat-tech/kit-core`: nothing is copied for them.
 
 `createQueryClient(options)` returns a `QueryClient` with sensible defaults:
 
 - A failed query is retried up to 3 times, except for 4xx answers (not found, forbidden, invalid), which would fail the same way again. 408 and 429 are retried.
 - Mutations are never retried, so a request is not sent twice.
 - `onMutationError` runs for every failed mutation that has no `onError` of its own: one place to toast errors. A form that maps errors to its fields passes its own `onError` and is left alone.
-- `keyScope` adds a value to every cache key, for something that changes responses without being in the keys (the language, a tenant): `keyScope: () => i18n.global.locale.value`.
+- `keyScope` adds a value to every cache key, for something that changes responses without being in the keys (the language, a tenant): `keyScope: () => [[vue:i18n.global.locale.value|react:i18n.language]]`.
 
 ## Tables and lists
 

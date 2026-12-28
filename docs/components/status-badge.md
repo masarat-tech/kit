@@ -14,9 +14,16 @@ A small coloured label for a status: paid, overdue, active.
 
 ## Usage
 
+<!--vue-->
 ```vue
 <StatusBadge variant="success">Paid</StatusBadge>
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<StatusBadge variant="success">Paid</StatusBadge>
+```
+<!--/react-->
 
 `variant` is `default`, `primary`, `success`, `warning` or `danger`. `color` takes classes that replace the variant's colours, for a status outside the five.
 
@@ -30,4 +37,9 @@ Map each status code to a variant once, and show the code with `formatStatus` (`
 
 ## API
 
+<!--vue-->
 <Props file="StatusBadge.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="StatusBadge" />
+<!--/react-->

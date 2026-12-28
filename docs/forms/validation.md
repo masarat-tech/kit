@@ -17,7 +17,7 @@ Press **Check** empty, then type a short password, a different confirmation, or 
 It installs `yup` and `libphonenumber-js` (for `rules.phone`). Then, once at startup:
 
 ```ts
-// src/main.ts
+// src/[[vue:main.ts|react:main.tsx]]
 import { setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
 
 setupYupLocale();
@@ -27,6 +27,7 @@ Without this call the kit's rules still have their messages, but yup's own check
 
 ## Usage
 
+<!--vue-->
 ```ts
 import * as yup from 'yup';
 import { toTypedSchema } from '@vee-validate/yup';
@@ -41,6 +42,23 @@ const schema = yup.object({
 
 const { handleSubmit } = useForm({ validationSchema: toTypedSchema(schema) });
 ```
+<!--/vue-->
+<!--react-->
+```ts
+import * as yup from 'yup';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { useForm } from 'react-hook-form';
+import { rules } from '@masarat-tech/kit-core/lib/yup';
+
+const schema = yup.object({
+  name: rules.text({ label: 'Name', max: 50 }),
+  email: rules.email({ label: 'Email' }),
+  phone: rules.phone({ label: 'Phone', required: false }),
+});
+
+const form = useForm({ resolver: yupResolver(schema) });
+```
+<!--/react-->
 
 Every rule is **required by default** and takes the same options:
 
@@ -78,14 +96,24 @@ A rule is a normal yup schema, so you can chain anything yup offers: `rules.text
 
 ## Translating messages
 
-`setupYupLocale` takes your translate function. With vue-i18n:
+`setupYupLocale` takes your translate function. With [[vue:vue-i18n|react:i18next]]:
 
+<!--vue-->
 ```ts
 import { setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
 import { i18n } from '@/plugins/i18n';
 
 setupYupLocale(i18n.global.t);
 ```
+<!--/vue-->
+<!--react-->
+```ts
+import i18n from 'i18next';
+import { setupYupLocale } from '@masarat-tech/kit-core/lib/yup';
+
+setupYupLocale(i18n.t);
+```
+<!--/react-->
 
 Messages are looked up under `yup.*` keys when validation runs, so switching the language applies at once. Copy the English texts to start your translation files:
 

@@ -14,11 +14,18 @@ A password field with a button that shows or hides what was typed.
 
 ## Usage
 
+<!--vue-->
 ```vue
 <Field.Password name="password" label="Password" autocomplete="current-password" test-id="password" />
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Field.Password name="password" label="Password" autoComplete="current-password" testId="password" />
+```
+<!--/react-->
 
-Set `autocomplete`: `current-password` on a sign-in form, `new-password` when choosing one, so password managers do the right thing.
+Set `[[vue:autocomplete|react:autoComplete]]`: `current-password` on a sign-in form, `new-password` when choosing one, so password managers do the right thing.
 
 ## Examples
 
@@ -30,16 +37,21 @@ Set `autocomplete`: `current-password` on a sign-in form, `new-password` when ch
 
 ### Translated toggle
 
-`show-label` and `hide-label` are the toggle's accessible names (screen readers read them; they are not shown). English by default.
+`[[vue:show-label|react:showLabel]]` and `[[vue:hide-label|react:hideLabel]]` are the toggle's accessible names (screen readers read them; they are not shown). English by default.
 
 <Example name="input-password/Labels" />
 
 ## Customizing
 
-`src/components/form/input-password/BaseInputPassword.vue` holds the input and the toggle (the eye icons are `hugeicons--view` and `hugeicons--view-off-slash`). `InputPassword.vue` connects it to the form. See [Forms](/forms/overview#changing-every-field-at-once).
+`[[vue:src/components/form/input-password/BaseInputPassword.vue|react:src/components/form/input-password/BaseInputPassword.tsx]]` holds the input and the toggle (the eye icons are `hugeicons--view` and `hugeicons--view-off-slash`). `[[vue:InputPassword.vue|react:InputPassword.tsx]]` connects it to the form. See [Forms](/forms/overview#changing-every-field-at-once).
 
 ## API
 
+<!--vue-->
 <Props file="form/input-password/InputPassword.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="form/input-password" type="InputPasswordProps" />
+<!--/react-->
 
 Plus the props every field takes: see [Forms](/forms/overview#what-every-field-takes).

@@ -14,9 +14,16 @@ A field that holds a list of free-text values: tags, keywords, email addresses.
 
 ## Usage
 
+<!--vue-->
 ```vue
 <Field.TagsInput name="tags" label="Tags" placeholder="Type and press Enter" test-id="tags" />
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Field.TagsInput name="tags" label="Tags" placeholder="Type and press Enter" testId="tags" />
+```
+<!--/react-->
 
 Enter adds a tag, and Backspace in the empty input removes the last one. The value is a `string[]`; an untouched field submits `[]`.
 
@@ -28,8 +35,13 @@ Enter adds a tag, and Backspace in the empty input removes the last one. The val
 
 <Example name="tags-input/InForm" />
 
-`tag-class` adds classes to every tag chip.
+`[[vue:tag-class|react:tagClass]]` adds classes to every tag chip.
 
 ## API
 
+<!--vue-->
 <Props file="form/tags-input/TagsInput.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="form/tags-input" type="TagsInputProps" />
+<!--/react-->

@@ -16,6 +16,7 @@ It also brings `icon` and `utils/index` (the `cn()` helper), which it uses.
 
 ## Usage
 
+<!--vue-->
 ```vue
 <script setup lang="ts">
   import { Button } from '@/components';
@@ -27,6 +28,18 @@ It also brings `icon` and `utils/index` (the `cn()` helper), which it uses.
 ```
 
 `test-id` is required on every button: it becomes `data-test-id`, so tests find the button without depending on its text.
+<!--/vue-->
+<!--react-->
+```tsx
+import { Button } from '@/components';
+
+export function SaveButton() {
+  return <Button testId="save">Save</Button>;
+}
+```
+
+`testId` is required on every button: it becomes `data-test-id`, so tests find the button without depending on its text.
+<!--/react-->
 
 ## Examples
 
@@ -62,20 +75,25 @@ It also brings `icon` and `utils/index` (the `cn()` helper), which it uses.
 
 ### As a link
 
+<!--vue-->
 `as="a"` renders a link that looks like a button. `as-child` passes the styles to your own element, such as a `RouterLink`.
+<!--/vue-->
+<!--react-->
+`asChild` passes the button's styles to your own element, such as an `<a>` or a router `Link`, instead of rendering a `<button>`.
+<!--/react-->
 
 <Example name="button/AsLink" />
 
 ## Customizing
 
-The button is your code now: `src/components/ui/button/`. Its looks live in one place, `buttonVariants` in `index.ts`, built with [class-variance-authority](https://cva.style).
+The button is your code now: `src/components/ui/button/`. Its looks live in one place, `buttonVariants` in `[[vue:index.ts|react:variants.ts]]`, built with [class-variance-authority](https://cva.style).
 
 ### Add a variant
 
 Add a key to `variant`. The type of the `variant` prop follows, so `<Button variant="info">` type-checks right away:
 
 ```ts{8}
-// src/components/ui/button/index.ts
+// src/components/ui/button/[[vue:index.ts|react:variants.ts]]
 export const buttonVariants = cva('inline-flex items-center …', {
   variants: {
     variant: {
@@ -100,10 +118,15 @@ Edit the `size` entries, or `defaultVariants` at the end of `buttonVariants`, to
 
 ## Updating
 
-When a new kit version changes the button, `kit diff ui/button` shows what changed, and `kit update` applies it if you did not edit the files. If you added a variant, `index.ts` is yours: `kit update` keeps it, and you merge the kit's change by hand. See [Updating](/docs/updating).
+When a new kit version changes the button, `kit diff ui/button` shows what changed, and `kit update` applies it if you did not edit the files. If you added a variant, `[[vue:index.ts|react:variants.ts]]` is yours: `kit update` keeps it, and you merge the kit's change by hand. See [Updating](/docs/updating).
 
 ## API
 
+<!--vue-->
 <Props file="ui/button/Button.vue" />
 
 Any other attribute (`type`, `aria-label`, `@click`…) goes to the rendered element.
+<!--/vue-->
+<!--react-->
+<Props item="ui/button" />
+<!--/react-->

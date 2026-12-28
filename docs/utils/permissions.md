@@ -20,9 +20,16 @@ can(user.permissions, ['users.edit', 'users.delete']);           // has any of t
 can(user.permissions, ['users.edit', 'users.delete'], 'all');    // has every one
 ```
 
+<!--vue-->
 ```vue
 <Button v-if="can(auth.permissions, 'users.create')" test-id="new-user">New user</Button>
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+{can(auth.permissions, 'users.create') && <Button testId="new-user">New user</Button>}
+```
+<!--/react-->
 
 Permissions are `resource.action` strings. No permissions (signed out, not loaded yet) means no access.
 

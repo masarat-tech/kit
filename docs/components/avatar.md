@@ -16,6 +16,7 @@ A round picture of a person or organisation, with a fallback while it loads or w
 
 ## Usage
 
+<!--vue-->
 ```vue
 <Avatar>
   <AvatarImage :src="user.photoUrl" :alt="user.name" />
@@ -24,6 +25,17 @@ A round picture of a person or organisation, with a fallback while it loads or w
 
 <EntityAvatar :name="company.name" :logo="company.logoUrl" size="lg" />
 ```
+<!--/vue-->
+<!--react-->
+```tsx
+<Avatar>
+  <AvatarImage src={user.photoUrl} alt={user.name} />
+  <AvatarFallback>{formatInitials(user.name)}</AvatarFallback>
+</Avatar>
+
+<EntityAvatar name={company.name} logo={company.logoUrl} size="lg" />
+```
+<!--/react-->
 
 `AvatarFallback` shows until the image loads, and stays when it fails. `EntityAvatar` shows the logo, or the first two letters of the name when there is none; `size` is `sm`, `md` or `lg`.
 
@@ -31,4 +43,9 @@ A round picture of a person or organisation, with a fallback while it loads or w
 
 ### EntityAvatar
 
+<!--vue-->
 <Props file="EntityAvatar.vue" />
+<!--/vue-->
+<!--react-->
+<Props item="EntityAvatar" />
+<!--/react-->
