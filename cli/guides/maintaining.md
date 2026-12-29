@@ -8,7 +8,7 @@ For whoever changes the kit itself. If you only use it, you do not need this pag
 
 | You change | You run | Generated |
 | --- | --- | --- |
-| A piece in a starter | `kit build` | `registry/*.json`, `files/`, `CATALOG.*.md`, `kit/core/` (from the Vue starter), React doc pages |
+| A piece in a starter | `kit build` | `registry/*.json`, `files/`, `CATALOG.*.md`, `kit/core/` (from the Vue starter) |
 | A guide in `kit/docs/docs/*.md` | `kit build` | `cli/guides/` (shipped in the package) |
 | The list of core items | edit `kit.config.mjs`, `kit build` | `kit/core/` |
 | A template architecture | edit it in `kit-examples` | nothing |
@@ -25,6 +25,18 @@ For whoever changes the kit itself. If you only use it, you do not need this pag
 6. Update the guide or the generated page if behaviour changed.
 
 A new item needs a description in `descriptions.mjs`, and an agent rule bundled with it in `kit.config.mjs` when it has rules for agents.
+
+## Writing a docs page
+
+Every page is written once and shown for both kits, with the same title, sidebar and layout; only what depends on the framework changes. The React copy under `docs/react/` is generated (git-ignored) by `pnpm sync`, which `pnpm dev` and `pnpm build` run.
+
+- **A word or two:** `[Vue: v-model | React: value]`, also inside code blocks and backticks.
+- **A longer part:** `<!--vue-->` … `<!--/vue-->` and `<!--react-->` … `<!--/react-->`, each marker alone on its line, never nested.
+- **A live example:** `<Example name="button/Sizes" />` loads `examples/button/Sizes.vue` and `examples/button/Sizes.tsx`. The React one is a default-exported component in the same folder. A missing twin shows a "No react example yet" note.
+- **Props:** `<Props file="form/input-text/InputText.vue" />` for Vue, `<Props item="form/input-text" type="InputTextProps" />` for React, each in its own block.
+- **Install:** `<Install item="utils/format" />` knows the kit; write `[Vue: composables | React: hooks]/useDialog` for a path that differs.
+
+While `pnpm dev` runs, saving a page refreshes its React copy. Run `pnpm build` before pushing; the Docs workflow does the same. Guides in `docs/docs/` are also shipped inside the CLI package: `kit build` writes both kits' wording there, labelled `[Vue: … | React: …]`.
 
 ## Changing an architecture
 
